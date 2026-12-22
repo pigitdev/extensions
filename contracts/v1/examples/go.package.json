@@ -1,0 +1,20 @@
+{
+  "publisher": "pigit",
+  "name": "go-tests",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pigit": {
+    "schema": 1,
+    "requires": { "pigit.go": "1.0.0" },
+    "tests": [
+      {
+        "id": "go-test",
+        "grammar": "go",
+        "query": "queries/tests.scm",
+        "runner": "go-test",
+        "identity": "suite-path"
+      }
+    ],
+    "tools": ["go-test"]
+  }
+}

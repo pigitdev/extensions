@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.sql"
+version = "1.0.0"
+summary = "SQL."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/d00bb4ebb54948f1088ac51bb41f1b29c6730de9180010ad645f496a1607f580.vsix"
+sha256 = "d00bb4ebb54948f1088ac51bb41f1b29c6730de9180010ad645f496a1607f580"
+size = 923550
+
+[[servers]]
+id = "sqls"
+label = "SQL"
+languages = ["sql"]
+language_id = "sql"
+source = { kind = "path", program = "sqls" }
+args = []
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["database", "network"]
+adds = "problems, navigation and completion"
+runs = "Can connect to databases from configuration and read their schemas."

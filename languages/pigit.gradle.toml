@@ -1,0 +1,21 @@
+schema = 1
+id = "pigit.gradle"
+version = "1.0.0"
+summary = "gradle tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/19f96890c4adc8b5df40b91e67289ed836b4daa484cfeda617e75829a26c401c.vsix"
+sha256 = "19f96890c4adc8b5df40b91e67289ed836b4daa484cfeda617e75829a26c401c"
+size = 1962
+
+[[runners]]
+id = "gradle"
+languages = ["java", "kotlin"]
+source = { kind = "path", program = "gradle" }
+report = "junit"
+adapter = "gradle"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["gradle", "test"], ["gradlew", "test"]]
+run = [{ literal = "test" }]

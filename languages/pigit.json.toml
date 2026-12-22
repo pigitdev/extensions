@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.json"
+version = "1.0.0"
+summary = "JSON."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/99c30ec2e3285117206eb3bb328925b50449a1094689bf9504c131e66c518eaa.vsix"
+sha256 = "99c30ec2e3285117206eb3bb328925b50449a1094689bf9504c131e66c518eaa"
+size = 5084

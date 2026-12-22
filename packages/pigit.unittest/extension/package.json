@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "unittest",
+  "displayName": "unittest tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.python": "1.0.0"
+    },
+    "tools": [
+      "unittest"
+    ],
+    "tests": [
+      {
+        "id": "unittest-python",
+        "grammar": "python",
+        "query": "queries/python-tests.scm",
+        "runner": "unittest",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

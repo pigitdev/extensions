@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "swift-tests",
+  "displayName": "swift-tests tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.swift": "1.0.0"
+    },
+    "tools": [
+      "swift-tests"
+    ],
+    "tests": [
+      {
+        "id": "swift-tests-swift",
+        "grammar": "swift",
+        "query": "queries/swift-tests.scm",
+        "runner": "swift-tests",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

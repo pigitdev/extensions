@@ -1,0 +1,66 @@
+{
+  "publisher": "pigit",
+  "name": "bash",
+  "displayName": "Bash",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "bash": "bash",
+      "bats": "bash",
+      "cgi": "bash",
+      "command": "bash",
+      "env": "bash",
+      "fcgi": "bash",
+      "ksh": "bash",
+      "sh": "bash",
+      "tmux": "bash",
+      "tool": "bash",
+      "zsh": "bash"
+    },
+    "grammars": [
+      {
+        "id": "bash",
+        "language": "bash",
+        "module": "grammars/bash.wasm",
+        "entry": "bash",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "definitions": {
+          "function_definition": [
+            "Function",
+            "fn"
+          ]
+        }
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "bash",
+        "aliases": [
+          "Bash"
+        ],
+        "extensions": [
+          ".bash",
+          ".bats",
+          ".cgi",
+          ".command",
+          ".env",
+          ".fcgi",
+          ".ksh",
+          ".sh",
+          ".tmux",
+          ".tool",
+          ".zsh"
+        ],
+        "firstLine": "^#![^\\n]*\\b(?:ba|z)?sh\\b",
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

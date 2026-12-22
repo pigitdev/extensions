@@ -1,0 +1,21 @@
+schema = 1
+id = "pigit.minitest"
+version = "1.0.0"
+summary = "minitest tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/7671b6546b4e13088fba0a96bd4be4795225666469add9f08126c524a7223709.vsix"
+sha256 = "7671b6546b4e13088fba0a96bd4be4795225666469add9f08126c524a7223709"
+size = 1716
+
+[[runners]]
+id = "minitest"
+languages = ["ruby"]
+source = { kind = "path", program = "rake" }
+report = "minitest"
+adapter = "minitest"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["rake", "test"]]
+run = [{ literal = "test" }, { literal = "TESTOPTS=-v" }]

@@ -1,0 +1,12 @@
+(abstract_class_declaration name: (_) @name) @item
+(abstract_method_signature name: (_) @name) @item
+(class_declaration name: (_) @name) @item
+(enum_declaration name: (_) @name) @item
+(function_declaration name: (_) @name) @item
+(generator_function_declaration name: (_) @name) @item
+(interface_declaration name: (_) @name) @item
+(internal_module name: (_) @name) @item
+(method_definition name: (_) @name) @item
+(method_signature name: (_) @name) @item
+(type_alias_declaration name: (_) @name) @item
+(variable_declarator name: (_) @name) @item

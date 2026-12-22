@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.bash"
+version = "1.0.0"
+summary = "Bash."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/8092ed1b025da9dcf2b51d91f97a48e50d3ab0b70659f166d7dfddf57bf80357.vsix"
+sha256 = "8092ed1b025da9dcf2b51d91f97a48e50d3ab0b70659f166d7dfddf57bf80357"
+size = 180032

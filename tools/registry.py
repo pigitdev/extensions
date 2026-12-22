@@ -9,7 +9,7 @@
 A package is data here. It is hashed, and its package.json and its picture
 are read from the archive in memory. Nothing in it is unpacked or run.
 
-Needs Python 3.11 or later and nothing else.
+Needs Python 3.11 or later and jsonschema 4.
 """
 
 import hashlib
@@ -338,14 +338,24 @@ def build(out):
             failed = True
     index = {"format": 1, "extensions": listed}
     (out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return failed
+    return failed or check_languages(found, out)
+
+
+def check_languages(found, out=None):
+    import languages
+    try:
+        languages.stage(out, {e["id"] for e in found})
+    except (ValueError, OSError) as why:
+        print(f"languages: {why}", file=sys.stderr)
+        return True
+    return False
 
 
 def main(args):
     if args == ["check"]:
         found, failed = entries()
         print(f"{len(found)} entries read")
-        return 1 if failed else 0
+        return 1 if failed or check_languages(found) else 0
     if len(args) == 2 and args[0] == "build":
         return 1 if build(pathlib.Path(args[1])) else 0
     print(__doc__, file=sys.stderr)

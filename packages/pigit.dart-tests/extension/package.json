@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "dart-tests",
+  "displayName": "dart-tests tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.dart": "1.0.0"
+    },
+    "tools": [
+      "dart-tests"
+    ],
+    "tests": [
+      {
+        "id": "dart-tests-dart",
+        "grammar": "dart",
+        "query": "queries/dart-tests.scm",
+        "runner": "dart-tests",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

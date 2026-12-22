@@ -1,0 +1,41 @@
+{
+  "publisher": "pigit",
+  "name": "bun",
+  "displayName": "bun tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.javascript": "1.0.0",
+      "pigit.typescript": "1.0.0",
+      "pigit.tsx": "1.0.0"
+    },
+    "tools": [
+      "bun"
+    ],
+    "tests": [
+      {
+        "id": "bun-javascript",
+        "grammar": "javascript",
+        "query": "queries/javascript-tests.scm",
+        "runner": "bun",
+        "identity": "file-label"
+      },
+      {
+        "id": "bun-typescript",
+        "grammar": "typescript",
+        "query": "queries/typescript-tests.scm",
+        "runner": "bun",
+        "identity": "file-label"
+      },
+      {
+        "id": "bun-tsx",
+        "grammar": "tsx",
+        "query": "queries/tsx-tests.scm",
+        "runner": "bun",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "publisher": "pigit",
+  "name": "php",
+  "displayName": "PHP",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "php": "php"
+    },
+    "grammars": [
+      {
+        "id": "php",
+        "language": "php",
+        "module": "grammars/php.wasm",
+        "entry": "php",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm"
+        },
+        "indent": "  ",
+        "expando": "µ",
+        "definitions": {
+          "class_declaration": [
+            "Class",
+            "class"
+          ],
+          "interface_declaration": [
+            "Interface",
+            "interface"
+          ],
+          "trait_declaration": [
+            "Trait",
+            "trait"
+          ],
+          "function_definition": [
+            "Function",
+            "fn"
+          ],
+          "method_declaration": [
+            "Method",
+            "method"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "phpactor"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "php",
+        "aliases": [
+          "PHP"
+        ],
+        "extensions": [
+          ".php"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "publisher": "pigit",
+  "name": "web-servers",
+  "displayName": "TypeScript and JavaScript language server",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.typescript": "1.0.0",
+      "pigit.tsx": "1.0.0",
+      "pigit.javascript": "1.0.0"
+    },
+    "tools": [
+      "vtsls",
+      "typescript-language-server"
+    ]
+  }
+}

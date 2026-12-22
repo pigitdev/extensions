@@ -1,0 +1,73 @@
+{
+  "publisher": "pigit",
+  "name": "ruby",
+  "displayName": "Ruby",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "ruby": "ruby",
+      "rb": "ruby",
+      "rbw": "ruby",
+      "gemspec": "ruby"
+    },
+    "grammars": [
+      {
+        "id": "ruby",
+        "language": "ruby",
+        "module": "grammars/ruby.wasm",
+        "entry": "ruby",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm"
+        },
+        "indent": "  ",
+        "expando": "µ",
+        "definitions": {
+          "class": [
+            "Class",
+            "class"
+          ],
+          "module": [
+            "Module",
+            "module"
+          ],
+          "method": [
+            "Function",
+            "def"
+          ],
+          "singleton_method": [
+            "Function",
+            "def"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "ruby-lsp"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "ruby",
+        "aliases": [
+          "Ruby"
+        ],
+        "extensions": [
+          ".rb",
+          ".rbw",
+          ".gemspec"
+        ],
+        "filenames": [
+          "Gemfile",
+          "Rakefile"
+        ],
+        "firstLine": "^#![^\\n]*\\bruby\\b",
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

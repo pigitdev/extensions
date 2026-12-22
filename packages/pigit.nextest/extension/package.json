@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "nextest",
+  "displayName": "nextest tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.rust": "1.0.0"
+    },
+    "tools": [
+      "nextest"
+    ],
+    "tests": [
+      {
+        "id": "nextest-rust",
+        "grammar": "rust",
+        "query": "queries/rust-tests.scm",
+        "runner": "nextest",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

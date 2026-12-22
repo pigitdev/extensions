@@ -1,0 +1,23 @@
+schema = 1
+id = "pigit.libtest"
+version = "1.0.0"
+summary = "libtest tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/910a41ae76b9cff9cc1496ce9dd6a0cd3cae69d30d8411892dc1eb78ede5ab94.vsix"
+sha256 = "910a41ae76b9cff9cc1496ce9dd6a0cd3cae69d30d8411892dc1eb78ede5ab94"
+size = 1664
+
+[[runners]]
+id = "libtest"
+languages = ["rust"]
+source = { kind = "path", program = "cargo" }
+report = "libtest"
+adapter = "libtest"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["cargo", "test"], ["cargo", "t"]]
+run = [{ literal = "test" }]
+list = [{ literal = "test" }, { literal = "--" }, { literal = "--list" }]
+run_case = [{ literal = "test" }, { literal = "--" }, { literal = "--exact" }, { slot = "case" }]

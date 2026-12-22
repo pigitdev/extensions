@@ -1,0 +1,25 @@
+schema = 1
+id = "pigit.c"
+version = "1.0.0"
+summary = "C."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/9414fcf48f8a819db5f4bcd15844cf506390a836e23a084a278cf83d1d24b7b1.vsix"
+sha256 = "9414fcf48f8a819db5f4bcd15844cf506390a836e23a084a278cf83d1d24b7b1"
+size = 76806
+
+[[servers]]
+id = "clangd"
+label = "C and C++"
+languages = ["c", "cpp"]
+language_id = "c"
+source = { kind = "path", program = "clangd" }
+args = []
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code"]
+adds = "problems, hover and completion"
+version = ["--version"]
+zed = "clangd"
+language_ids = { c = "c", cpp = "cpp" }
+runs = "Compilation flags supplied by the project may load compiler plugins."

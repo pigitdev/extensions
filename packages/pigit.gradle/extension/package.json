@@ -1,0 +1,33 @@
+{
+  "publisher": "pigit",
+  "name": "gradle",
+  "displayName": "gradle tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.java": "1.0.0",
+      "pigit.kotlin": "1.0.0"
+    },
+    "tools": [
+      "gradle"
+    ],
+    "tests": [
+      {
+        "id": "gradle-java",
+        "grammar": "java",
+        "query": "queries/java-tests.scm",
+        "runner": "gradle",
+        "identity": "file-label"
+      },
+      {
+        "id": "gradle-kotlin",
+        "grammar": "kotlin",
+        "query": "queries/kotlin-tests.scm",
+        "runner": "gradle",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "modules": {
+    "tsx": {
+      "directory": "tsx",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter/tree-sitter-typescript",
+      "sha256": "6c5f76ed8d947a75cc446d5fccd8b602ebf0cde64ccf2ffa434d873d7a575eff",
+      "crate": "tree-sitter-typescript",
+      "version": "0.23.2",
+      "revision": "f975a621f4e7f532fe322e13c4f79495e0a7b2e7",
+      "wasm": "3d7a4b6d1d89709fa6d722e590517d5d8b556b72e78ddb05a072c6e24464e0df",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "queries_from": [
+    "javascript"
+  ],
+  "notices": {
+    "LICENSES/javascript.txt": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d",
+    "LICENSES/tsx.txt": "49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559"
+  }
+}

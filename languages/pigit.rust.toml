@@ -1,0 +1,26 @@
+schema = 1
+id = "pigit.rust"
+version = "1.0.0"
+summary = "Rust."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/d4dd19655473a6c9e5fb7c54f988d2197406d36a2b0a671024720d735c14b967.vsix"
+sha256 = "d4dd19655473a6c9e5fb7c54f988d2197406d36a2b0a671024720d735c14b967"
+size = 118513
+
+[[servers]]
+id = "rust-analyzer"
+label = "Rust"
+languages = ["rust"]
+language_id = "rust"
+source = { kind = "path", program = "rust-analyzer" }
+args = []
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["network", "writes"]
+adds = "type hints, problems and completion"
+version = ["--version"]
+zed = "rust-analyzer"
+vscode = { prefix = "rust-lang.rust-analyzer-", program = "server/rust-analyzer" }
+initialization_options = { cargo = { buildScripts = { enable = false } }, procMacro = { enable = false }, checkOnSave = false, files = { watcher = "server" } }
+runs = "Cargo metadata may fetch dependencies and update the lockfile. Build scripts and proc macros stay off."

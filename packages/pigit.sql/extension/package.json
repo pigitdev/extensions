@@ -1,0 +1,44 @@
+{
+  "publisher": "pigit",
+  "name": "sql",
+  "displayName": "SQL",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "sql": "sql"
+    },
+    "grammars": [
+      {
+        "id": "sql",
+        "language": "sql",
+        "module": "grammars/sql.wasm",
+        "entry": "sql",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "outline": "queries/outline.scm"
+        },
+        "indent": "  "
+      }
+    ],
+    "tools": [
+      "sqls"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "sql",
+        "aliases": [
+          "SQL"
+        ],
+        "extensions": [
+          ".sql"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

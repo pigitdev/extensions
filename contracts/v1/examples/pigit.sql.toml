@@ -1,0 +1,24 @@
+# Contract fixture. The URL, hash, size, licence and executable are examples.
+schema = 1
+id = "pigit.sql"
+version = "1.0.0"
+summary = "Read SQL files and offer a local language server."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://example.invalid/pigit.sql-1.0.0.vsix"
+sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+size = 2048
+
+[[servers]]
+id = "fixture-sql"
+languages = ["sql"]
+language_id = "sql"
+source = { kind = "path", program = "fixture-sql" }
+args = ["--stdio"]
+version = ["--version"]
+features = ["hover", "completion", "definition"]
+initialization_options = { offline = true }
+settings = { connect = false }
+effects = []
+adds = "Offers SQL definitions and completions."

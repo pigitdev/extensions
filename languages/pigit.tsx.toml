@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.tsx"
+version = "1.0.0"
+summary = "TSX."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/ea154a1a222a5be54c2c0d7eea16ead39770d9c1e53103fa5e496620395b6749.vsix"
+sha256 = "ea154a1a222a5be54c2c0d7eea16ead39770d9c1e53103fa5e496620395b6749"
+size = 141664

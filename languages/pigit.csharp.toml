@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.csharp"
+version = "1.0.0"
+summary = "C#."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/0f670dea6ee82b6953e6c010a86fca93020f121b4a716bf1001a46152d6739ff.vsix"
+sha256 = "0f670dea6ee82b6953e6c010a86fca93020f121b4a716bf1001a46152d6739ff"
+size = 318918
+
+[[servers]]
+id = "csharp-ls"
+label = "C#"
+languages = ["csharp"]
+language_id = "csharp"
+source = { kind = "path", program = "csharp-ls" }
+args = ["server", "--stdio"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code", "build", "restore", "network", "writes"]
+adds = "problems, navigation and completion"
+runs = "May run project targets and restore NuGet packages through MSBuild."

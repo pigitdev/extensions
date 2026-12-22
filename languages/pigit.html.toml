@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.html"
+version = "1.0.0"
+summary = "HTML."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/2c22b817646b6a13b46b90d9122f9088b40cbe4afc457aac0df85f8e6a7857f8.vsix"
+sha256 = "2c22b817646b6a13b46b90d9122f9088b40cbe4afc457aac0df85f8e6a7857f8"
+size = 9639

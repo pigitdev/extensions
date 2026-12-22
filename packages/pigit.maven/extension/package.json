@@ -1,0 +1,33 @@
+{
+  "publisher": "pigit",
+  "name": "maven",
+  "displayName": "maven tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.java": "1.0.0",
+      "pigit.kotlin": "1.0.0"
+    },
+    "tools": [
+      "maven"
+    ],
+    "tests": [
+      {
+        "id": "maven-java",
+        "grammar": "java",
+        "query": "queries/java-tests.scm",
+        "runner": "maven",
+        "identity": "file-label"
+      },
+      {
+        "id": "maven-kotlin",
+        "grammar": "kotlin",
+        "query": "queries/kotlin-tests.scm",
+        "runner": "maven",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

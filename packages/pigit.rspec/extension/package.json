@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "rspec",
+  "displayName": "rspec tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.ruby": "1.0.0"
+    },
+    "tools": [
+      "rspec"
+    ],
+    "tests": [
+      {
+        "id": "rspec-ruby",
+        "grammar": "ruby",
+        "query": "queries/ruby-tests.scm",
+        "runner": "rspec",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

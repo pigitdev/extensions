@@ -1,0 +1,43 @@
+{
+  "publisher": "pigit",
+  "name": "jinja",
+  "displayName": "Jinja",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "jinja": "jinja",
+      "jinja2": "jinja",
+      "j2": "jinja"
+    },
+    "grammars": [
+      {
+        "id": "jinja",
+        "language": "jinja",
+        "module": "grammars/jinja.wasm",
+        "entry": "jinja",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  "
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "jinja",
+        "aliases": [
+          "Jinja"
+        ],
+        "extensions": [
+          ".jinja",
+          ".jinja2",
+          ".j2",
+          ".sql.jinja"
+        ]
+      }
+    ]
+  }
+}

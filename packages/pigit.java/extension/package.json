@@ -1,0 +1,72 @@
+{
+  "publisher": "pigit",
+  "name": "java",
+  "displayName": "Java",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "java": "java"
+    },
+    "grammars": [
+      {
+        "id": "java",
+        "language": "java",
+        "module": "grammars/java.wasm",
+        "entry": "java",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm",
+          "brackets": "queries/brackets.scm",
+          "outline": "queries/outline.scm"
+        },
+        "indent": "    ",
+        "definitions": {
+          "class_declaration": [
+            "Class",
+            "class"
+          ],
+          "interface_declaration": [
+            "Interface",
+            "interface"
+          ],
+          "enum_declaration": [
+            "Enum",
+            "enum"
+          ],
+          "record_declaration": [
+            "Record",
+            "record"
+          ],
+          "method_declaration": [
+            "Method",
+            "method"
+          ],
+          "constructor_declaration": [
+            "Constructor",
+            "ctor"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "jdtls"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "java",
+        "aliases": [
+          "Java"
+        ],
+        "extensions": [
+          ".java"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "publisher": "pigit",
+  "name": "dart",
+  "displayName": "Dart",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "dart": "dart"
+    },
+    "grammars": [
+      {
+        "id": "dart",
+        "language": "dart",
+        "module": "grammars/dart.wasm",
+        "entry": "dart",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm"
+        },
+        "indent": "  ",
+        "definitions": {
+          "class_definition": [
+            "Class",
+            "class"
+          ],
+          "function_signature": [
+            "Function",
+            "fn"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "dart-analysis"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "dart",
+        "aliases": [
+          "Dart"
+        ],
+        "extensions": [
+          ".dart"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

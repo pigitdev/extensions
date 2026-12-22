@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "sql": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/derekstride/tree-sitter-sql.git",
+      "sha256": "711e236e1ae0708f911d8413c3b5656f522416cba683ea91589aebc49eda1b5a",
+      "crate": "tree-sitter-sequel",
+      "version": "0.3.13",
+      "revision": "4cd7224bfcf1fee23227c4d626760341c9b26772",
+      "wasm": "2208aae4442907a90edba0fd14afb5003af6290397b326c77c28e4a761afb63d",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d",
+    "LICENSES/sql.txt": "3b3e4e4252d5d7d1c18e1257005f23242bf0580ad619204fd093c99b8c56748d"
+  }
+}

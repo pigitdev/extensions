@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.nextest"
+version = "1.0.0"
+summary = "nextest tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/98c35c9fe69a76abb523693f4f0c88585752109fc17b2890b3405c44a5dd49ee.vsix"
+sha256 = "98c35c9fe69a76abb523693f4f0c88585752109fc17b2890b3405c44a5dd49ee"
+size = 1663
+
+[[runners]]
+id = "nextest"
+languages = ["rust"]
+source = { kind = "path", program = "cargo" }
+report = "nextest"
+adapter = "nextest"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["cargo", "nextest", "run"], ["cargo", "nextest", "r"]]
+run = [{ literal = "nextest" }, { literal = "run" }]
+list = [{ literal = "nextest" }, { literal = "list" }, { literal = "--message-format" }, { literal = "json" }]

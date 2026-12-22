@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.jinja"
+version = "1.0.0"
+summary = "Jinja."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4fc884ec979b9b73966c845b6f3f5ebae069c565a14a5a04d7e5d41004bf6344.vsix"
+sha256 = "4fc884ec979b9b73966c845b6f3f5ebae069c565a14a5a04d7e5d41004bf6344"
+size = 29748

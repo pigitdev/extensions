@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.yaml"
+version = "1.0.0"
+summary = "YAML."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/8d554db3bde482da48e9bc75d5dc31862a658be5cd462d2158c62e592fab25f5.vsix"
+sha256 = "8d554db3bde482da48e9bc75d5dc31862a658be5cd462d2158c62e592fab25f5"
+size = 37360

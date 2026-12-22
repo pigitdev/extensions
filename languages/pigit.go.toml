@@ -1,0 +1,44 @@
+schema = 1
+id = "pigit.go"
+version = "1.0.0"
+summary = "Go."
+uses = ["language", "grammar", "server-profile", "run-preset", "formatter"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/a83e792a925d246ac58c52588ce7e5cfcc550c18919ae9df67b9143a9743778d.vsix"
+sha256 = "a83e792a925d246ac58c52588ce7e5cfcc550c18919ae9df67b9143a9743778d"
+size = 41967
+
+[[servers]]
+id = "gopls"
+label = "Go"
+languages = ["go"]
+language_id = "go"
+source = { kind = "path", program = "gopls" }
+args = []
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["network", "writes"]
+adds = "type hints, problems and completion"
+version = ["version"]
+zed = "gopls"
+initialization_options = { hints = { assignVariableTypes = true, compositeLiteralFields = true, compositeLiteralTypes = true, constantValues = true, functionTypeParameters = true, parameterNames = true, rangeVariableTypes = true } }
+runs = "Go may fetch dependencies and write its module cache."
+
+[[presets]]
+id = "go-run"
+label = "Go run"
+languages = ["go"]
+source = { kind = "path", program = "go" }
+roots = ["go.mod"]
+args = [{ literal = "run" }, { literal = "." }]
+effects = ["project-code", "build", "network", "writes"]
+runs = "Builds and runs this package. Go may download dependencies."
+
+[[formatters]]
+id = "gofmt"
+languages = ["go"]
+source = { kind = "path", program = "gofmt" }
+effects = []
+args = []
+input = "stdin"
+output = "stdout"

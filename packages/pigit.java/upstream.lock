@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "java": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter/tree-sitter-java",
+      "sha256": "0aa6cbcdc8c679b214e616fd3300da67da0e492e066df01bcf5a5921a71e90d6",
+      "crate": "tree-sitter-java",
+      "version": "0.23.5",
+      "revision": "94703d5a6bed02b98e438d7cad1136c01a60ba2c",
+      "wasm": "e02ccc0bf19edbb20abb15607ace649acd791a4798fa1a7f97db52dfa1464255",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/java.txt": "52ed137b039cd9c46409bc22e89938af911c95b157feae2d040b51e6084369a7",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

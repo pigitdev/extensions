@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "phpunit",
+  "displayName": "phpunit tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.php": "1.0.0"
+    },
+    "tools": [
+      "phpunit"
+    ],
+    "tests": [
+      {
+        "id": "phpunit-php",
+        "grammar": "php",
+        "query": "queries/php-tests.scm",
+        "runner": "phpunit",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

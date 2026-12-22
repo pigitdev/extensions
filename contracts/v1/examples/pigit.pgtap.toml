@@ -1,0 +1,21 @@
+# Contract fixture. The URL, hash, size and licence are examples.
+schema = 1
+id = "pigit.pgtap"
+version = "1.0.0"
+summary = "Find pgTAP assertions and offer to run their SQL file."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://example.invalid/pigit.pgtap-1.0.0.vsix"
+sha256 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+size = 1024
+
+[[runners]]
+id = "pg-prove"
+languages = ["sql"]
+source = { kind = "path", program = "pg_prove" }
+report = "tap"
+run = [{ literal = "-v" }, { slot = "absolute-file" }]
+run_file = [{ literal = "-v" }, { slot = "absolute-file" }]
+effects = ["database", "project-code", "writes"]
+runs = "Connects to PostgreSQL and runs the SQL in this file. The SQL can change data."

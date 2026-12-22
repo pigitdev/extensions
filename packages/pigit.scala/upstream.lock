@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "scala": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter/tree-sitter-scala",
+      "sha256": "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3",
+      "crate": "tree-sitter-scala",
+      "version": "0.26.14",
+      "revision": "c79c32802938e735c11877af1cff14a3ef88488e",
+      "wasm": "f678426d0883564ed6bd2740c7321841ba5141afd1d9addd3d3577ca6b80eab3",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d",
+    "LICENSES/scala.txt": "1f95ed26e1f4074074c9c7083e61c0a9e4c3b9f435745044995f3beb4ed28575"
+  }
+}

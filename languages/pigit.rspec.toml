@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.rspec"
+version = "1.0.0"
+summary = "rspec tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/1a760c3f87243b599d81969c1859f949d0b5fd7031d00179efb6eb66336a17ab.vsix"
+sha256 = "1a760c3f87243b599d81969c1859f949d0b5fd7031d00179efb6eb66336a17ab"
+size = 1714
+
+[[runners]]
+id = "rspec"
+languages = ["ruby"]
+source = { kind = "path", program = "rspec" }
+report = "rspec"
+adapter = "rspec"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["rspec"]]
+run = [{ literal = "--format" }, { literal = "json" }, { literal = "--out" }, { slot = "report-file" }]
+list = [{ literal = "--dry-run" }, { literal = "--format" }, { literal = "json" }]

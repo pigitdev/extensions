@@ -1,0 +1,21 @@
+schema = 1
+id = "pigit.maven"
+version = "1.0.0"
+summary = "maven tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/a62ec60fb8f442ef0e269e4ece8bd5ee5542d519b33f23ac6fea42a3dfd816b6.vsix"
+sha256 = "a62ec60fb8f442ef0e269e4ece8bd5ee5542d519b33f23ac6fea42a3dfd816b6"
+size = 1962
+
+[[runners]]
+id = "maven"
+languages = ["java", "kotlin"]
+source = { kind = "path", program = "mvn" }
+report = "junit"
+adapter = "maven"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["mvn", "test"], ["mvnw", "test"]]
+run = [{ literal = "test" }]

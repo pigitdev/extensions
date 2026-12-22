@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "go-tests",
+  "displayName": "go-tests tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.go": "1.0.0"
+    },
+    "tools": [
+      "go-tests"
+    ],
+    "tests": [
+      {
+        "id": "go-tests-go",
+        "grammar": "go",
+        "query": "queries/go-tests.scm",
+        "runner": "go-tests",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

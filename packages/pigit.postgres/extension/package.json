@@ -1,0 +1,52 @@
+{
+  "publisher": "pigit",
+  "name": "postgres",
+  "displayName": "PostgreSQL",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "postgres": "postgres",
+      "pgsql": "postgres",
+      "psql": "postgres",
+      "postgresql": "postgres"
+    },
+    "grammars": [
+      {
+        "id": "postgres",
+        "language": "postgres",
+        "module": "grammars/postgres.wasm",
+        "entry": "postgres",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "injections": "queries/injections.scm"
+        },
+        "indent": "  "
+      }
+    ],
+    "requires": {
+      "pigit.plpgsql": "1.0.0",
+      "pigit.sql": "1.0.0"
+    },
+    "tools": [
+      "postgres-language-server"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "postgres",
+        "aliases": [
+          "PostgreSQL"
+        ],
+        "extensions": [
+          ".pgsql",
+          ".psql",
+          ".postgresql"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

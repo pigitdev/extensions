@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "solidity": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/JoranHonig/tree-sitter-solidity",
+      "sha256": "4eacf8875b70879f0cb670c60b233ad0b68752d9e1474e6c3ef168eea8a90b25",
+      "crate": "tree-sitter-solidity",
+      "version": "1.2.13",
+      "revision": "4e938a46c7030dd001bc99e1ac0f0c750ac98254",
+      "wasm": "00d2b7c114785db69ad608d726fb4896148953b079a555f49ee8385c9c9b4b84",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d",
+    "LICENSES/solidity.txt": "8844f0cc9b76b9c8a9d0251904eb7536b6bb9976e0ec577e8f27ab96d42523ef"
+  }
+}

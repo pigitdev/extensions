@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.kotlin"
+version = "1.0.0"
+summary = "Kotlin."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/1a571347ea4c104355da75c7ae4805ed7de73044184a37468007c2f9c03a7dbb.vsix"
+sha256 = "1a571347ea4c104355da75c7ae4805ed7de73044184a37468007c2f9c03a7dbb"
+size = 396767
+
+[[servers]]
+id = "intellij-server"
+label = "Kotlin"
+languages = ["kotlin"]
+language_id = "kotlin"
+source = { kind = "path", program = "intellij-server" }
+args = ["--stdio"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code", "build", "restore", "network", "writes"]
+adds = "problems, navigation and completion"
+runs = "Imports the project and may run Gradle, fetch dependencies and write caches."

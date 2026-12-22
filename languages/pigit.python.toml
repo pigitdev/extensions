@@ -1,0 +1,23 @@
+schema = 1
+id = "pigit.python"
+version = "1.0.0"
+summary = "Python."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/f31ed5ec7e83dd4cc34fddc58cc6262d26644f0817e18098911c48c84656be39.vsix"
+sha256 = "f31ed5ec7e83dd4cc34fddc58cc6262d26644f0817e18098911c48c84656be39"
+size = 68380
+
+[[servers]]
+id = "pyright"
+label = "Python"
+languages = ["python"]
+language_id = "python"
+source = { kind = "path", program = "pyright-langserver" }
+args = ["--stdio"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = []
+adds = "types, problems and completion"
+version = ["--version"]
+teller = "pyright"

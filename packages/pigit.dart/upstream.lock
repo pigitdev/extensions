@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "dart": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/nielsenko/tree-sitter-dart",
+      "sha256": "325dd1e24ee9ee21111e9c43680ae7d6010aaa9f282b048a99b9c7163c1cf553",
+      "crate": "tree-sitter-dart",
+      "version": "0.2.0",
+      "revision": "b57d734c84f510bbd524097902cab671e4dbfca9",
+      "wasm": "3fc42c938f087a78f6ed0adacaaf83d3c668172dd2aeec0065a6ed443ec85caf",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/dart.txt": "37255daf7e1cfaa7f90f56bcfe02d8dd4452587fabec5fae84790344ae3a3be2",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

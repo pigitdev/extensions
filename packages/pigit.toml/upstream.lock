@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "toml": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter-grammars/tree-sitter-toml",
+      "sha256": "e9adc2c898ae49730e857d75be403da3f92bb81d8e37a2f918a08dd10de5ebb1",
+      "crate": "tree-sitter-toml-ng",
+      "version": "0.7.0",
+      "revision": "64b56832c2cffe41758f28e05c756a3a98d16f41",
+      "wasm": "3a8dc2ed58c12dcdf7dd8a9c39d2b289f299fe148a4681712f4ddd3ccdd78521",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d",
+    "LICENSES/toml.txt": "b727eee929bee836e8102cecf749a795b199f291b58c885bcd81cae727ac5a46"
+  }
+}

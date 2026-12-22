@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "mix",
+  "displayName": "mix tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.elixir": "1.0.0"
+    },
+    "tools": [
+      "mix"
+    ],
+    "tests": [
+      {
+        "id": "mix-elixir",
+        "grammar": "elixir",
+        "query": "queries/elixir-tests.scm",
+        "runner": "mix",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

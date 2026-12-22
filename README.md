@@ -11,7 +11,7 @@ language server names one more file: the program PiGit may start.
 
 ## Language packs
 
-The [language pack plan](docs/language-packs.md) describes the proposed
+The [language pack guide](docs/language-packs.md) describes the
 source folders, compatibility rules and publication order. The current
 index below stays available to existing PiGit installations.
 
@@ -146,7 +146,7 @@ another extension or version than the entry says, names no licence, holds a
 link, brings none of what `uses` names, or does not hold the server its
 `[server]` names.
 
-Needs Python 3.11 or later and nothing else.
+Needs Python 3.11 or later and jsonschema 4.
 
 ## Not here yet
 

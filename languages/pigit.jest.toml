@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.jest"
+version = "1.0.0"
+summary = "jest tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4acae809e0dcbf318661b4a1c8732dcdf9f932e632eb8b0921658b4fac469ed9.vsix"
+sha256 = "4acae809e0dcbf318661b4a1c8732dcdf9f932e632eb8b0921658b4fac469ed9"
+size = 2260
+
+[[runners]]
+id = "jest"
+languages = ["javascript", "typescript", "tsx"]
+source = { kind = "path", program = "jest" }
+report = "jest"
+adapter = "jest"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["jest"]]
+run = [{ literal = "--json" }, { literal = "--outputFile" }, { slot = "report-file" }]
+scripts = ["jest"]

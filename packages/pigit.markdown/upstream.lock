@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "markdown": {
+      "directory": "tree-sitter-markdown",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter-grammars/tree-sitter-markdown",
+      "sha256": "8ed661bfe3c264961425f77cd89ad2998bf5d629e71ce8bab1e5d7e940d6246e",
+      "crate": "tree-sitter-md",
+      "version": "0.5.4",
+      "revision": "41ff24a6c775492c543b09228aeb98d1cd2b3a0f",
+      "wasm": "269ef2fc82299dac839c8e0a3d15aed621ec6dd285c4bad07cda619ddbbbcd13",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/markdown.txt": "52ec8a1bf8256511e2a92613e0bb41ffefba3897f16fa958d7bb28c466dd4804",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

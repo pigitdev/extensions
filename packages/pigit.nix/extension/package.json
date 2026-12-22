@@ -1,0 +1,41 @@
+{
+  "publisher": "pigit",
+  "name": "nix",
+  "displayName": "Nix",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "nix": "nix"
+    },
+    "grammars": [
+      {
+        "id": "nix",
+        "language": "nix",
+        "module": "grammars/nix.wasm",
+        "entry": "nix",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "expando": "_",
+        "definitions": {}
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "nix",
+        "aliases": [
+          "Nix"
+        ],
+        "extensions": [
+          ".nix"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

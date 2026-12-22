@@ -1,0 +1,47 @@
+{
+  "publisher": "pigit",
+  "name": "elixir",
+  "displayName": "Elixir",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "elixir": "elixir",
+      "ex": "elixir",
+      "exs": "elixir"
+    },
+    "grammars": [
+      {
+        "id": "elixir",
+        "language": "elixir",
+        "module": "grammars/elixir.wasm",
+        "entry": "elixir",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "expando": "µ",
+        "definitions": {}
+      }
+    ],
+    "tools": [
+      "expert"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "elixir",
+        "aliases": [
+          "Elixir"
+        ],
+        "extensions": [
+          ".ex",
+          ".exs"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

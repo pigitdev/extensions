@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reviewed language entry, version 1. Validate TOML after decoding.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema","id","version","summary","uses","package"],
+  "properties": {
+    "schema": {"const":1},
+    "id": {"$ref":"#/$defs/pack"},
+    "version": {"$ref":"#/$defs/version"},
+    "summary": {"type":"string","minLength":1,"maxLength":200,"pattern":"^[^\\r\\n]+$"},
+    "uses": {
+      "type": "array",
+      "items": {
+        "enum": ["language","grammar","test-query","server-profile","test-runner","formatter","run-preset"]
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "package": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": ["any","linux-x64","linux-arm64","darwin-x64","darwin-arm64","win32-x64","win32-arm64"]
+      },
+      "additionalProperties": {"$ref":"#/$defs/pin"},
+      "if": {"required":["any"]},
+      "then": {"maxProperties":1}
+    },
+    "servers": {
+      "type": "array",
+      "items": {"$ref":"#/$defs/server"},
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "runners": {
+      "type": "array",
+      "items": {"$ref":"#/$defs/runner"},
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "formatters": {
+      "type": "array",
+      "items": {"$ref":"#/$defs/formatter"},
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "presets": {
+      "type": "array",
+      "items": {"$ref":"#/$defs/preset"},
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "id": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[a-z0-9][a-z0-9_+-]*$"},
+    "pack": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 257,
+      "pattern": "^[a-z0-9][a-z0-9_-]*[.][a-z0-9][a-z0-9._+-]*$"
+    },
+    "version": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[0-9A-Za-z][0-9A-Za-z.+_-]*$"},
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[a-zA-Z0-9_+@-][a-zA-Z0-9._+@-]*(/[a-zA-Z0-9_+@-][a-zA-Z0-9._+@-]*)*$"
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url","sha256","size"],
+      "properties": {
+        "url": {"type":"string","minLength":1,"maxLength":2048,"pattern":"^https://[^/@?#\\s]+/[^\\s#]+$"},
+        "sha256": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-f0-9]{64}$"},
+        "size": {"type":"integer","minimum":1,"maximum":268435456}
+      }
+    },
+    "words": {
+      "type": "array",
+      "items": {"type":"string","minLength":1,"maxLength":512},
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "argv": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["literal"],
+            "properties": {"literal":{"type":"string","minLength":1,"maxLength":512}}
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slot"],
+            "properties": {
+              "slot": {"enum":["absolute-file","root","case","exact-regex","go-subtest","report-file"]}
+            }
+          }
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind","program"],
+          "properties": {"kind":{"const":"path"},"program":{"$ref":"#/$defs/id"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind","program"],
+          "properties": {"kind":{"const":"package"},"program":{"$ref":"#/$defs/path"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind","server"],
+          "properties": {"kind":{"const":"carrier"},"server":{"$ref":"#/$defs/id"}}
+        }
+      ]
+    },
+    "editor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prefix","program"],
+      "properties": {
+        "prefix": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[a-zA-Z0-9._+-]+$"},
+        "program": {"$ref":"#/$defs/path"}
+      }
+    },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","languages","source","effects","language_id","features","adds"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "languages": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/id"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "roots": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/path"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "source": {"$ref":"#/$defs/source"},
+        "effects": {
+          "type": "array",
+          "items": {"enum":["project-code","build","restore","network","database","writes"]},
+          "minItems": 0,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "runs": {"type":"string","minLength":1,"maxLength":200,"pattern":"^[^\\r\\n]+$"},
+        "label": {"type":"string","minLength":1,"maxLength":128},
+        "language_id": {"$ref":"#/$defs/id"},
+        "language_ids": {"type":"object","maxProperties":64,"propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"$ref":"#/$defs/id"}},
+        "version": {"$ref":"#/$defs/words"},
+        "teller": {"$ref":"#/$defs/id"},
+        "args": {"$ref":"#/$defs/words"},
+        "data_flag": {"type":"string","minLength":1,"maxLength":64},
+        "vscode": {"$ref":"#/$defs/editor"},
+        "zed": {"type":"string","minLength":1,"maxLength":256,"pattern":"^[a-zA-Z0-9_+-]+(/[a-zA-Z0-9_+-]+)*(/([.]bin))?$"},
+        "features": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "hover",
+              "completion",
+              "definition",
+              "references",
+              "diagnostics",
+              "inlay-hints",
+              "code-actions"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "initialization_options": {"type":"object"},
+        "settings": {"type":"object"},
+        "adds": {"type":"string","minLength":1,"maxLength":200}
+      }
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","languages","source","effects","report","run"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "languages": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/id"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "roots": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/path"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "source": {"$ref":"#/$defs/source"},
+        "effects": {
+          "type": "array",
+          "items": {"enum":["project-code","build","restore","network","database","writes"]},
+          "minItems": 0,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "runs": {"type":"string","minLength":1,"maxLength":200,"pattern":"^[^\\r\\n]+$"},
+        "recognize": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {"type":"array","minItems":1,"maxItems":8,"items":{"type":"string","minLength":1,"maxLength":128}}
+        },
+        "scripts": {"type":"array","minItems":1,"maxItems":16,"items":{"$ref":"#/$defs/id"}},
+        "adapter": {
+          "enum": ["node","pytest","unittest","vitest","jest","mocha","bun","deno","maven","gradle","dotnet","ctest","phpunit","rspec","minitest","mix","swift","dart","flutter","pg-prove","pg-regress","dbt","go","libtest","nextest"]
+        },
+        "report": {"enum":["tap","junit","ctrf","go-json","libtest","nextest","python","jest","mocha","trx","ctest","teamcity","rspec","minitest","mix","swift","dart","pg-regress","dbt"]},
+        "list": {"$ref":"#/$defs/argv"},
+        "run": {"$ref":"#/$defs/argv"},
+        "run_file": {"$ref":"#/$defs/argv"},
+        "run_case": {"$ref":"#/$defs/argv"}
+      }
+    },
+    "formatter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","languages","source","effects","args","input","output"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "languages": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/id"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "roots": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/path"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "source": {"$ref":"#/$defs/source"},
+        "effects": {
+          "type": "array",
+          "items": {"enum":["project-code","build","restore","network","database","writes"]},
+          "minItems": 0,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "runs": {"type":"string","minLength":1,"maxLength":200,"pattern":"^[^\\r\\n]+$"},
+        "args": {"$ref":"#/$defs/argv"},
+        "input": {"const":"stdin"},
+        "output": {"const":"stdout"}
+      }
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","languages","source","effects","args","label"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "languages": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/id"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "roots": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/path"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "source": {"$ref":"#/$defs/source"},
+        "effects": {
+          "type": "array",
+          "items": {"enum":["project-code","build","restore","network","database","writes"]},
+          "minItems": 0,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "runs": {"type":"string","minLength":1,"maxLength":200,"pattern":"^[^\\r\\n]+$"},
+        "args": {"$ref":"#/$defs/argv"},
+        "label": {"type":"string","minLength":1,"maxLength":128}
+      }
+    }
+  }
+}

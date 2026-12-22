@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "pgtap",
+  "displayName": "pgtap tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.sql": "1.0.0"
+    },
+    "tools": [
+      "pgtap"
+    ],
+    "tests": [
+      {
+        "id": "pgtap-sql",
+        "grammar": "sql",
+        "query": "queries/sql-tests.scm",
+        "runner": "pgtap",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

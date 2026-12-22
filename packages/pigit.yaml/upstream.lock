@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "yaml": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter-grammars/tree-sitter-yaml",
+      "sha256": "53c223db85f05e34794f065454843b0668ebc15d240ada63e2b5939f43ce7c97",
+      "crate": "tree-sitter-yaml",
+      "version": "0.7.2",
+      "revision": "7708026449bed86239b1cd5bce6e3c34dbca6415",
+      "wasm": "e8131f166a814722872c9d391461d1b6f544573123ccfd9d96746b80a88e85df",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d",
+    "LICENSES/yaml.txt": "2d181298822a124f6d106118dcc69c8d4d26ac668559be29682c452e712b0947"
+  }
+}

@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.css"
+version = "1.0.0"
+summary = "CSS."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/5fd88009520d891f142ad2fa00857b648c39a8e5043f36057b492a104397dda4.vsix"
+sha256 = "5fd88009520d891f142ad2fa00857b648c39a8e5043f36057b492a104397dda4"
+size = 24592

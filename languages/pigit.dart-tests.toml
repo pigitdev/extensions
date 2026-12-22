@@ -1,0 +1,21 @@
+schema = 1
+id = "pigit.dart-tests"
+version = "1.0.0"
+summary = "dart-tests tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/f7a0c28726392fc28c6ebfb70421f856f88a8725a77b49f925d33ec41ca2b97b.vsix"
+sha256 = "f7a0c28726392fc28c6ebfb70421f856f88a8725a77b49f925d33ec41ca2b97b"
+size = 1689
+
+[[runners]]
+id = "dart-tests"
+languages = ["dart"]
+source = { kind = "path", program = "dart" }
+report = "dart"
+adapter = "dart"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["dart", "test"]]
+run = [{ literal = "test" }, { literal = "--reporter" }, { literal = "json" }]

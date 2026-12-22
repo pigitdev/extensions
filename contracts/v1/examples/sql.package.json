@@ -1,0 +1,34 @@
+{
+  "publisher": "pigit",
+  "name": "sql",
+  "displayName": "SQL",
+  "version": "1.0.0",
+  "license": "MIT",
+  "contributes": {
+    "languages": [
+      {
+        "id": "sql",
+        "aliases": ["SQL"],
+        "extensions": [".sql"],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  },
+  "pigit": {
+    "schema": 1,
+    "fences": { "sql": "sql" },
+    "grammars": [
+      {
+        "id": "sql",
+        "language": "sql",
+        "entry": "sql",
+        "module": "grammars/sql.wasm",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "outline": "queries/outline.scm"
+        }
+      }
+    ],
+    "tools": ["fixture-sql"]
+  }
+}

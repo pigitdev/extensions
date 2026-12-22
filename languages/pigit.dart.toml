@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.dart"
+version = "1.0.0"
+summary = "Dart."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/a41a396d720eaa343308e5bc9302c4657c9ec8c8af8dc7b742fa4afd98fb4ea1.vsix"
+sha256 = "a41a396d720eaa343308e5bc9302c4657c9ec8c8af8dc7b742fa4afd98fb4ea1"
+size = 120553
+
+[[servers]]
+id = "dart-analysis"
+label = "Dart"
+languages = ["dart"]
+language_id = "dart"
+source = { kind = "path", program = "dart" }
+args = ["language-server", "--protocol=lsp"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code", "restore", "network", "writes"]
+adds = "problems, navigation and completion"
+runs = "Analysis may load plugins and fetch packages."

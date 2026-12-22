@@ -1,0 +1,23 @@
+schema = 1
+id = "pigit.mocha"
+version = "1.0.0"
+summary = "mocha tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/d85a9c3ebc62762025b3e66e9214539d754d8940d3f2c65eafb204fda13ad892.vsix"
+sha256 = "d85a9c3ebc62762025b3e66e9214539d754d8940d3f2c65eafb204fda13ad892"
+size = 2262
+
+[[runners]]
+id = "mocha"
+languages = ["javascript", "typescript", "tsx"]
+source = { kind = "path", program = "mocha" }
+report = "mocha"
+adapter = "mocha"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["mocha"]]
+run = [{ literal = "--reporter" }, { literal = "json-stream" }]
+scripts = ["mocha"]
+list = [{ literal = "--dry-run" }, { literal = "--reporter" }, { literal = "json" }]

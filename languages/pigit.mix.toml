@@ -1,0 +1,21 @@
+schema = 1
+id = "pigit.mix"
+version = "1.0.0"
+summary = "mix tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/04de84c763b980d949c20dd5dbf01d09bfd5e5a55fa582bff909cf350eaa90bb.vsix"
+sha256 = "04de84c763b980d949c20dd5dbf01d09bfd5e5a55fa582bff909cf350eaa90bb"
+size = 1670
+
+[[runners]]
+id = "mix"
+languages = ["elixir"]
+source = { kind = "path", program = "mix" }
+report = "mix"
+adapter = "mix"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["mix", "test"]]
+run = [{ literal = "test" }, { literal = "--trace" }]

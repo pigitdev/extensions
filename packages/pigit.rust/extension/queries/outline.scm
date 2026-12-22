@@ -1,0 +1,11 @@
+(const_item name: (_) @name) @item
+(enum_item name: (_) @name) @item
+(function_item name: (_) @name) @item
+(function_signature_item name: (_) @name) @item
+(macro_definition name: (_) @name) @item
+(mod_item name: (_) @name) @item
+(static_item name: (_) @name) @item
+(struct_item name: (_) @name) @item
+(trait_item name: (_) @name) @item
+(type_item name: (_) @name) @item
+(union_item name: (_) @name) @item

@@ -1,0 +1,23 @@
+schema = 1
+id = "pigit.postgres"
+version = "1.0.0"
+summary = "PostgreSQL."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/107a24f9655d49b65351a59fea4d417bcbe90c96cc4934aa97eb61fe580c7bbb.vsix"
+sha256 = "107a24f9655d49b65351a59fea4d417bcbe90c96cc4934aa97eb61fe580c7bbb"
+size = 738037
+
+[[servers]]
+id = "postgres-language-server"
+label = "PostgreSQL"
+languages = ["postgres", "plpgsql", "sql"]
+language_id = "sql"
+source = { kind = "path", program = "postgres-language-server" }
+args = ["lsp-proxy"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["database", "network", "writes"]
+adds = "problems, navigation and completion"
+language_ids = { postgres = "sql", plpgsql = "sql", sql = "sql" }
+runs = "Can connect to PostgreSQL and read the database schema using project settings."

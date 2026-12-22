@@ -71,6 +71,10 @@ def check_effects(role, tool):
     require(not effects or tool.get("runs"), "the offer must describe the effects")
     if role in ("presets", "runners"):
         require("project-code" in effects, "tool runs project code")
+    if role == "runners" and "adapter" not in tool:
+        require(not tool.get("scripts") and tool.get("report") in
+                {"tap", "junit", "ctrf", "go-json", "libtest", "nextest"},
+                "this report needs an adapter")
     if role == "servers":
         require(len(json.dumps([tool.get("settings"), tool.get("initialization_options")]))
                 <= 65536, "settings too large")
@@ -200,16 +204,21 @@ def graph(found):
                 require(row["id"] not in kind, "conflicting ID " + row["id"])
                 kind[row["id"]] = key
     for key, (entry, manifest) in found.items():
-        seen = set()
+        seen = {}
 
         def visit(name, stack):
             require(name not in stack and len(stack) < 16, "dependency cycle or depth")
             require(name in found, f"missing dependency {name}")
-            seen.add(name)
-            require(len(seen) <= 64, "too many dependencies")
+            if name in seen:
+                return seen[name]
+            depth = 1
             for dep, v in found[name][1]["pigit"].get("requires", {}).items():
-                visit(dep, stack + [name])
+                depth = max(depth, 1 + visit(dep, stack + [name]))
                 require(found[dep][0]["version"] == v, f"wrong version {dep}")
+
+            require(depth <= 16 and len(seen) < 64, "too many dependencies")
+            seen[name] = depth
+            return depth
 
         visit(key, [])
         p = manifest["pigit"]

@@ -79,7 +79,15 @@ class LanguagePacks(unittest.TestCase):
         for argv in ([{"slot": "case"}], [{"literal": "run"}], [{"literal": "|"}]):
             with self.assertRaises(ValueError):
                 lang.check_effects("runners", {"effects": ["project-code"],
-                                               "runs": "Runs tests.", "run_file": argv})
+                                               "report": "tap", "runs": "Runs tests.",
+                                               "run_file": argv})
+
+    def test_an_unadapted_runner_needs_a_common_report(self):
+        runner = {"effects": ["project-code"], "runs": "Runs tests.", "report": "ctrf"}
+        lang.check_effects("runners", runner)
+        for change in ({"report": "dbt"}, {"scripts": ["npm"]}):
+            with self.assertRaisesRegex(ValueError, "needs an adapter"):
+                lang.check_effects("runners", {**runner, **change})
 
     def test_versions_platforms_and_unknown_fields_are_closed(self):
         for patch in ({"schema": 2}, {"uses": ["native"]}, {"shell": True},

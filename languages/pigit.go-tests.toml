@@ -1,7 +1,7 @@
 schema = 1
 id = "pigit.go-tests"
 version = "1.0.0"
-summary = "go-tests tests."
+summary = "Go tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]

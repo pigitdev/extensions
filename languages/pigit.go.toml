@@ -29,7 +29,7 @@ id = "go-run"
 label = "Go run"
 languages = ["go"]
 source = { kind = "path", program = "go" }
-roots = ["go.mod"]
+roots = ["go.mod", "main.go"]
 args = [{ literal = "run" }, { literal = "." }]
 effects = ["project-code", "build", "network", "writes"]
 runs = "Builds and runs this package. Go may download dependencies."

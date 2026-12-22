@@ -1,7 +1,7 @@
 schema = 1
 id = "pigit.dbt"
 version = "1.0.0"
-summary = "dbt tests."
+summary = "dbt tests and Jinja in SQL."
 uses = ["test-runner"]
 
 [package.any]

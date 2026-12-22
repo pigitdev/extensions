@@ -17,6 +17,7 @@
         "entry": "sql",
         "queries": {
           "highlights": "queries/highlights.scm",
+          "injections": "queries/injections.scm",
           "folds": "queries/folds.scm",
           "outline": "queries/outline.scm"
         },

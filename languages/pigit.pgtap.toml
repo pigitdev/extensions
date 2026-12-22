@@ -1,7 +1,7 @@
 schema = 1
 id = "pigit.pgtap"
 version = "1.0.0"
-summary = "pgtap tests."
+summary = "pgTAP tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]

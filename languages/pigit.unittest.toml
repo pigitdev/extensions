@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.unittest"
 version = "1.0.0"
-summary = "unittest tests."
+summary = "Python unittest."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/5592e90bdee1fe5fb44cc708bd7eb5a28d6bf5ae3efb97e5c7ed246197b907b6.vsix"
-sha256 = "5592e90bdee1fe5fb44cc708bd7eb5a28d6bf5ae3efb97e5c7ed246197b907b6"
-size = 1655
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/bebbb89aaa61469541429ba9cd35555ba95e00343d4350c868fb86ee45975959.vsix"
+sha256 = "bebbb89aaa61469541429ba9cd35555ba95e00343d4350c868fb86ee45975959"
+size = 1657
 
 [[runners]]
 id = "unittest"

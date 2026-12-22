@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.vitest"
 version = "1.0.0"
-summary = "vitest tests."
+summary = "Vitest."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/127fb25fcc816b6770dec0153553bcc0a77ac911468267f94015c2e4baae25e4.vsix"
-sha256 = "127fb25fcc816b6770dec0153553bcc0a77ac911468267f94015c2e4baae25e4"
-size = 2261
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/774045304bbbf172703d7bcab8842f722a9bf2086bd314ae0ee8320107ca86a1.vsix"
+sha256 = "774045304bbbf172703d7bcab8842f722a9bf2086bd314ae0ee8320107ca86a1"
+size = 2259
 
 [[runners]]
 id = "vitest"

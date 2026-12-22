@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.pgxs"
 version = "1.0.0"
-summary = "pgxs tests."
+summary = "PostgreSQL regression tests."
 uses = ["test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/11ac1f92ce4119cd7c5c6a437b07a6e24335c0efd7a3013c04c361ebce550818.vsix"
-sha256 = "11ac1f92ce4119cd7c5c6a437b07a6e24335c0efd7a3013c04c361ebce550818"
-size = 1366
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/5ae07336ea9de9aabad3db8f36844044bbfd26cdd59d56728b98c1c048b63e90.vsix"
+sha256 = "5ae07336ea9de9aabad3db8f36844044bbfd26cdd59d56728b98c1c048b63e90"
+size = 1379
 
 [[runners]]
 id = "pgxs"

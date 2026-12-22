@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.dotnet"
 version = "1.0.0"
-summary = "dotnet tests."
+summary = ".NET tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/04d82a3ecaaab3aeb05151704aa2bfd2382fc061366630a728ec7956f1ccb4f3.vsix"
-sha256 = "04d82a3ecaaab3aeb05151704aa2bfd2382fc061366630a728ec7956f1ccb4f3"
-size = 1704
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/58655332f306ff3ca34e097df09f53d9ed8b9a2f9be6d94fc733bfca827d944e.vsix"
+sha256 = "58655332f306ff3ca34e097df09f53d9ed8b9a2f9be6d94fc733bfca827d944e"
+size = 1709
 
 [[runners]]
 id = "dotnet"

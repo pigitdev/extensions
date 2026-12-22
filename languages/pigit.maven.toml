@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.maven"
 version = "1.0.0"
-summary = "maven tests."
+summary = "Maven tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/a62ec60fb8f442ef0e269e4ece8bd5ee5542d519b33f23ac6fea42a3dfd816b6.vsix"
-sha256 = "a62ec60fb8f442ef0e269e4ece8bd5ee5542d519b33f23ac6fea42a3dfd816b6"
-size = 1962
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/e0eb315d57a9a7f49d7596099ba45069fbdf101cfa8d5594d7de68d3b78f77c8.vsix"
+sha256 = "e0eb315d57a9a7f49d7596099ba45069fbdf101cfa8d5594d7de68d3b78f77c8"
+size = 1964
 
 [[runners]]
 id = "maven"

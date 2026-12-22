@@ -1,7 +1,7 @@
 {
   "publisher": "pigit",
   "name": "dbt",
-  "displayName": "dbt tests",
+  "displayName": "dbt tests and Jinja in SQL",
   "version": "1.0.0",
   "license": "SEE LICENSE IN LICENSES/pigit.txt",
   "pigit": {

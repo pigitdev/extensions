@@ -1,7 +1,7 @@
 {
   "publisher": "pigit",
   "name": "unittest",
-  "displayName": "unittest tests",
+  "displayName": "Python unittest",
   "version": "1.0.0",
   "license": "SEE LICENSE IN LICENSES/pigit.txt",
   "pigit": {

@@ -9,6 +9,12 @@ themes as files and never loads its script. So an entry is a statement about
 files: this package, with this hash, holds these themes. An entry for a
 language server names one more file: the program PiGit may start.
 
+## Language packs
+
+The [language pack plan](docs/language-packs.md) describes the proposed
+source folders, compatibility rules and publication order. The current
+index below stays available to existing PiGit installations.
+
 ## An entry
 
 One file per extension, `extensions/<publisher>.<name>.toml`:

@@ -32,6 +32,37 @@ class LanguagePacks(unittest.TestCase):
                 if p.is_file():
                     self.assertEqual(p.read_bytes(), (two / p.relative_to(one)).read_bytes())
 
+    def test_a_rebuild_removes_only_withdrawn_archives_after_checking_the_release(self):
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            packages = out / "languages/v1/packages"
+            old = lang.digest(b"old") + ".vsix"
+            lang.publish_files(out, {old: b"old"}, b"old index")
+            with self.assertRaises(ValueError):
+                lang.stage(out, legacy={"pigit.go"})
+            self.assertEqual((packages / old).read_bytes(), b"old")
+            self.assertEqual((packages.parent / "index.json").read_bytes(), b"old index")
+            rows = lang.stage(out)
+            self.assertEqual({p.stem for p in packages.iterdir()},
+                             {pin["sha256"] for e in rows["extensions"] for pin in e["package"].values()})
+
+    def test_a_rebuild_never_follows_a_link_or_deletes_an_unknown_file(self):
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            packages = out / "languages/v1/packages"
+            packages.mkdir(parents=True)
+            keep = packages / "keep"
+            keep.write_bytes(b"unrelated")
+            with self.assertRaisesRegex(ValueError, "unexpected file"):
+                lang.publish_files(out, {}, b"index")
+            self.assertEqual(keep.read_bytes(), b"unrelated")
+            other = out / "other"
+            other.mkdir()
+            (other / "languages").symlink_to(packages, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "linked output"):
+                lang.publish_files(other, {}, b"index")
+            self.assertFalse((packages / "v1").exists())
+
     def test_a_grant_and_its_requested_tool_must_agree(self):
         self.row["servers"].clear()
         del self.row["servers"]

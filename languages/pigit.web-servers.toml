@@ -1,0 +1,41 @@
+schema = 1
+id = "pigit.web-servers"
+version = "1.0.0"
+summary = "TypeScript and JavaScript language server."
+uses = ["server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/6dffba165f8048d450d829fc57b190ce382bb3945e7a8809b797c4b7bf900a3d.vsix"
+sha256 = "6dffba165f8048d450d829fc57b190ce382bb3945e7a8809b797c4b7bf900a3d"
+size = 1418
+
+[[servers]]
+id = "vtsls"
+label = "TypeScript and JavaScript"
+languages = ["typescript", "tsx", "javascript"]
+language_id = "typescript"
+source = { kind = "path", program = "vtsls" }
+args = ["--stdio"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code"]
+adds = "type hints, problems and completion"
+version = ["--version"]
+zed = "vtsls/node_modules/.bin"
+initialization_options = { typescript = { inlayHints = { parameterNames = { enabled = "all", suppressWhenArgumentMatchesName = true }, parameterTypes = { enabled = true }, variableTypes = { enabled = true, suppressWhenTypeMatchesName = true }, propertyDeclarationTypes = { enabled = true }, functionLikeReturnTypes = { enabled = true }, enumMemberValues = { enabled = true } } }, javascript = { inlayHints = { parameterNames = { enabled = "all", suppressWhenArgumentMatchesName = true }, parameterTypes = { enabled = true }, variableTypes = { enabled = true, suppressWhenTypeMatchesName = true }, propertyDeclarationTypes = { enabled = true }, functionLikeReturnTypes = { enabled = true }, enumMemberValues = { enabled = true } } } }
+language_ids = { typescript = "typescript", tsx = "typescriptreact", javascript = "javascript", jsx = "javascriptreact" }
+runs = "TypeScript may load plugins from this project."
+
+[[servers]]
+id = "typescript-language-server"
+label = "TypeScript and JavaScript"
+languages = ["typescript", "tsx", "javascript"]
+language_id = "typescript"
+source = { kind = "path", program = "typescript-language-server" }
+args = ["--stdio"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code"]
+adds = "type hints, problems and completion"
+version = ["--version"]
+initialization_options = { preferences = { includeInlayParameterNameHints = "all", includeInlayParameterNameHintsWhenArgumentMatchesName = false, includeInlayFunctionParameterTypeHints = true, includeInlayVariableTypeHints = true, includeInlayVariableTypeHintsWhenTypeMatchesName = false, includeInlayPropertyDeclarationTypeHints = true, includeInlayFunctionLikeReturnTypeHints = true, includeInlayEnumMemberValueHints = true } }
+language_ids = { typescript = "typescript", tsx = "typescriptreact", javascript = "javascript", jsx = "javascriptreact" }
+runs = "May load this project’s TypeScript and plugins."

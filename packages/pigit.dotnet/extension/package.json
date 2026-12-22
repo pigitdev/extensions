@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "dotnet",
+  "displayName": "dotnet tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.csharp": "1.0.0"
+    },
+    "tools": [
+      "dotnet"
+    ],
+    "tests": [
+      {
+        "id": "dotnet-csharp",
+        "grammar": "csharp",
+        "query": "queries/csharp-tests.scm",
+        "runner": "dotnet",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

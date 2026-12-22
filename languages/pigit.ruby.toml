@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.ruby"
+version = "1.0.0"
+summary = "Ruby."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/b2083552efc731f6188889b495a96d0e3a72f620706cf1da907ba2a794a2bd47.vsix"
+sha256 = "b2083552efc731f6188889b495a96d0e3a72f620706cf1da907ba2a794a2bd47"
+size = 165679
+
+[[servers]]
+id = "ruby-lsp"
+label = "Ruby"
+languages = ["ruby"]
+language_id = "ruby"
+source = { kind = "path", program = "ruby-lsp" }
+args = []
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code", "restore", "network", "writes"]
+adds = "problems, navigation and completion"
+runs = "May run Bundler, install gems and load project code."

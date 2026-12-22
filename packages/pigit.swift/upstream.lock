@@ -1,0 +1,20 @@
+{
+  "modules": {
+    "swift": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/alex-pinkus/tree-sitter-swift",
+      "sha256": "2688c06564afa397313e0db17d140a73e2c6a47f3884794614246167c9dd5dfd",
+      "crate": "tree-sitter-swift",
+      "version": "0.7.4",
+      "revision": "171fa3bc343233fe07f5e17205aaada33d778825",
+      "wasm": "e4fd55adca371f7d530a652c9eeaceb3ce82ddd57b2edf1f5a5c5c01c08538c9",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132",
+      "patch": "Trap on scanner allocation failure instead of printing and exiting."
+    }
+  },
+  "notices": {
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d",
+    "LICENSES/swift.txt": "3533cec129bb4bba015c0d61d86dd7c3b7e82110e4d2ff7837a01eff5bad5ccc"
+  }
+}

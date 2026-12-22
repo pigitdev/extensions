@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "bash": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter/tree-sitter-bash",
+      "sha256": "9e5ec769279cc91b561d3df0d8a5deb26b0ad40d183127f409494d6d8fc53062",
+      "crate": "tree-sitter-bash",
+      "version": "0.25.1",
+      "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+      "wasm": "7120ee7dc959db7cb4e708ea7e3fb3369a89a2048581a4ba33336d39ffb6735a",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/bash.txt": "49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

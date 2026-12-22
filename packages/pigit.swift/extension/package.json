@@ -1,0 +1,63 @@
+{
+  "publisher": "pigit",
+  "name": "swift",
+  "displayName": "Swift",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "swift": "swift"
+    },
+    "grammars": [
+      {
+        "id": "swift",
+        "language": "swift",
+        "module": "grammars/swift.wasm",
+        "entry": "swift",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm"
+        },
+        "indent": "  ",
+        "expando": "µ",
+        "definitions": {
+          "class_declaration": [
+            "Class",
+            "class"
+          ],
+          "protocol_declaration": [
+            "Protocol",
+            "protocol"
+          ],
+          "function_declaration": [
+            "Function",
+            "fn"
+          ],
+          "protocol_function_declaration": [
+            "Method",
+            "fn"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "sourcekit-lsp"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "swift",
+        "aliases": [
+          "Swift"
+        ],
+        "extensions": [
+          ".swift"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "publisher": "pigit",
+  "name": "poco",
+  "displayName": "Poco",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "poco": "poco"
+    },
+    "lexers": {
+      "poco": "poco"
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "poco",
+        "aliases": [
+          "Poco"
+        ],
+        "extensions": [
+          ".poco"
+        ]
+      }
+    ]
+  }
+}

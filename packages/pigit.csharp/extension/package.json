@@ -1,0 +1,82 @@
+{
+  "publisher": "pigit",
+  "name": "csharp",
+  "displayName": "C#",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "csharp": "csharp",
+      "cs": "csharp"
+    },
+    "grammars": [
+      {
+        "id": "csharp",
+        "language": "csharp",
+        "module": "grammars/c_sharp.wasm",
+        "entry": "c_sharp",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm",
+          "brackets": "queries/brackets.scm",
+          "outline": "queries/outline.scm"
+        },
+        "indent": "  ",
+        "expando": "µ",
+        "definitions": {
+          "class_declaration": [
+            "Class",
+            "class"
+          ],
+          "struct_declaration": [
+            "Struct",
+            "struct"
+          ],
+          "interface_declaration": [
+            "Interface",
+            "interface"
+          ],
+          "enum_declaration": [
+            "Enum",
+            "enum"
+          ],
+          "method_declaration": [
+            "Method",
+            "method"
+          ],
+          "constructor_declaration": [
+            "Constructor",
+            "ctor"
+          ],
+          "namespace_declaration": [
+            "Module",
+            "namespace"
+          ],
+          "record_declaration": [
+            "Record",
+            "record"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "csharp-ls"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "csharp",
+        "aliases": [
+          "C#"
+        ],
+        "extensions": [
+          ".cs"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

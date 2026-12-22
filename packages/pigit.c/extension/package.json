@@ -1,0 +1,78 @@
+{
+  "publisher": "pigit",
+  "name": "c",
+  "displayName": "C",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "c": "c",
+      "h": "c"
+    },
+    "grammars": [
+      {
+        "id": "c",
+        "language": "c",
+        "module": "grammars/c.wasm",
+        "entry": "c",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm",
+          "brackets": "queries/brackets.scm",
+          "outline": "queries/outline.scm"
+        },
+        "indent": "  ",
+        "expando": "𐀀",
+        "definitions": {
+          "function_definition": [
+            "Function",
+            "fn"
+          ],
+          "struct_specifier": [
+            "Struct",
+            "struct"
+          ],
+          "class_specifier": [
+            "Class",
+            "class"
+          ],
+          "enum_specifier": [
+            "Enum",
+            "enum"
+          ],
+          "namespace_definition": [
+            "Module",
+            "namespace"
+          ],
+          "union_specifier": [
+            "Union",
+            "union"
+          ]
+        }
+      }
+    ],
+    "requires": {
+      "pigit.cpp": "1.0.0"
+    },
+    "tools": [
+      "clangd"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "c",
+        "aliases": [
+          "C"
+        ],
+        "extensions": [
+          ".c",
+          ".h"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

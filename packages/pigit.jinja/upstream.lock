@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "jinja": {
+      "directory": ".",
+      "license": "Apache-2.0",
+      "source": "https://github.com/cathaysia/tree-sitter-jinja",
+      "sha256": "2d637bbb494dab59f7fd02678a87efe2d8fba685eebe4d3ea537f089410d7c0d",
+      "crate": "tree-sitter-jinja",
+      "version": "0.13.1",
+      "revision": "f46e979278123e3b6949381896f3917f378af068",
+      "wasm": "56043dc54d936d54461c5df30c98762262e351f3f34343df297f0b806b7c7a5a",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/jinja.txt": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

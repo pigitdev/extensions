@@ -1,0 +1,48 @@
+{
+  "publisher": "pigit",
+  "name": "markdown",
+  "displayName": "Markdown",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "markdown": "markdown",
+      "md": "markdown",
+      "mdown": "markdown",
+      "mkd": "markdown"
+    },
+    "lexers": {
+      "markdown": "markdown"
+    },
+    "grammars": [
+      {
+        "id": "markdown",
+        "language": "markdown",
+        "module": "grammars/markdown.wasm",
+        "entry": "markdown",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "definitions": {}
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "markdown",
+        "aliases": [
+          "Markdown"
+        ],
+        "extensions": [
+          ".md",
+          ".mdown",
+          ".markdown",
+          ".mkd"
+        ]
+      }
+    ]
+  }
+}

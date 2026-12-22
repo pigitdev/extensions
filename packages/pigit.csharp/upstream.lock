@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "c_sharp": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter/tree-sitter-c-sharp",
+      "sha256": "c1aac67f1ad71de1d6d39708d34811081c26dfa495658de6c14c34200849357c",
+      "crate": "tree-sitter-c-sharp",
+      "version": "0.23.5",
+      "revision": "cac6d5fb595f5811a076336682d5d595ac1c9e85",
+      "wasm": "fbb06fb8e724acd542d45b436d0f97d7e8cf3f90574f7332e70cf191c0eaae52",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/c_sharp.txt": "778fb7d63b8c1844da315648c02f325c4713a6f4a5d19644fd413421422776d3",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

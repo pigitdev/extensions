@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.nix"
+version = "1.0.0"
+summary = "Nix."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/2d09ea32119030ee59cfadc0061269c81b583d0505f4daabf3e188afa3139092.vsix"
+sha256 = "2d09ea32119030ee59cfadc0061269c81b583d0505f4daabf3e188afa3139092"
+size = 19692

@@ -1,0 +1,24 @@
+# Contract fixture. Assume the Go package root and one exact top-level test.
+schema = 1
+id = "pigit.go-tests"
+version = "1.0.0"
+summary = "Run Go tests in the chosen package."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://example.invalid/pigit.go-tests-1.0.0.vsix"
+sha256 = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+size = 1536
+
+[[runners]]
+id = "go-test"
+languages = ["go"]
+source = { kind = "path", program = "go" }
+report = "go-json"
+run = [{ literal = "test" }, { literal = "-json" }, { literal = "." }]
+run_case = [
+  { literal = "test" }, { literal = "-json" },
+  { literal = "-run" }, { slot = "go-subtest" }, { literal = "." }
+]
+effects = ["project-code", "build", "network", "writes"]
+runs = "Builds and runs project tests. Go may fetch modules and write its cache."

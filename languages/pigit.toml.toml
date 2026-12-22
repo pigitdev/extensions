@@ -1,0 +1,24 @@
+schema = 1
+id = "pigit.toml"
+version = "1.0.0"
+summary = "TOML."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/0658b0165bfbaf61ede45f16b6bf071ef530b64899544b899d0fdc5372d80dfc.vsix"
+sha256 = "0658b0165bfbaf61ede45f16b6bf071ef530b64899544b899d0fdc5372d80dfc"
+size = 10670
+
+[[servers]]
+id = "taplo"
+label = "TOML"
+languages = ["toml"]
+language_id = "toml"
+source = { kind = "path", program = "taplo" }
+args = ["lsp", "stdio"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["network"]
+adds = "problems and completion from a file's schema"
+version = ["--version"]
+zed = "taplo"
+runs = "May fetch schemas from the network."

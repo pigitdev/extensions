@@ -1,0 +1,45 @@
+{
+  "publisher": "pigit",
+  "name": "lua",
+  "displayName": "Lua",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "lua": "lua"
+    },
+    "grammars": [
+      {
+        "id": "lua",
+        "language": "lua",
+        "module": "grammars/lua.wasm",
+        "entry": "lua",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "definitions": {
+          "function_declaration": [
+            "Function",
+            "function"
+          ]
+        }
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "lua",
+        "aliases": [
+          "Lua"
+        ],
+        "extensions": [
+          ".lua"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

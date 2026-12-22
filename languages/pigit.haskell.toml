@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.haskell"
+version = "1.0.0"
+summary = "Haskell."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/901392b76d37f1b8faff07c491ef3c2d50e5a9176143ecae432f7d6754d0a834.vsix"
+sha256 = "901392b76d37f1b8faff07c491ef3c2d50e5a9176143ecae432f7d6754d0a834"
+size = 289705

@@ -1,0 +1,25 @@
+schema = 1
+id = "pigit.java"
+version = "1.0.0"
+summary = "Java."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/b7c779b6eedb09cd29e32d6a9a7357049740c4e6a1674f4181cf7d33faf8d088.vsix"
+sha256 = "b7c779b6eedb09cd29e32d6a9a7357049740c4e6a1674f4181cf7d33faf8d088"
+size = 54824
+
+[[servers]]
+id = "jdtls"
+label = "Java"
+languages = ["java"]
+language_id = "java"
+source = { kind = "path", program = "jdtls" }
+args = []
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code", "build", "network", "writes"]
+adds = "problems, hover and completion"
+version = []
+data_flag = "-data"
+vscode = { prefix = "redhat.java-", program = "server/bin/jdtls" }
+runs = "It runs the project's Maven or Gradle build to read it."

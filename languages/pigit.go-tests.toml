@@ -1,0 +1,23 @@
+schema = 1
+id = "pigit.go-tests"
+version = "1.0.0"
+summary = "go-tests tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/9a1d3c500a6f596ac82eb06622ece17995517c50a1b275249bae651a16efc87c.vsix"
+sha256 = "9a1d3c500a6f596ac82eb06622ece17995517c50a1b275249bae651a16efc87c"
+size = 1678
+
+[[runners]]
+id = "go-tests"
+languages = ["go"]
+source = { kind = "path", program = "go" }
+report = "go-json"
+adapter = "go"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["go", "test"]]
+run = [{ literal = "test" }, { literal = "-json" }, { literal = "-fullpath" }, { literal = "." }]
+list = [{ literal = "test" }, { literal = "-list" }, { literal = "." }, { literal = "." }]
+run_case = [{ literal = "test" }, { literal = "-json" }, { literal = "-fullpath" }, { literal = "-run" }, { slot = "go-subtest" }, { literal = "." }]

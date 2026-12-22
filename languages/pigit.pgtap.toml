@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.pgtap"
+version = "1.0.0"
+summary = "pgtap tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/8519a70c979f043c3fa086fb20568f25a892e211f436b679f3042fd236918de7.vsix"
+sha256 = "8519a70c979f043c3fa086fb20568f25a892e211f436b679f3042fd236918de7"
+size = 1742
+
+[[runners]]
+id = "pgtap"
+languages = ["sql"]
+source = { kind = "path", program = "pg_prove" }
+report = "tap"
+adapter = "pg-prove"
+effects = ["project-code", "build", "network", "writes", "database"]
+runs = "Runs project code and SQL against the configured database. This may change data."
+recognize = [["pg_prove"]]
+run = [{ literal = "-v" }]
+run_file = [{ literal = "-v" }, { slot = "absolute-file" }]

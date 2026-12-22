@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "plpgsql": {
+      "directory": "plpgsql",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/gmr/tree-sitter-postgres",
+      "sha256": "ee003d98a669c14ae898130211c06d5978b3ec715d01414e9741f5233ce139e5",
+      "crate": "tree-sitter-postgres",
+      "version": "19.0.0",
+      "revision": "83c0cc2f4401d5e5944834a09d3f8c24184398fa",
+      "wasm": "2dcfd56d30c144857f54cdfbd80534c66c589eedcf8db2e68c98a07b1e8c330b",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d",
+    "LICENSES/plpgsql.txt": "b336477d5469bf335e7d173814e1da57d4f13c23968959a71523668ac4a9a6c2"
+  }
+}

@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.swift"
+version = "1.0.0"
+summary = "Swift."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/213d3f0cad8e118a76296117c99b7e5ce672cc7e5af0080d9f5ab616a0250ed1.vsix"
+sha256 = "213d3f0cad8e118a76296117c99b7e5ce672cc7e5af0080d9f5ab616a0250ed1"
+size = 356895
+
+[[servers]]
+id = "sourcekit-lsp"
+label = "Swift"
+languages = ["swift"]
+language_id = "swift"
+source = { kind = "path", program = "sourcekit-lsp" }
+args = []
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code", "build", "restore", "network", "writes"]
+adds = "problems, navigation and completion"
+runs = "SwiftPM may evaluate the manifest, resolve packages and build code."

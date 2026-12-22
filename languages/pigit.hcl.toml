@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.hcl"
+version = "1.0.0"
+summary = "HCL."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/20a4c42d50f45327d993da6cd8dbb970a806e39917cc9b784115e38a145ae18d.vsix"
+sha256 = "20a4c42d50f45327d993da6cd8dbb970a806e39917cc9b784115e38a145ae18d"
+size = 26117

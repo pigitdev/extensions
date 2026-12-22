@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.phpunit"
+version = "1.0.0"
+summary = "phpunit tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4ef83ef51e4badf4c9388719986f58ce94d53b4b99eb71d820ffc6c394cd5118.vsix"
+sha256 = "4ef83ef51e4badf4c9388719986f58ce94d53b4b99eb71d820ffc6c394cd5118"
+size = 1634
+
+[[runners]]
+id = "phpunit"
+languages = ["php"]
+source = { kind = "path", program = "phpunit" }
+report = "teamcity"
+adapter = "phpunit"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["phpunit"]]
+run = [{ literal = "--teamcity" }, { literal = "--log-junit" }, { slot = "report-file" }]
+list = [{ literal = "--list-tests" }]

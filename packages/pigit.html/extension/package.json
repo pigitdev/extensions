@@ -1,0 +1,43 @@
+{
+  "publisher": "pigit",
+  "name": "html",
+  "displayName": "HTML",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "html": "html",
+      "htm": "html",
+      "xhtml": "html"
+    },
+    "grammars": [
+      {
+        "id": "html",
+        "language": "html",
+        "module": "grammars/html.wasm",
+        "entry": "html",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "definitions": {}
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "html",
+        "aliases": [
+          "HTML"
+        ],
+        "extensions": [
+          ".html",
+          ".htm",
+          ".xhtml"
+        ]
+      }
+    ]
+  }
+}

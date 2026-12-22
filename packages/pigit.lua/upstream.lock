@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "lua": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter-grammars/tree-sitter-lua",
+      "sha256": "8daaf5f4235188a58603c39760d5fa5d4b920d36a299c934adddae757f32a10c",
+      "crate": "tree-sitter-lua",
+      "version": "0.5.0",
+      "revision": "10fe0054734eec83049514ea2e718b2a56acd0c9",
+      "wasm": "4a9161649c54917b67949e5edde23f5473efc80d3ba9b9aaa0671ebc477bf43e",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/lua.txt": "9a32b02e4c917b1ce6b5e79d8ea81e25cefd7f27d89c7235f2afb262c06cf32e",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

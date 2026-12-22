@@ -1,0 +1,24 @@
+schema = 1
+id = "pigit.typst"
+version = "1.0.0"
+summary = "Typst."
+uses = ["language", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/db1a797d3c022207855edca974081ee7d09bf8c209efa7e12d4ee4a9a7494b89.vsix"
+sha256 = "db1a797d3c022207855edca974081ee7d09bf8c209efa7e12d4ee4a9a7494b89"
+size = 1709
+
+[[servers]]
+id = "tinymist"
+label = "Typst"
+languages = ["typst"]
+language_id = "typst"
+source = { kind = "path", program = "tinymist" }
+args = []
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = []
+adds = "problems, hover and completion"
+version = ["--version"]
+zed = "tinymist"
+vscode = { prefix = "myriad-dreamin.tinymist-", program = "out/tinymist" }

@@ -1,0 +1,42 @@
+{
+  "publisher": "pigit",
+  "name": "yaml",
+  "displayName": "YAML",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "yaml": "yaml",
+      "yml": "yaml"
+    },
+    "grammars": [
+      {
+        "id": "yaml",
+        "language": "yaml",
+        "module": "grammars/yaml.wasm",
+        "entry": "yaml",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "definitions": {}
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "yaml",
+        "aliases": [
+          "YAML"
+        ],
+        "extensions": [
+          ".yaml",
+          ".yml"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

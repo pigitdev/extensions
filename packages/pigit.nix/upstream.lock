@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "nix": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/nix-community/tree-sitter-nix",
+      "sha256": "4952a9733f3a98f6683a0ccd1035d84ab7a52f7e84eeed58548d86765ad92de3",
+      "crate": "tree-sitter-nix",
+      "version": "0.3.0",
+      "revision": "ea1d87f7996be1329ef6555dcacfa63a69bd55c6",
+      "wasm": "8cae12e59650205ee598c43f98612ef7bf85fdb258a90f44d4d7a5de68380e27",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/nix.txt": "c1b72e50266464ec5118d26200e17bf1f472d142e62ab637e1ffc23986657a78",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

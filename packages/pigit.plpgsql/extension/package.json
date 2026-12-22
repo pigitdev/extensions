@@ -1,0 +1,39 @@
+{
+  "publisher": "pigit",
+  "name": "plpgsql",
+  "displayName": "PL/pgSQL",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "plpgsql": "plpgsql"
+    },
+    "grammars": [
+      {
+        "id": "plpgsql",
+        "language": "plpgsql",
+        "module": "grammars/plpgsql.wasm",
+        "entry": "plpgsql",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  "
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "plpgsql",
+        "aliases": [
+          "PL/pgSQL"
+        ],
+        "extensions": [
+          ".plpgsql"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

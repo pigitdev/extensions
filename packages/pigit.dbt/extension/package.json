@@ -1,0 +1,17 @@
+{
+  "publisher": "pigit",
+  "name": "dbt",
+  "displayName": "dbt tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.sql": "1.0.0",
+      "pigit.jinja": "1.0.0"
+    },
+    "tools": [
+      "dbt"
+    ]
+  }
+}

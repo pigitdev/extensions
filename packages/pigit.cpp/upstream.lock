@@ -1,0 +1,23 @@
+{
+  "modules": {
+    "cpp": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter/tree-sitter-cpp",
+      "sha256": "df2196ea9d47b4ab4a31b9297eaa5a5d19a0b121dceb9f118f6790ad0ab94743",
+      "crate": "tree-sitter-cpp",
+      "version": "0.23.4",
+      "revision": "f41e1a044c8a84ea9fa8577fdd2eab92ec96de02",
+      "wasm": "bdb4ef06c3552973bef5f57faa4b3eee2aaf6f599905756efa88fea5497b1f91",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "queries_from": [
+    "c"
+  ],
+  "notices": {
+    "LICENSES/c.txt": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1",
+    "LICENSES/cpp.txt": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

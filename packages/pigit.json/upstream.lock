@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "json": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/tree-sitter/tree-sitter-json",
+      "sha256": "4d727acca406c0020cffc6cf35516764f36c8e3dc4408e5ebe2cb35a947ec471",
+      "crate": "tree-sitter-json",
+      "version": "0.24.8",
+      "revision": "ee35a6ebefcef0c5c416c0d1ccec7370cfca5a24",
+      "wasm": "96e25185f8e32bfaa4aeb57ef33564ef86446f5edade9289159cda8118040a21",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/json.txt": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "publisher": "pigit",
+  "name": "mocha",
+  "displayName": "mocha tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.javascript": "1.0.0",
+      "pigit.typescript": "1.0.0",
+      "pigit.tsx": "1.0.0"
+    },
+    "tools": [
+      "mocha"
+    ],
+    "tests": [
+      {
+        "id": "mocha-javascript",
+        "grammar": "javascript",
+        "query": "queries/javascript-tests.scm",
+        "runner": "mocha",
+        "identity": "file-label"
+      },
+      {
+        "id": "mocha-typescript",
+        "grammar": "typescript",
+        "query": "queries/typescript-tests.scm",
+        "runner": "mocha",
+        "identity": "file-label"
+      },
+      {
+        "id": "mocha-tsx",
+        "grammar": "tsx",
+        "query": "queries/tsx-tests.scm",
+        "runner": "mocha",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

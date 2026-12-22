@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.typescript"
+version = "1.0.0"
+summary = "TypeScript."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/ce48c224c92ca9f8700bdede1a000d8ad19c1fba4e41e3e01919e99ea298378c.vsix"
+sha256 = "ce48c224c92ca9f8700bdede1a000d8ad19c1fba4e41e3e01919e99ea298378c"
+size = 139335

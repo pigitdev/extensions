@@ -1,0 +1,17 @@
+{
+  "publisher": "pigit",
+  "name": "ctest",
+  "displayName": "ctest tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.c": "1.0.0",
+      "pigit.cpp": "1.0.0"
+    },
+    "tools": [
+      "ctest"
+    ]
+  }
+}

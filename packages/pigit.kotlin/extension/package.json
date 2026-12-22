@@ -1,0 +1,64 @@
+{
+  "publisher": "pigit",
+  "name": "kotlin",
+  "displayName": "Kotlin",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "kotlin": "kotlin",
+      "kt": "kotlin",
+      "ktm": "kotlin",
+      "kts": "kotlin"
+    },
+    "grammars": [
+      {
+        "id": "kotlin",
+        "language": "kotlin",
+        "module": "grammars/kotlin.wasm",
+        "entry": "kotlin",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm"
+        },
+        "indent": "  ",
+        "expando": "µ",
+        "definitions": {
+          "class_declaration": [
+            "Class",
+            "class"
+          ],
+          "object_declaration": [
+            "Object",
+            "object"
+          ],
+          "function_declaration": [
+            "Function",
+            "fn"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "intellij-server"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "kotlin",
+        "aliases": [
+          "Kotlin"
+        ],
+        "extensions": [
+          ".kt",
+          ".ktm",
+          ".kts"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

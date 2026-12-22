@@ -1,0 +1,23 @@
+schema = 1
+id = "pigit.vitest"
+version = "1.0.0"
+summary = "vitest tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/127fb25fcc816b6770dec0153553bcc0a77ac911468267f94015c2e4baae25e4.vsix"
+sha256 = "127fb25fcc816b6770dec0153553bcc0a77ac911468267f94015c2e4baae25e4"
+size = 2261
+
+[[runners]]
+id = "vitest"
+languages = ["javascript", "typescript", "tsx"]
+source = { kind = "path", program = "vitest" }
+report = "junit"
+adapter = "vitest"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["vitest", "run"]]
+run = [{ literal = "run" }, { literal = "--reporter" }, { literal = "junit" }, { literal = "--outputFile" }, { slot = "report-file" }]
+scripts = ["vitest"]
+list = [{ literal = "list" }, { literal = "--json" }]

@@ -1,0 +1,31 @@
+{
+  "publisher": "pigit",
+  "name": "typst",
+  "displayName": "Typst",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "typst": "typst",
+      "typ": "typst"
+    },
+    "tools": [
+      "tinymist"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "typst",
+        "aliases": [
+          "Typst"
+        ],
+        "extensions": [
+          ".typ"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

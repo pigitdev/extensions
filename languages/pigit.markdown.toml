@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.markdown"
+version = "1.0.0"
+summary = "Markdown."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/161ba346b1df98ec13bc1b5c7cdd56a566a4dfc70ad525986ceac715315996b9.vsix"
+sha256 = "161ba346b1df98ec13bc1b5c7cdd56a566a4dfc70ad525986ceac715315996b9"
+size = 64225

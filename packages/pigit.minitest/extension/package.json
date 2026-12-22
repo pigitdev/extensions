@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "minitest",
+  "displayName": "minitest tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.ruby": "1.0.0"
+    },
+    "tools": [
+      "minitest"
+    ],
+    "tests": [
+      {
+        "id": "minitest-ruby",
+        "grammar": "ruby",
+        "query": "queries/ruby-tests.scm",
+        "runner": "minitest",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

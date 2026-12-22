@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.php"
+version = "1.0.0"
+summary = "PHP."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/cb0e21e211f8dab0622f8243de55c6ddb55b28b97a858215bdb69c6969048ad6.vsix"
+sha256 = "cb0e21e211f8dab0622f8243de55c6ddb55b28b97a858215bdb69c6969048ad6"
+size = 109574
+
+[[servers]]
+id = "phpactor"
+label = "PHP"
+languages = ["php"]
+language_id = "php"
+source = { kind = "path", program = "phpactor" }
+args = ["language-server"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code", "writes"]
+adds = "problems, navigation and completion"
+runs = "May load Composer autoload files and project plugins."

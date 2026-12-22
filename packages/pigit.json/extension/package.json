@@ -1,0 +1,40 @@
+{
+  "publisher": "pigit",
+  "name": "json",
+  "displayName": "JSON",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "json": "json",
+      "jsonc": "json"
+    },
+    "grammars": [
+      {
+        "id": "json",
+        "language": "json",
+        "module": "grammars/json.wasm",
+        "entry": "json",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "definitions": {}
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "json",
+        "aliases": [
+          "JSON"
+        ],
+        "extensions": [
+          ".json"
+        ]
+      }
+    ]
+  }
+}

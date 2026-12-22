@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.plpgsql"
+version = "1.0.0"
+summary = "PL/pgSQL."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/b0903617d26ba157e5da05437c2ff15a09f23ac3590089a351f0fda1059ae6cb.vsix"
+sha256 = "b0903617d26ba157e5da05437c2ff15a09f23ac3590089a351f0fda1059ae6cb"
+size = 29124

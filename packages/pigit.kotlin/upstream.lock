@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "kotlin": {
+      "directory": ".",
+      "license": "MIT",
+      "source": "https://github.com/ast-grep/tree-sitter-kotlin",
+      "sha256": "c06ec43ae3c12165d4ac08afe4e1f5fc6757ffe274fa7bd5af9007ef11ba4319",
+      "crate": "tree-sitter-kotlin-sg",
+      "version": "0.4.1",
+      "revision": "1a6f9b1ee1125a7357493eeb95da48d16ac302b4",
+      "wasm": "81ee57f41b565b3cbe3a5594236057567b4803bfe4a07c56bc8fa93fdf0afa9d",
+      "toolchain": "tree-sitter 0.27.2, WASI SDK 35.0, Binaryen 132"
+    }
+  },
+  "notices": {
+    "LICENSES/kotlin.txt": "948495f61768f7de26bcc61113d8cd95f50bbc15adb678c28c941c6c8fcd5903",
+    "LICENSES/pigit.txt": "9d835ee407dcab6a2e6298fd9fea328016d8e33cd594d0998e53681d9fd6315d"
+  }
+}

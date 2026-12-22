@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.poco"
+version = "1.0.0"
+summary = "Poco."
+uses = ["language"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/ce49a7cb4f8c478aed8a8d70dfba654a468fe2ca89705051a7574149679e38b1.vsix"
+sha256 = "ce49a7cb4f8c478aed8a8d70dfba654a468fe2ca89705051a7574149679e38b1"
+size = 1415

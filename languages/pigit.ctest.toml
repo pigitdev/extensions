@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.ctest"
+version = "1.0.0"
+summary = "ctest tests."
+uses = ["test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4b07b5ad5bb4b97f9f5f0245b68f7ae627f41a1b7460ab8ee7cec186070a9e69.vsix"
+sha256 = "4b07b5ad5bb4b97f9f5f0245b68f7ae627f41a1b7460ab8ee7cec186070a9e69"
+size = 1371
+
+[[runners]]
+id = "ctest"
+languages = ["c", "cpp"]
+source = { kind = "path", program = "ctest" }
+report = "ctest"
+adapter = "ctest"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["ctest"]]
+run = [{ literal = "--output-junit" }, { slot = "report-file" }]
+list = [{ literal = "-N" }]

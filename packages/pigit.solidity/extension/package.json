@@ -1,0 +1,41 @@
+{
+  "publisher": "pigit",
+  "name": "solidity",
+  "displayName": "Solidity",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "solidity": "solidity",
+      "sol": "solidity"
+    },
+    "grammars": [
+      {
+        "id": "solidity",
+        "language": "solidity",
+        "module": "grammars/solidity.wasm",
+        "entry": "solidity",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "definitions": {}
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "solidity",
+        "aliases": [
+          "Solidity"
+        ],
+        "extensions": [
+          ".sol"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

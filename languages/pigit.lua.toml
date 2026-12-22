@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.lua"
+version = "1.0.0"
+summary = "Lua."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/92fab1f361fb54299bbaf3ddb684c4474e3d167053d6a7f5a435b065ae05764a.vsix"
+sha256 = "92fab1f361fb54299bbaf3ddb684c4474e3d167053d6a7f5a435b065ae05764a"
+size = 16776

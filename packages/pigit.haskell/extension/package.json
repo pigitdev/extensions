@@ -1,0 +1,42 @@
+{
+  "publisher": "pigit",
+  "name": "haskell",
+  "displayName": "Haskell",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "haskell": "haskell",
+      "hs": "haskell"
+    },
+    "grammars": [
+      {
+        "id": "haskell",
+        "language": "haskell",
+        "module": "grammars/haskell.wasm",
+        "entry": "haskell",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "expando": "µ",
+        "definitions": {}
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "haskell",
+        "aliases": [
+          "Haskell"
+        ],
+        "extensions": [
+          ".hs"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

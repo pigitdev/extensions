@@ -1,0 +1,49 @@
+{
+  "publisher": "pigit",
+  "name": "hcl",
+  "displayName": "HCL",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "hcl": "hcl",
+      "nomad": "hcl",
+      "tf": "hcl",
+      "tfvars": "hcl",
+      "workflow": "hcl"
+    },
+    "grammars": [
+      {
+        "id": "hcl",
+        "language": "hcl",
+        "module": "grammars/hcl.wasm",
+        "entry": "hcl",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "expando": "µ",
+        "definitions": {}
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "hcl",
+        "aliases": [
+          "HCL"
+        ],
+        "extensions": [
+          ".hcl",
+          ".nomad",
+          ".tf",
+          ".tfvars",
+          ".workflow"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

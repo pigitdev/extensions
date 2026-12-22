@@ -1,0 +1,20 @@
+{
+  "publisher": "pigit",
+  "name": "pgtap",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pigit": {
+    "schema": 1,
+    "requires": { "pigit.sql": "1.0.0" },
+    "tests": [
+      {
+        "id": "pgtap",
+        "grammar": "sql",
+        "query": "queries/tests.scm",
+        "runner": "pg-prove",
+        "identity": "file-label"
+      }
+    ],
+    "tools": ["pg-prove"]
+  }
+}

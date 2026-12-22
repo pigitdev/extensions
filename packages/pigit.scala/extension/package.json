@@ -1,0 +1,65 @@
+{
+  "publisher": "pigit",
+  "name": "scala",
+  "displayName": "Scala",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "scala": "scala",
+      "sc": "scala",
+      "sbt": "scala"
+    },
+    "grammars": [
+      {
+        "id": "scala",
+        "language": "scala",
+        "module": "grammars/scala.wasm",
+        "entry": "scala",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "definitions": {
+          "class_definition": [
+            "Class",
+            "class"
+          ],
+          "object_definition": [
+            "Object",
+            "object"
+          ],
+          "trait_definition": [
+            "Trait",
+            "trait"
+          ],
+          "function_definition": [
+            "Function",
+            "def"
+          ],
+          "function_declaration": [
+            "Function",
+            "def"
+          ]
+        }
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "scala",
+        "aliases": [
+          "Scala"
+        ],
+        "extensions": [
+          ".scala",
+          ".sc",
+          ".sbt"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

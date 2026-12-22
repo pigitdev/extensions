@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.javascript"
+version = "1.0.0"
+summary = "JavaScript."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/6b0d99e0a5ed94edfe9fb467130dca6b94f0cdf5c000225b5c79445f870dbacc.vsix"
+sha256 = "6b0d99e0a5ed94edfe9fb467130dca6b94f0cdf5c000225b5c79445f870dbacc"
+size = 54476

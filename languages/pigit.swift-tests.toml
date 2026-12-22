@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.swift-tests"
+version = "1.0.0"
+summary = "swift-tests tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/37ed70322ddc0a3b7dfc99bb95bfcfeba31132768c4dfb73d37ca44a884c2b1e.vsix"
+sha256 = "37ed70322ddc0a3b7dfc99bb95bfcfeba31132768c4dfb73d37ca44a884c2b1e"
+size = 1658
+
+[[runners]]
+id = "swift-tests"
+languages = ["swift"]
+source = { kind = "path", program = "swift" }
+report = "swift"
+adapter = "swift"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["swift", "test"]]
+run = [{ literal = "test" }, { literal = "--xunit-output" }, { slot = "report-file" }]
+list = [{ literal = "test" }, { literal = "list" }]

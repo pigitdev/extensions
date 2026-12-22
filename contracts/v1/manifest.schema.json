@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PiGit language pack, package.json version 1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["publisher","name","version","license","pigit"],
+  "properties": {
+    "publisher": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[a-z0-9][a-z0-9_-]*$"},
+    "name": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[a-z0-9][a-z0-9._+-]*$"},
+    "version": {"$ref":"#/$defs/version"},
+    "license": {"type":"string","minLength":1,"maxLength":180},
+    "displayName": {"type":"string","minLength":1,"maxLength":120},
+    "contributes": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "languages": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/language"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      }
+    },
+    "pigit": {"$ref":"#/$defs/declarations"}
+  },
+  "$defs": {
+    "id": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[a-z0-9][a-z0-9_+-]*$"},
+    "pack": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 257,
+      "pattern": "^[a-z0-9][a-z0-9_-]*[.][a-z0-9][a-z0-9._+-]*$"
+    },
+    "version": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[0-9A-Za-z][0-9A-Za-z.+_-]*$"},
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[a-zA-Z0-9_+@-][a-zA-Z0-9._+@-]*(/[a-zA-Z0-9_+@-][a-zA-Z0-9._+@-]*)*$"
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "aliases": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":100},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[.][a-zA-Z0-9_+-][a-zA-Z0-9+._-]*$"
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "filenames": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[^/\\\\]+$"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "firstLine": {"type":"string","minLength":1,"maxLength":256},
+        "configuration": {"$ref":"#/$defs/path"}
+      },
+      "anyOf": [{"required":["extensions"]},{"required":["filenames"]},{"required":["firstLine"]}]
+    },
+    "queries": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "highlights": {"$ref":"#/$defs/path"},
+        "injections": {"$ref":"#/$defs/path"},
+        "locals": {"$ref":"#/$defs/path"},
+        "folds": {"$ref":"#/$defs/path"},
+        "outline": {"$ref":"#/$defs/path"},
+        "brackets": {"$ref":"#/$defs/path"},
+        "indents": {"$ref":"#/$defs/path"}
+      }
+    },
+    "grammar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","language","module","entry","queries"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "language": {"$ref":"#/$defs/id"},
+        "module": {"$ref":"#/$defs/path"},
+        "indent": {"enum":["  ","    ","\t"]},
+        "definitions": {
+          "type":"object", "maxProperties":128, "propertyNames":{"$ref":"#/$defs/id"},
+          "additionalProperties":{"type":"array","minItems":2,"maxItems":2,"prefixItems":[
+            {"enum":["Function","Method","Constructor","Struct","Enum","Union","Trait","Interface","Class","Record","Object","Protocol","Impl","Module","Const","Static","Type","Macro"]},
+            {"$ref":"#/$defs/id"}
+          ]}
+        },
+        "expando": {"type":"string","minLength":1,"maxLength":1},
+        "entry": {"type":"string","minLength":1,"maxLength":96,"pattern":"^[a-z][a-z0-9_]*$"},
+        "queries": {"$ref":"#/$defs/queries"},
+        "roots": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/path"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","grammar","query","runner","identity"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "grammar": {"$ref":"#/$defs/id"},
+        "query": {"$ref":"#/$defs/path"},
+        "runner": {"$ref":"#/$defs/id"},
+        "identity": {"enum":["exact-label","suite-path","file-label"]}
+      }
+    },
+    "declarations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema"],
+      "properties": {
+        "schema": {"const":1},
+        "requires": {
+          "type": "object",
+          "maxProperties": 64,
+          "propertyNames": {"$ref":"#/$defs/pack"},
+          "additionalProperties": {"$ref":"#/$defs/version"}
+        },
+        "grammars": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/grammar"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "tests": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/test"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "lexers": {"type":"object","maxProperties":8,"propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"enum":["markdown","poco","toml"]}},
+        "fences": {
+          "type": "object",
+          "maxProperties": 128,
+          "propertyNames": {"$ref":"#/$defs/id"},
+          "additionalProperties": {"$ref":"#/$defs/id"}
+        },
+        "tools": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/id"},
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

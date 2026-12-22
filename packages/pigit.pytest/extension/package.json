@@ -1,0 +1,25 @@
+{
+  "publisher": "pigit",
+  "name": "pytest",
+  "displayName": "pytest tests",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "requires": {
+      "pigit.python": "1.0.0"
+    },
+    "tools": [
+      "pytest"
+    ],
+    "tests": [
+      {
+        "id": "pytest-python",
+        "grammar": "python",
+        "query": "queries/python-tests.scm",
+        "runner": "pytest",
+        "identity": "file-label"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+schema = 1
+id = "pigit.dbt"
+version = "1.0.0"
+summary = "dbt tests."
+uses = ["test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/320c01724c25453241e61156021a87bfecf044d30f9878a1d2fe48b22e2445ec.vsix"
+sha256 = "320c01724c25453241e61156021a87bfecf044d30f9878a1d2fe48b22e2445ec"
+size = 1375
+
+[[runners]]
+id = "dbt"
+languages = ["sql"]
+source = { kind = "path", program = "dbt" }
+report = "dbt"
+adapter = "dbt"
+effects = ["project-code", "build", "network", "writes", "database"]
+runs = "Runs project code and SQL against the configured database. This may change data."
+recognize = [["dbt", "test"], ["dbt", "build"]]
+run = [{ literal = "test" }, { literal = "--log-format" }, { literal = "json" }]

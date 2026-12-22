@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.solidity"
+version = "1.0.0"
+summary = "Solidity."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/d0a8ff8c37560e1d2c3a09806a3992be5571f08346b410076af1fc7b6fae9f8d.vsix"
+sha256 = "d0a8ff8c37560e1d2c3a09806a3992be5571f08346b410076af1fc7b6fae9f8d"
+size = 50888

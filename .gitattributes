@@ -1,0 +1,4 @@
+# Keep the exact upstream notice and query bytes on every build host.
+packages/** -text
+packages/*/LICENSES/* whitespace=-blank-at-eof
+artifacts/*.vsix binary

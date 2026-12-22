@@ -1,0 +1,21 @@
+schema = 1
+id = "pigit.flutter"
+version = "1.0.0"
+summary = "flutter tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/8815e3f06e13e035c5765f0f014e5d81f030a8f2518c66658321dd07567b54bf.vsix"
+sha256 = "8815e3f06e13e035c5765f0f014e5d81f030a8f2518c66658321dd07567b54bf"
+size = 1692
+
+[[runners]]
+id = "flutter"
+languages = ["dart"]
+source = { kind = "path", program = "flutter" }
+report = "dart"
+adapter = "flutter"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["flutter", "test"]]
+run = [{ literal = "test" }, { literal = "--reporter" }, { literal = "json" }]

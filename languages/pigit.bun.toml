@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.bun"
+version = "1.0.0"
+summary = "bun tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/2827db78b7639251b5194eab993acdf9d43f84f76399dce4fd34bb84a0e37b29.vsix"
+sha256 = "2827db78b7639251b5194eab993acdf9d43f84f76399dce4fd34bb84a0e37b29"
+size = 2259
+
+[[runners]]
+id = "bun"
+languages = ["javascript", "typescript", "tsx"]
+source = { kind = "path", program = "bun" }
+report = "junit"
+adapter = "bun"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["bun", "test"]]
+run = [{ literal = "test" }, { literal = "--reporter" }, { literal = "junit" }, { literal = "--reporter-outfile" }, { slot = "report-file" }]
+scripts = ["bun"]

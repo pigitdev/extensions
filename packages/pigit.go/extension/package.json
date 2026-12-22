@@ -1,0 +1,68 @@
+{
+  "publisher": "pigit",
+  "name": "go",
+  "displayName": "Go",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "go": "go",
+      "golang": "go"
+    },
+    "grammars": [
+      {
+        "id": "go",
+        "language": "go",
+        "module": "grammars/go.wasm",
+        "entry": "go",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm",
+          "brackets": "queries/brackets.scm",
+          "outline": "queries/outline.scm"
+        },
+        "indent": "  ",
+        "expando": "µ",
+        "definitions": {
+          "function_declaration": [
+            "Function",
+            "func"
+          ],
+          "method_declaration": [
+            "Method",
+            "method"
+          ],
+          "method_elem": [
+            "Method",
+            "method"
+          ],
+          "type_spec": [
+            "Type",
+            "type"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "gopls",
+      "gofmt",
+      "go-run"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "go",
+        "aliases": [
+          "Go"
+        ],
+        "extensions": [
+          ".go"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

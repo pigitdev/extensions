@@ -15,7 +15,7 @@ the `index` branch. Existing clients reject a different top-level format.
 Preserve the [legacy contract](../README.md) and test its output byte for
 byte. New language-only uses must never reach it.
 
-## Proposed layout on main
+## Layout on main
 
 ```text
 contracts/v1/
@@ -37,7 +37,7 @@ tools/                           schema checks, packaging and index builder
 .github/workflows/registry.yml   validate, stage and publish
 ```
 
-`pigit.sql` owns the base grammar. `pigit.postgresql` can extend it for
+`pigit.sql` owns the base grammar. `pigit.postgres` can extend it for
 PostgreSQL and PL/pgSQL. `pigit.pgtap` attaches a test query and pg_prove
 profile. `pigit.dbt` owns templated SQL and dbt-specific runner data. A
 Go pack and its test package prove named selection. Keep language,
@@ -102,3 +102,59 @@ copies. Never weaken the legacy tests to accept a new shape.
 The first registry PR can prepare pack sources, checker and staged output
 before any public language entry exists. No dummy pin or unreachable URL
 belongs in the published index.
+
+## Reproducing this generation
+
+There are 61 packages, 33 grammar modules, 18 server profiles and 25
+runner bindings. Go also supplies `gofmt` and a run preset. Install
+`jsonschema` 4 in a Python 3.12 environment. These checks use no network.
+
+```sh
+python3 tools/test_registry.py
+python3 tools/test_languages.py
+python3 tools/registry.py check
+```
+
+The committed `artifacts/<sha256>.vsix` files are the review inputs.
+The builder checks their hashes, source files, licences, declared tools
+and dependency closure, then stages precisely those archives alongside
+the generated listing. The index branch is replaced as a unit. An older
+download may become unavailable after a withdrawal. It can never be
+substituted without a digest mismatch. The consumer keeps its release
+selection separately. No separate production upload is needed.
+
+To rebuild, use a disposable Linux x86_64 builder with no publishing
+rights. Put the extracted [Tree-sitter 0.27.2](https://github.com/tree-sitter/tree-sitter/releases/tag/v0.27.2)
+executable at `$TOOLS/tree-sitter`, unpack [WASI SDK 35.0](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-35)
+at `$TOOLS/wasi-sdk` and [Binaryen 132](https://github.com/WebAssembly/binaryen/releases/tag/version_132)
+at `$TOOLS/binaryen`. The rebuild tool checks the executable digests.
+The optional cache contains crates.io archives under their original names.
+
+```sh
+python3 tools/rebuild.py "$TOOLS" --cache "$CRATES"
+python3 tools/registry.py build dist
+```
+
+The source locks record the crate, upstream revision, scanner inputs,
+notices and output hash. Swift traps on allocation failure because its
+original diagnostic required stderr and process exit. Build the checked-in
+parser C sources directly. Never run a package's generation or install
+hooks. The release job does not run upstream compilers. New archives from
+`--write` need an explicit TOML edit and consumer verification.
+
+Highlights follow each source crate. HCL uses local captures. JavaScript
+adds JSX, TypeScript inherits JavaScript, TSX adds both, and C++ inherits C.
+Go and JSON repeat the more specific captures last. The Solidity query
+omits an invalid trailing anchor. PiGit supplies the other queries, file
+associations, symbol mappings and tool declarations. Check the upstream
+licence in each package, including inherited queries. PiGit's own material
+retains its existing terms. No language server binary is redistributed.
+
+The original nine server profiles come from the host at `56c201b15`.
+The added stdio commands follow the corresponding [LSP configurations](https://github.com/neovim/nvim-lspconfig/tree/master/lsp)
+for `kotlin_lsp`, `sqls`, `postgres_lsp`, `phpactor`, `ruby_lsp`, `sourcekit`
+and `dartls`, [Expert](https://github.com/expert-lsp/expert) and
+[csharp-ls 0.30 or newer](https://github.com/razzmatazz/csharp-language-server/blob/main/CHANGELOG.md).
+The server and toolchain must be installed separately. Check the executable
+and effects on the offer before allowing a project to use one. A SQL
+language pack needs no connection. A configured server or test can connect.

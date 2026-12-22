@@ -1,0 +1,67 @@
+{
+  "publisher": "pigit",
+  "name": "python",
+  "displayName": "Python",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "python": "python",
+      "py": "python",
+      "py3": "python",
+      "pyi": "python",
+      "bzl": "python",
+      "bazel": "python"
+    },
+    "grammars": [
+      {
+        "id": "python",
+        "language": "python",
+        "module": "grammars/python.wasm",
+        "entry": "python",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm",
+          "brackets": "queries/brackets.scm",
+          "outline": "queries/outline.scm"
+        },
+        "indent": "    ",
+        "expando": "µ",
+        "definitions": {
+          "function_definition": [
+            "Function",
+            "def"
+          ],
+          "class_definition": [
+            "Class",
+            "class"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "pyright"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "python",
+        "aliases": [
+          "Python"
+        ],
+        "extensions": [
+          ".py",
+          ".py3",
+          ".pyi",
+          ".bzl",
+          ".bazel"
+        ],
+        "firstLine": "^#![^\\n]*\\bpython[0-9.]*\\b",
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

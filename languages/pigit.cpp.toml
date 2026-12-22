@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.cpp"
+version = "1.0.0"
+summary = "C++."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/744e30629f6af2d62e501148bd7b0f09bbb818488031e4df89b021b4e950724a.vsix"
+sha256 = "744e30629f6af2d62e501148bd7b0f09bbb818488031e4df89b021b4e950724a"
+size = 278667

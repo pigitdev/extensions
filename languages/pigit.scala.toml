@@ -1,0 +1,10 @@
+schema = 1
+id = "pigit.scala"
+version = "1.0.0"
+summary = "Scala."
+uses = ["language", "grammar"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4487d8333d4e91bb1b383963e3bf5f799ffc215fee71cda395394adc7643cac6.vsix"
+sha256 = "4487d8333d4e91bb1b383963e3bf5f799ffc215fee71cda395394adc7643cac6"
+size = 499852

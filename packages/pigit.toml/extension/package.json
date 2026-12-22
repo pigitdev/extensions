@@ -1,0 +1,45 @@
+{
+  "publisher": "pigit",
+  "name": "toml",
+  "displayName": "TOML",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "toml": "toml"
+    },
+    "lexers": {
+      "toml": "toml"
+    },
+    "grammars": [
+      {
+        "id": "toml",
+        "language": "toml",
+        "module": "grammars/toml.wasm",
+        "entry": "toml",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  "
+      }
+    ],
+    "tools": [
+      "taplo"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "toml",
+        "aliases": [
+          "TOML"
+        ],
+        "extensions": [
+          ".toml"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

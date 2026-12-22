@@ -1,0 +1,21 @@
+schema = 1
+id = "pigit.unittest"
+version = "1.0.0"
+summary = "unittest tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/5592e90bdee1fe5fb44cc708bd7eb5a28d6bf5ae3efb97e5c7ed246197b907b6.vsix"
+sha256 = "5592e90bdee1fe5fb44cc708bd7eb5a28d6bf5ae3efb97e5c7ed246197b907b6"
+size = 1655
+
+[[runners]]
+id = "unittest"
+languages = ["python"]
+source = { kind = "path", program = "python" }
+report = "python"
+adapter = "unittest"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["python", "-m", "unittest"], ["python3", "-m", "unittest"]]
+run = [{ literal = "-m" }, { literal = "unittest" }, { literal = "-v" }]

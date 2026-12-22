@@ -1,0 +1,94 @@
+{
+  "publisher": "pigit",
+  "name": "tsx",
+  "displayName": "TSX",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "tsx": "tsx"
+    },
+    "grammars": [
+      {
+        "id": "tsx",
+        "language": "tsx",
+        "module": "grammars/tsx.wasm",
+        "entry": "tsx",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm",
+          "brackets": "queries/brackets.scm",
+          "outline": "queries/outline.scm",
+          "injections": "queries/injections.scm"
+        },
+        "indent": "  ",
+        "definitions": {
+          "function_declaration": [
+            "Function",
+            "fn"
+          ],
+          "generator_function_declaration": [
+            "Function",
+            "fn"
+          ],
+          "class_declaration": [
+            "Class",
+            "class"
+          ],
+          "abstract_class_declaration": [
+            "Class",
+            "class"
+          ],
+          "method_definition": [
+            "Method",
+            "method"
+          ],
+          "method_signature": [
+            "Method",
+            "method"
+          ],
+          "abstract_method_signature": [
+            "Method",
+            "method"
+          ],
+          "interface_declaration": [
+            "Interface",
+            "interface"
+          ],
+          "type_alias_declaration": [
+            "Type",
+            "type"
+          ],
+          "enum_declaration": [
+            "Enum",
+            "enum"
+          ],
+          "variable_declarator": [
+            "Const",
+            "const"
+          ],
+          "internal_module": [
+            "Module",
+            "namespace"
+          ]
+        }
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "tsx",
+        "aliases": [
+          "TSX"
+        ],
+        "extensions": [
+          ".tsx"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

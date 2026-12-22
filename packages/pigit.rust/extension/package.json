@@ -1,0 +1,98 @@
+{
+  "publisher": "pigit",
+  "name": "rust",
+  "displayName": "Rust",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "rust": "rust",
+      "rs": "rust"
+    },
+    "grammars": [
+      {
+        "id": "rust",
+        "language": "rust",
+        "module": "grammars/rust.wasm",
+        "entry": "rust",
+        "queries": {
+          "highlights": "queries/highlights.scm",
+          "folds": "queries/folds.scm",
+          "indents": "queries/indents.scm",
+          "brackets": "queries/brackets.scm",
+          "outline": "queries/outline.scm"
+        },
+        "indent": "    ",
+        "expando": "µ",
+        "definitions": {
+          "function_item": [
+            "Function",
+            "fn"
+          ],
+          "function_signature_item": [
+            "Function",
+            "fn"
+          ],
+          "struct_item": [
+            "Struct",
+            "struct"
+          ],
+          "enum_item": [
+            "Enum",
+            "enum"
+          ],
+          "union_item": [
+            "Union",
+            "union"
+          ],
+          "trait_item": [
+            "Trait",
+            "trait"
+          ],
+          "impl_item": [
+            "Impl",
+            "impl"
+          ],
+          "mod_item": [
+            "Module",
+            "mod"
+          ],
+          "const_item": [
+            "Const",
+            "const"
+          ],
+          "static_item": [
+            "Static",
+            "static"
+          ],
+          "type_item": [
+            "Type",
+            "type"
+          ],
+          "macro_definition": [
+            "Macro",
+            "macro"
+          ]
+        }
+      }
+    ],
+    "tools": [
+      "rust-analyzer"
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "rust",
+        "aliases": [
+          "Rust"
+        ],
+        "extensions": [
+          ".rs"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

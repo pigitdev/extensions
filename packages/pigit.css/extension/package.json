@@ -1,0 +1,43 @@
+{
+  "publisher": "pigit",
+  "name": "css",
+  "displayName": "CSS",
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSES/pigit.txt",
+  "pigit": {
+    "schema": 1,
+    "fences": {
+      "css": "css",
+      "scss": "css"
+    },
+    "grammars": [
+      {
+        "id": "css",
+        "language": "css",
+        "module": "grammars/css.wasm",
+        "entry": "css",
+        "queries": {
+          "highlights": "queries/highlights.scm"
+        },
+        "indent": "  ",
+        "expando": "_",
+        "definitions": {}
+      }
+    ]
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "css",
+        "aliases": [
+          "CSS"
+        ],
+        "extensions": [
+          ".css",
+          ".scss"
+        ],
+        "configuration": "language-configuration.json"
+      }
+    ]
+  }
+}

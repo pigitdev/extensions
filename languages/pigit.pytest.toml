@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.pytest"
+version = "1.0.0"
+summary = "pytest tests."
+uses = ["test-query", "test-runner"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/367be1e6a654add825a42fbdcfd7247e3f11441b2a1ed65663e8669ca68388ca.vsix"
+sha256 = "367be1e6a654add825a42fbdcfd7247e3f11441b2a1ed65663e8669ca68388ca"
+size = 1650
+
+[[runners]]
+id = "pytest"
+languages = ["python"]
+source = { kind = "path", program = "pytest" }
+report = "junit"
+adapter = "pytest"
+effects = ["project-code", "build", "network", "writes"]
+runs = "Runs project tests and may build code, fetch dependencies and write reports."
+recognize = [["pytest"], ["python", "-m", "pytest"], ["python3", "-m", "pytest"]]
+run = [{ literal = "-v" }, { literal = "--color=no" }, { literal = "--junitxml" }, { slot = "report-file" }]
+list = [{ literal = "--collect-only" }, { literal = "-q" }]

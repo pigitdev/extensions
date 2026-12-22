@@ -1,0 +1,22 @@
+schema = 1
+id = "pigit.elixir"
+version = "1.0.0"
+summary = "Elixir."
+uses = ["language", "grammar", "server-profile"]
+
+[package.any]
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/0824c85467d26f1ce99861bcd8bb8b3eb440669eed32c6b0451252234a551f3c.vsix"
+sha256 = "0824c85467d26f1ce99861bcd8bb8b3eb440669eed32c6b0451252234a551f3c"
+size = 152088
+
+[[servers]]
+id = "expert"
+label = "Elixir"
+languages = ["elixir"]
+language_id = "elixir"
+source = { kind = "path", program = "expert" }
+args = ["--stdio"]
+features = ["hover", "completion", "definition", "references", "diagnostics", "inlay-hints", "code-actions"]
+effects = ["project-code", "build", "restore", "network", "writes"]
+adds = "problems, navigation and completion"
+runs = "Mix may fetch dependencies and compile the project."

@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.node"
 version = "1.0.0"
-summary = "node tests."
+summary = "Node.js tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/f476df9cd88cd4ee6db7c04ae4a0c1a309cdd9cee3715a3615a259bb3aa109f2.vsix"
-sha256 = "f476df9cd88cd4ee6db7c04ae4a0c1a309cdd9cee3715a3615a259bb3aa109f2"
-size = 2260
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/c11e0bd6594b69f92f61e5e7e249dc988b601d0bea296f508b18be152060dc63.vsix"
+sha256 = "c11e0bd6594b69f92f61e5e7e249dc988b601d0bea296f508b18be152060dc63"
+size = 2264
 
 [[runners]]
 id = "node"

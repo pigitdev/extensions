@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.bun"
 version = "1.0.0"
-summary = "bun tests."
+summary = "Bun tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/2827db78b7639251b5194eab993acdf9d43f84f76399dce4fd34bb84a0e37b29.vsix"
-sha256 = "2827db78b7639251b5194eab993acdf9d43f84f76399dce4fd34bb84a0e37b29"
-size = 2259
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/fbbb2e42c4895a3d52168a1ffa2a060ce7299e95d17a0c7390f08cc3378e2e01.vsix"
+sha256 = "fbbb2e42c4895a3d52168a1ffa2a060ce7299e95d17a0c7390f08cc3378e2e01"
+size = 2262
 
 [[runners]]
 id = "bun"

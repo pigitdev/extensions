@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.deno"
 version = "1.0.0"
-summary = "deno tests."
+summary = "Deno tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/1bdd0d70acda1700c95c2709fcace83be49392169ad97ca189964c73dcac79ba.vsix"
-sha256 = "1bdd0d70acda1700c95c2709fcace83be49392169ad97ca189964c73dcac79ba"
-size = 2260
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/1be351bdbb7e4ebe816f2908ca5b79bba560dab2803328c94f0c388051ceaa43.vsix"
+sha256 = "1be351bdbb7e4ebe816f2908ca5b79bba560dab2803328c94f0c388051ceaa43"
+size = 2262
 
 [[runners]]
 id = "deno"

@@ -1,7 +1,7 @@
 {
   "publisher": "pigit",
   "name": "deno",
-  "displayName": "deno tests",
+  "displayName": "Deno tests",
   "version": "1.0.0",
   "license": "SEE LICENSE IN LICENSES/pigit.txt",
   "pigit": {

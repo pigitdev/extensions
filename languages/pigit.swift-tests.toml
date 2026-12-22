@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.swift-tests"
 version = "1.0.0"
-summary = "swift-tests tests."
+summary = "Swift tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/37ed70322ddc0a3b7dfc99bb95bfcfeba31132768c4dfb73d37ca44a884c2b1e.vsix"
-sha256 = "37ed70322ddc0a3b7dfc99bb95bfcfeba31132768c4dfb73d37ca44a884c2b1e"
-size = 1658
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/847b276327a00beb99b6b25460ef74a27870f2b3b06e2c7a3d77d9627a891ac3.vsix"
+sha256 = "847b276327a00beb99b6b25460ef74a27870f2b3b06e2c7a3d77d9627a891ac3"
+size = 1661
 
 [[runners]]
 id = "swift-tests"

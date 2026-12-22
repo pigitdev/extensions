@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.rspec"
 version = "1.0.0"
-summary = "rspec tests."
+summary = "RSpec."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/1a760c3f87243b599d81969c1859f949d0b5fd7031d00179efb6eb66336a17ab.vsix"
-sha256 = "1a760c3f87243b599d81969c1859f949d0b5fd7031d00179efb6eb66336a17ab"
-size = 1714
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4067849dd3f0c56a5b8e83294d8f88ef09321bc4b305b8665e77e33722c4a409.vsix"
+sha256 = "4067849dd3f0c56a5b8e83294d8f88ef09321bc4b305b8665e77e33722c4a409"
+size = 1712
 
 [[runners]]
 id = "rspec"

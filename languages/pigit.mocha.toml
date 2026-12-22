@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.mocha"
 version = "1.0.0"
-summary = "mocha tests."
+summary = "Mocha."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/d85a9c3ebc62762025b3e66e9214539d754d8940d3f2c65eafb204fda13ad892.vsix"
-sha256 = "d85a9c3ebc62762025b3e66e9214539d754d8940d3f2c65eafb204fda13ad892"
-size = 2262
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/57a624c41e21979e33e61b40f34e3b0db8b85a30ef1e8f501b4305cb8f9753b6.vsix"
+sha256 = "57a624c41e21979e33e61b40f34e3b0db8b85a30ef1e8f501b4305cb8f9753b6"
+size = 2258
 
 [[runners]]
 id = "mocha"

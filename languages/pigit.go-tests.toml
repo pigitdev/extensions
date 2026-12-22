@@ -5,9 +5,9 @@ summary = "Go tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/9a1d3c500a6f596ac82eb06622ece17995517c50a1b275249bae651a16efc87c.vsix"
-sha256 = "9a1d3c500a6f596ac82eb06622ece17995517c50a1b275249bae651a16efc87c"
-size = 1678
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/eef9e2e3481a340be4e331a61eaf40945056bbd615c5c6368970ba884ebc48f2.vsix"
+sha256 = "eef9e2e3481a340be4e331a61eaf40945056bbd615c5c6368970ba884ebc48f2"
+size = 1680
 
 [[runners]]
 id = "go-tests"

@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.minitest"
 version = "1.0.0"
-summary = "minitest tests."
+summary = "Minitest."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/7671b6546b4e13088fba0a96bd4be4795225666469add9f08126c524a7223709.vsix"
-sha256 = "7671b6546b4e13088fba0a96bd4be4795225666469add9f08126c524a7223709"
-size = 1716
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/dbe3b44150c5e520492b406612f11426bb36c8ca729e3f7bad21a917e43e1b08.vsix"
+sha256 = "dbe3b44150c5e520492b406612f11426bb36c8ca729e3f7bad21a917e43e1b08"
+size = 1712
 
 [[runners]]
 id = "minitest"

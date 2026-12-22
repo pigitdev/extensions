@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.nextest"
 version = "1.0.0"
-summary = "nextest tests."
+summary = "Rust tests with nextest."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/98c35c9fe69a76abb523693f4f0c88585752109fc17b2890b3405c44a5dd49ee.vsix"
-sha256 = "98c35c9fe69a76abb523693f4f0c88585752109fc17b2890b3405c44a5dd49ee"
-size = 1663
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/b74edc670c382481a91e3e4c4d9860ae8e639260a97900c57e7d61d564ddd675.vsix"
+sha256 = "b74edc670c382481a91e3e4c4d9860ae8e639260a97900c57e7d61d564ddd675"
+size = 1671
 
 [[runners]]
 id = "nextest"

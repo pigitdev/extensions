@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.libtest"
 version = "1.0.0"
-summary = "libtest tests."
+summary = "Rust tests with libtest."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/910a41ae76b9cff9cc1496ce9dd6a0cd3cae69d30d8411892dc1eb78ede5ab94.vsix"
-sha256 = "910a41ae76b9cff9cc1496ce9dd6a0cd3cae69d30d8411892dc1eb78ede5ab94"
-size = 1664
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/cc7e7f8af503649cb4393dfb21d4131b0fe816c31948084d77bef5c318764567.vsix"
+sha256 = "cc7e7f8af503649cb4393dfb21d4131b0fe816c31948084d77bef5c318764567"
+size = 1672
 
 [[runners]]
 id = "libtest"

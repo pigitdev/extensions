@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.jest"
 version = "1.0.0"
-summary = "jest tests."
+summary = "Jest."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4acae809e0dcbf318661b4a1c8732dcdf9f932e632eb8b0921658b4fac469ed9.vsix"
-sha256 = "4acae809e0dcbf318661b4a1c8732dcdf9f932e632eb8b0921658b4fac469ed9"
-size = 2260
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/ded49130853d9415bdca00030f351545c64b95adb60c9762f022fca659ed0109.vsix"
+sha256 = "ded49130853d9415bdca00030f351545c64b95adb60c9762f022fca659ed0109"
+size = 2256
 
 [[runners]]
 id = "jest"

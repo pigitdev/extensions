@@ -1,7 +1,7 @@
 {
   "publisher": "pigit",
   "name": "jest",
-  "displayName": "jest tests",
+  "displayName": "Jest",
   "version": "1.0.0",
   "license": "SEE LICENSE IN LICENSES/pigit.txt",
   "pigit": {

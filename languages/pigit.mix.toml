@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.mix"
 version = "1.0.0"
-summary = "mix tests."
+summary = "Mix tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/04de84c763b980d949c20dd5dbf01d09bfd5e5a55fa582bff909cf350eaa90bb.vsix"
-sha256 = "04de84c763b980d949c20dd5dbf01d09bfd5e5a55fa582bff909cf350eaa90bb"
-size = 1670
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/7733995dfa7825fa6b567f35ddba46316119538dc0b04beb2f9fb1480270311f.vsix"
+sha256 = "7733995dfa7825fa6b567f35ddba46316119538dc0b04beb2f9fb1480270311f"
+size = 1673
 
 [[runners]]
 id = "mix"

@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.dart-tests"
 version = "1.0.0"
-summary = "dart-tests tests."
+summary = "Dart tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/f7a0c28726392fc28c6ebfb70421f856f88a8725a77b49f925d33ec41ca2b97b.vsix"
-sha256 = "f7a0c28726392fc28c6ebfb70421f856f88a8725a77b49f925d33ec41ca2b97b"
-size = 1689
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/68c9ec0f9297ecb1231bb03eebb292c3ade557b7a7692c68c2a8081131c4b551.vsix"
+sha256 = "68c9ec0f9297ecb1231bb03eebb292c3ade557b7a7692c68c2a8081131c4b551"
+size = 1691
 
 [[runners]]
 id = "dart-tests"

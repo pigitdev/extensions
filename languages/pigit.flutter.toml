@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.flutter"
 version = "1.0.0"
-summary = "flutter tests."
+summary = "Flutter tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/8815e3f06e13e035c5765f0f014e5d81f030a8f2518c66658321dd07567b54bf.vsix"
-sha256 = "8815e3f06e13e035c5765f0f014e5d81f030a8f2518c66658321dd07567b54bf"
-size = 1692
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/54b9641b17b50fb47a0bb4d4a27e4e6d140fbdbe7e7ac855d5a3508b345ee950.vsix"
+sha256 = "54b9641b17b50fb47a0bb4d4a27e4e6d140fbdbe7e7ac855d5a3508b345ee950"
+size = 1695
 
 [[runners]]
 id = "flutter"

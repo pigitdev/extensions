@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.phpunit"
 version = "1.0.0"
-summary = "phpunit tests."
+summary = "PHPUnit."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4ef83ef51e4badf4c9388719986f58ce94d53b4b99eb71d820ffc6c394cd5118.vsix"
-sha256 = "4ef83ef51e4badf4c9388719986f58ce94d53b4b99eb71d820ffc6c394cd5118"
-size = 1634
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/998dd9f3d81dfe9e5f63fca4fe68118622d38aa885e3988251b768da19cb4d76.vsix"
+sha256 = "998dd9f3d81dfe9e5f63fca4fe68118622d38aa885e3988251b768da19cb4d76"
+size = 1637
 
 [[runners]]
 id = "phpunit"

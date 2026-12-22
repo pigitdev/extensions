@@ -1,13 +1,13 @@
 schema = 1
 id = "pigit.pytest"
 version = "1.0.0"
-summary = "pytest tests."
+summary = "pytest."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/367be1e6a654add825a42fbdcfd7247e3f11441b2a1ed65663e8669ca68388ca.vsix"
-sha256 = "367be1e6a654add825a42fbdcfd7247e3f11441b2a1ed65663e8669ca68388ca"
-size = 1650
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/278fbb4a80d10fc428bb7312cb9db91f68f29513a0a15ad3388c17b11febeb09.vsix"
+sha256 = "278fbb4a80d10fc428bb7312cb9db91f68f29513a0a15ad3388c17b11febeb09"
+size = 1646
 
 [[runners]]
 id = "pytest"

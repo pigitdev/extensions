@@ -1,7 +1,7 @@
 {
   "publisher": "pigit",
   "name": "ctest",
-  "displayName": "ctest tests",
+  "displayName": "CTest",
   "version": "1.0.0",
   "license": "SEE LICENSE IN LICENSES/pigit.txt",
   "pigit": {

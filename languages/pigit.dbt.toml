@@ -5,9 +5,9 @@ summary = "dbt tests and Jinja in SQL."
 uses = ["test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/320c01724c25453241e61156021a87bfecf044d30f9878a1d2fe48b22e2445ec.vsix"
-sha256 = "320c01724c25453241e61156021a87bfecf044d30f9878a1d2fe48b22e2445ec"
-size = 1375
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/59780d6b02958c50d8b45a32916d8ba898f32bd1f36437afdf1617888e9f36b6.vsix"
+sha256 = "59780d6b02958c50d8b45a32916d8ba898f32bd1f36437afdf1617888e9f36b6"
+size = 1386
 
 [[runners]]
 id = "dbt"

@@ -5,9 +5,9 @@ summary = "pgTAP tests."
 uses = ["test-query", "test-runner"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/8519a70c979f043c3fa086fb20568f25a892e211f436b679f3042fd236918de7.vsix"
-sha256 = "8519a70c979f043c3fa086fb20568f25a892e211f436b679f3042fd236918de7"
-size = 1742
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/f57536bc549c143e7b7a56156ed6c8d0cbc956be4594fa5178ab0acb74d01435.vsix"
+sha256 = "f57536bc549c143e7b7a56156ed6c8d0cbc956be4594fa5178ab0acb74d01435"
+size = 1747
 
 [[runners]]
 id = "pgtap"

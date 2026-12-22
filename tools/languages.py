@@ -5,6 +5,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 import tomllib
 import zipfile
 
@@ -232,15 +233,40 @@ def graph(found):
             require(grammars.get(test["grammar"]) in direct, f"{key} lacks grammar")
 
 
+def publish_files(out, archives, index):
+    """Replace the listing after its archives, then retire withdrawn files."""
+    target = out / "languages/v1"
+    packages = target / "packages"
+    for folder in (out, out / "languages", target, packages):
+        require(not folder.is_symlink(), "linked output directory")
+        folder.mkdir(parents=True, exist_ok=True)
+    obsolete = []
+    for path in packages.iterdir():
+        require(not path.is_symlink() and path.is_file()
+                and re.fullmatch(r"[0-9a-f]{64}\.vsix", path.name),
+                "unexpected file in generated packages")
+        if path.name not in archives:
+            require(digest(path.read_bytes()) == path.stem, "unrecognised obsolete package")
+            obsolete.append(path)
+    with TemporaryDirectory(dir=target) as tmp:
+        work = Path(tmp)
+        for name, data in archives.items():
+            (work / name).write_bytes(data)
+        (work / "index.json").write_bytes(index)
+        for name in archives:
+            (work / name).replace(packages / name)
+        (work / "index.json").replace(target / "index.json")
+    for path in obsolete:
+        path.unlink()
+
+
 def stage(out=None, legacy=(), root=ROOT):
     for line in (CONTRACT / "SOURCE").read_text().splitlines()[1:]:
         expected, path = line.split()
         require(digest((CONTRACT / checked_path(path)).read_bytes()) == expected,
                 "contract snapshot differs")
     found = {}
-    target = out / "languages/v1" if out else None
-    if target:
-        (target / "packages").mkdir(parents=True, exist_ok=True)
+    archives = {}
     for path in sorted((root / "languages").glob("*.toml"), key=lambda p: p.stem):
         key = path.stem
         try:
@@ -267,8 +293,8 @@ def stage(out=None, legacy=(), root=ROOT):
                             "changed grammar")
                     known[g["module"]] = module
                 require(known == files, "source differs from archive")
-                if target:
-                    (target / "packages" / name).write_bytes(data)
+                if out:
+                    archives[name] = data
                 found[key] = entry, manifest
         except (ValueError, KeyError, OSError, zipfile.BadZipFile) as e:
             raise ValueError(f"{key}: {e}") from e
@@ -276,7 +302,7 @@ def stage(out=None, legacy=(), root=ROOT):
     index = {"format": 1, "extensions": [e for e, _ in found.values()]}
     encoded = (json.dumps(index, sort_keys=True, ensure_ascii=False, indent=1) + "\n").encode()
     require(len(encoded) <= 8 * MIB, "language index too large")
-    if target:
-        (target / "index.json").write_bytes(encoded)
+    if out:
+        publish_files(out, archives, encoded)
     print(f"{len(found)} language packages checked")
     return index

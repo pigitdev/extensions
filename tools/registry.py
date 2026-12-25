@@ -35,6 +35,7 @@ USES = {
     "interface-icons": ("pigit", "interfaceIcons"),
     "tool-icons": ("pigit", "toolIcons"),
     "tools": ("pigit", "tools"),
+    "forges": ("pigit", "forges"),
 }
 # The one use package.json declares nothing for: the program the entry's
 # own `[server]` names, which PiGit starts in the place of the extension's
@@ -206,6 +207,30 @@ def text(value, words):
     return value
 
 
+def check_forges(hosts):
+    """Validate private forge display names. Only the count goes in the index."""
+    if not isinstance(hosts, dict) or not 1 <= len(hosts) <= 256:
+        raise Refused("pigit.forges must describe between 1 and 256 hosts")
+    for host, display in hosts.items():
+        if (not isinstance(host, str) or len(host) > 253 or "." not in host
+                or not re.match("[a-z]", host.rsplit(".", 1)[1])
+                or not all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", part)
+                           for part in host.split("."))):
+            raise Refused("a forge must name an exact lower-case DNS host")
+        if not isinstance(display, dict) or set(display) != {"label", "icon"}:
+            raise Refused("a forge has only a label and icon")
+        label = display["label"]
+        if (not isinstance(label, str) or not 1 <= len(label) <= 80 or label.strip() != label
+                or not any(c.isalnum() for c in label)
+                or any(c in "\u115f\u1160\u3164\uffa0" for c in label)
+                or not all(c.isalnum() or c in " ._-" for c in label)
+                or len(label.encode("utf-8")) > 80):
+            raise Refused("a forge label must be short plain text")
+        if display["icon"] not in ("github", "gitlab", "bitbucket", "azure", "git", "web"):
+            raise Refused("unknown forge icon")
+    return {"hosts": len(hosts)}
+
+
 def check_tools(tools):
     """Check display descriptions and return only their counts for the index."""
     def word(value):
@@ -366,6 +391,9 @@ def read_package(entry, data, platform):
             continue
         section = manifest.get(group)
         declared = section.get(key) if isinstance(section, dict) else None
+        if use == "forges":
+            brings[use] = check_forges(declared)
+            continue
         if use == "tools":
             brings[use] = check_tools(declared)
             continue

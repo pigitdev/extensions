@@ -36,7 +36,7 @@ size = 1946592
 | `id` | `publisher.name` as the package's own `package.json` has them, in lower case. The file is named after it. |
 | `version` | The package's version. An update is a change of this line and of the package below it. |
 | `summary` | One line, written here, at most 200 characters. |
-| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `language-server`. What a package brings beyond this is ignored. |
+| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `forges`, `language-server`. What a package brings beyond this is ignored. |
 | `[package.any]` | The one package for every platform: where it is fetched from (https), its SHA-256 and its size in bytes. A package that differs by platform has `[package.linux-x64]`, `[package.darwin-arm64]` and so on in its place. |
 
 The name a person reads, the licence, the repository, the themes by name and
@@ -62,6 +62,20 @@ language, a check label rule, a subcommand, a filter or a work kind. These
 change what a person sees. They grant no permission to execute code.
 Pictures still need `tool-icons` and a language server still needs its
 reviewed entry.
+
+## Private forge names
+
+Give a package `forges` in `uses` to name 1 to 256 exact lower-case DNS
+hosts in `pigit.forges` in its `package.json`. For example, a row can read
+`"code.team.test": {"label": "Team Forge", "icon": "gitlab"}`.
+Use a dotted ASCII name of up to 253 characters, with 1 to 63 characters
+per part and a letter at the start of the last part. The label is 1 to 80
+UTF-8 bytes of letters, numbers, spaces, dots, hyphens or underscores. Include
+a letter or number. Use precomposed letters without combining marks, Hangul
+fillers or surrounding spaces. The mark is `github`, `gitlab`,
+`bitbucket`, `azure`, `git` or `web`. The index counts declared hosts. PiGit
+ignores a declaration when a built-in exact host takes precedence. A package
+cannot recognize public links, select a provider or supply a URL or credentials.
 
 ## A language server
 

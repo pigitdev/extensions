@@ -242,6 +242,35 @@ class Packages(unittest.TestCase):
             with self.assertRaisesRegex(registry.Refused, "brings none"):
                 inspect(valid, [bad])
 
+    def test_only_an_explicit_grant_lists_private_forge_names(self):
+        display = {"label": "Team Forge", "icon": "gitlab"}
+        hosts = {"code.team.test": display}
+        entry, data = package(dict(MANIFEST, pigit={"forges": hosts}))
+        self.assertNotIn("forges", registry.read_package(entry, data, "any")[0]["brings"])
+        listed, _ = registry.read_package(dict(entry, uses=["forges"]), data, "any")
+        self.assertEqual(listed["brings"], {"forges": {"hosts": 1}})
+        longest = ".".join(["a"*63, "b"*63, "c"*63, "d"*61])
+        self.assertEqual(registry.check_forges({longest: dict(display, label="é"*40)}), {"hosts": 1})
+        valid = {f"x{n}.test": display for n in range(256)}
+        self.assertEqual(registry.check_forges(valid), {"hosts": 256})
+        for host in [longest + "e", "0x7f.0.0.1", "127.0.0.0x1", "forge.123", 123,
+                     "", "localhost", "*.example.org", "a..b", "a:b", "a.-b", "a.b-",
+                     "git.EXAMPLE.org", "x@y.com", "a.b/path", "127.0.0.1", "a." + "b"*64]:
+            with self.subTest(host=host), self.assertRaises(registry.Refused):
+                registry.check_forges({host: display})
+        for bad in [None, [], {}, {f"x{n}.test": display for n in range(257)},
+                    {"one.test": dict(display, provider="github")},
+                    {"one.test": dict(display, label="é"*41)},
+                    {"one.test": dict(display, label="...")},
+                    {"one.test": dict(display, label="x\u115f")},
+                    {"one.test": dict(display, label="\u3164")},
+                    {"one.test": dict(display, label="abc\u202e")},
+                    {"one.test": dict(display, label="a\nb")},
+                    {"one.test": dict(display, icon="../icon.svg")},
+                    {"one.test": dict(display, icon=[])}]:
+            with self.subTest(bad=bad), self.assertRaises(registry.Refused):
+                registry.check_forges(bad)
+
     def test_a_tools_grant_describes_calls_without_starting_anything(self):
         server = {"title": "Weather", "aliases": ["rain_api"], "dark": "#cceeff",
                   "light": "#112233", "arguments": ["city", "date"]}

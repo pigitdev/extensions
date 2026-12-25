@@ -21,7 +21,14 @@
           "folds": "queries/folds.scm",
           "outline": "queries/outline.scm"
         },
-        "indent": "  "
+        "indent": "  ",
+        "definitions": {
+          "create_table": ["Struct", "table"],
+          "create_view": ["Struct", "view"],
+          "create_materialized_view": ["Struct", "view"],
+          "create_function": ["Function", "function"],
+          "create_type": ["Type", "type"]
+        }
       }
     ],
     "tools": [

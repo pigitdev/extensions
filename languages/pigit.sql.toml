@@ -5,9 +5,9 @@ summary = "SQL."
 uses = ["language", "grammar", "server-profile"]
 
 [package.any]
-url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/eb19ada1e6a5a1e5d22fba9592e65799ef620f3fdab792474242ed7b34564b5b.vsix"
-sha256 = "eb19ada1e6a5a1e5d22fba9592e65799ef620f3fdab792474242ed7b34564b5b"
-size = 923778
+url = "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/6da95c210d7ba564061c333fa1032b99288e03ae8451a2add8bccbe60ab64a0d.vsix"
+sha256 = "6da95c210d7ba564061c333fa1032b99288e03ae8451a2add8bccbe60ab64a0d"
+size = 923856
 
 [[servers]]
 id = "sqls"

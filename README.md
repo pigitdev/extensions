@@ -36,7 +36,7 @@ size = 1946592
 | `id` | `publisher.name` as the package's own `package.json` has them, in lower case. The file is named after it. |
 | `version` | The package's version. An update is a change of this line and of the package below it. |
 | `summary` | One line, written here, at most 200 characters. |
-| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `forges`, `language-server`. What a package brings beyond this is ignored. |
+| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `forges`, `harnesses`, `language-server`. What a package brings beyond this is ignored. |
 | `[package.any]` | The one package for every platform: where it is fetched from (https), its SHA-256 and its size in bytes. A package that differs by platform has `[package.linux-x64]`, `[package.darwin-arm64]` and so on in its place. |
 
 The name a person reads, the licence, the repository, the themes by name and
@@ -76,6 +76,23 @@ fillers or surrounding spaces. The mark is `github`, `gitlab`,
 `bitbucket`, `azure`, `git` or `web`. The index counts declared hosts. PiGit
 ignores a declaration when a built-in exact host takes precedence. A package
 cannot recognize public links, select a provider or supply a URL or credentials.
+
+## Harness marks and help
+
+A `harnesses` grant lets `pigit.harnesses` in `package.json` describe
+`claude`, `codex`, `cursor` and `agenkitty`. Give each description at least
+one field. The index records the number of harnesses.
+
+- Choose an `icon` from `brand-claude`, `brand-openai`, `sparkles`, `code`
+  and `terminal-2`, or a `letter` of one ASCII letter or digit.
+- Give `dark` and `light` together as `#RRGGBB`.
+- `install` and `signIn` add plain text beside PiGit's instructions.
+  Each takes 1 to 160 UTF-8 bytes with a letter or number. Other allowed
+  characters are spaces, commas, dots, hyphens, apostrophes and parentheses.
+  Use precomposed letters without combining marks, surrounding spaces or
+  invisible fillers.
+
+Commands, URLs, probe results and sign-in state stay with PiGit.
 
 ## A language server
 

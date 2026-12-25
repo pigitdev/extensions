@@ -36,6 +36,7 @@ USES = {
     "tool-icons": ("pigit", "toolIcons"),
     "tools": ("pigit", "tools"),
     "forges": ("pigit", "forges"),
+    "harnesses": ("pigit", "harnesses"),
 }
 # The one use package.json declares nothing for: the program the entry's
 # own `[server]` names, which PiGit starts in the place of the extension's
@@ -205,6 +206,37 @@ def text(value, words):
         if isinstance(found, str):
             return found
     return value
+
+
+def check_harnesses(harnesses):
+    """The only fields a package can supply for an existing harness."""
+    if not isinstance(harnesses, dict) or not 1 <= len(harnesses) <= 4:
+        raise Refused("pigit.harnesses must describe between 1 and 4 harnesses")
+    fields = {"icon", "letter", "dark", "light", "install", "signIn"}
+    for name, row in harnesses.items():
+        if name not in ("claude", "codex", "cursor", "agenkitty"):
+            raise Refused("unknown harness")
+        if (not isinstance(row, dict) or not 1 <= len(row) <= len(fields)
+                or not set(row) <= fields or not all(isinstance(v, str) for v in row.values())):
+            raise Refused("a harness description holds only marks, colours and instructions")
+        if "letter" in row and ("icon" in row or not re.fullmatch("[A-Za-z0-9]", row["letter"])):
+            raise Refused("give one letter or digit instead of an icon")
+        if "icon" in row and row["icon"] not in ("brand-claude", "brand-openai", "sparkles", "terminal-2", "code"):
+            raise Refused("unknown harness icon")
+        if "dark" in row or "light" in row:
+            if not all(re.fullmatch("#[0-9a-fA-F]{6}", row.get(k, "")) for k in ("dark", "light")):
+                raise Refused("give a six-digit RGB colour for each ground")
+        for key in ("install", "signIn"):
+            if key not in row:
+                continue
+            line = row[key]
+            if (not 1 <= len(line) <= 160 or line.strip() != line
+                    or not any(c.isalnum() for c in line)
+                    or any(c in "\u115f\u1160\u3164\uffa0" for c in line)
+                    or not all(c.isalnum() or c in " ,.-'()" for c in line)
+                    or len(line.encode("utf-8")) > 160):
+                raise Refused("a harness instruction must be short plain text")
+    return {"harnesses": len(harnesses)}
 
 
 def check_forges(hosts):
@@ -391,6 +423,9 @@ def read_package(entry, data, platform):
             continue
         section = manifest.get(group)
         declared = section.get(key) if isinstance(section, dict) else None
+        if use == "harnesses":
+            brings[use] = check_harnesses(declared)
+            continue
         if use == "forges":
             brings[use] = check_forges(declared)
             continue

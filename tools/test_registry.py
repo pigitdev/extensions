@@ -242,6 +242,34 @@ class Packages(unittest.TestCase):
             with self.assertRaisesRegex(registry.Refused, "brings none"):
                 inspect(valid, [bad])
 
+    def test_harness_help_is_display_data_for_existing_harnesses_only(self):
+        rows = {"claude": {"icon": "brand-claude", "dark": "#abcDEF", "light": "#102030"},
+                "codex": {"install": "Use the approved package.", "signIn": "Use your work account."},
+                "cursor": {"letter": "C"}, "agenkitty": {"icon": "sparkles"}}
+        entry, data = package(dict(MANIFEST, pigit={"harnesses": rows}))
+        self.assertNotIn("harnesses", registry.read_package(entry, data, "any")[0]["brings"])
+        granted = dict(entry, uses=["harnesses"])
+        listed, _ = registry.read_package(granted, data, "any")
+        self.assertEqual(listed["brings"], {"harnesses": {"harnesses": 4}})
+        self.assertNotIn("server", listed)
+        self.assertEqual(registry.check_harnesses({"codex": {"signIn": "é"*80}}), {"harnesses": 1})
+        for bad in [None, {}, [], {"new": {"letter": "A"}}, {"claude": None}, dict(rows, extra={"letter": "X"})]:
+            with self.subTest(bad=bad), self.assertRaises(registry.Refused):
+                registry.check_harnesses(bad)
+        for bad in [{}, {"icon": "../path"}, {"command": "run"}, {"letter": "AA"},
+                    {"letter": ""}, {"letter": "!"}, {"letter": "é"},
+                    {"light": "#abcdef"}, {"dark":"#abc","light":"#def"},
+                    {"install": "..."}, {"install": "hello "}, {"signIn": "e\u0301"},
+                    {"letter": "A", "icon": "code"}, {"icon": "code", "letter": None},
+                    {"install": ["test"]}, {"dark": "#abcdef"}, {"dark": "#+bcdef", "light": "#abcdef"},
+                    {"signIn": ""}, {"install": "echo foo && exit"}, {"install": "https://example.com"},
+                    {"signIn": "é"*80 + "a"}, {"install": " hello"}, {"signIn": "hello\nworld"},
+                    {"install": "x\u3164"}, {"signIn": "a\ud800"}, {"install": "x\u202e"}]:
+            with self.subTest(bad=bad), self.assertRaises(registry.Refused):
+                registry.check_harnesses(dict(rows, codex=bad))
+        with self.assertRaises(registry.Refused):
+            registry.read_package(granted, package(MANIFEST)[1], "any")
+
     def test_only_an_explicit_grant_lists_private_forge_names(self):
         display = {"label": "Team Forge", "icon": "gitlab"}
         hosts = {"code.team.test": display}

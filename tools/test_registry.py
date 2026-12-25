@@ -38,12 +38,12 @@ MANIFEST = {
 }
 
 
-def package(manifest=None, extra=(), link=None):
+def package(manifest=None, extra=(), link=None, words=None):
     """A .vsix in memory, and the entry that pins it."""
     held = io.BytesIO()
     with zipfile.ZipFile(held, "w") as archive:
         archive.writestr("extension/package.json", json.dumps(manifest or MANIFEST))
-        archive.writestr("extension/package.nls.json", json.dumps({"name": "Night Themes"}))
+        archive.writestr("extension/package.nls.json", json.dumps({"name": "Night Themes"} if words is None else words))
         archive.writestr("extension/themes/night.json", "{}")
         archive.writestr("extension/themes/day.json", "{}")
         archive.writestr("extension/icon.png", b"\x89PNG")
@@ -197,18 +197,34 @@ class Packages(unittest.TestCase):
         item = {"id": "%name%", "path": "./sets/tools.json"}
         icons = {"servers": {"cloud": {"light": "../cloud.svg", "dark": "dark.svg"}}}
 
-        def inspect(mapping, items=None):
+        def inspect(mapping, items=None, words=None, dark='<svg/>'):
             manifest = dict(MANIFEST, pigit={"toolIcons": items or [item]})
             entry, data = package(manifest, [
                 ("extension/sets/tools.json", mapping),
                 ("extension/cloud.svg", "<svg/>"),
-                ("extension/sets/dark.svg", "<svg/>"),
-            ])
+                ("extension/sets/dark.svg", dark),
+            ], words=words)
             return registry.read_package(dict(entry, uses=["tool-icons"]), data, "any")[0]
 
         valid = json.dumps(icons)
         self.assertEqual(inspect(valid)["brings"]["tool-icons"],
                          [{"id": "Night Themes", "label": "Night Themes"}])
+        localized = dict(item, label="  ", path="%file%")
+        self.assertEqual(inspect(valid, [localized], {"file": "./sets/tools.json", "name": "sky"})
+                         ["brings"]["tool-icons"], [{"id": "sky", "label": "sky"}])
+        self.assertEqual(inspect(valid, [dict(item, id="sky")], words=[])
+                         ["brings"]["tool-icons"], [{"id": "sky", "label": "sky"}])
+        with self.assertRaisesRegex(registry.Refused, "empty SVG"):
+            inspect(valid, dark="")
+        with mock.patch.object(registry, "MAX_MANIFEST", 1024):
+            with self.assertRaisesRegex(registry.Refused, "exceed"):
+                inspect(valid + " " * 1024)
+        for path in [r"sets\tools.json", "C:/sets/tools.json"]:
+            with self.subTest(path=path), self.assertRaisesRegex(registry.Refused, "forward slashes"):
+                inspect(valid, [dict(item, path=path)])
+        for path in [r"folder\dark.svg", "C:/dark.svg"]:
+            with self.subTest(path=path), self.assertRaisesRegex(registry.Refused, "inside"):
+                inspect(json.dumps({"tools": {"go": path}}))
         with self.assertRaisesRegex(registry.Refused, "repeats"):
             inspect(valid, [item, item])
         for bad in ["{}", "[]", "bad", '{"programs":[]}', '{"programs":{"go":{}}}',

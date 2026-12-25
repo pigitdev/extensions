@@ -277,7 +277,9 @@ def read_package(entry, data, platform):
         info = files.get(f"extension/{name}")
         if info is None or info.is_dir() or info.file_size > most:
             return None
-        return archive.read(info)
+        with archive.open(info) as stream:
+            content = stream.read(most + 1)
+        return content if len(content) <= most else None
 
     raw = read("package.json", MAX_MANIFEST)
     if raw is None:
@@ -330,6 +332,8 @@ def read_package(entry, data, platform):
                     check_tool_icons(path, raw, files)
                     checked.add(path)
             label = text(item.get("label"), words) or set_id or path
+            if use == "tool-icons" and not label.strip():
+                label = set_id
             if use == "colour-themes":
                 light = item.get("uiTheme") in ("vs", "hc-light")
                 kept.append({"label": label, "base": "light" if light else "dark"})

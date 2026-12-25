@@ -1,0 +1,140 @@
+name: servers
+
+# Builds the language servers whose projects publish no package PiGit can pin. A
+# tag `<folder>-<version>` makes a release that holds one package per platform. An
+# entry then pins them by their hashes, as it does any other package.
+on:
+  push:
+    tags: ["pigit.*-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { platform: linux-x64, runner: ubuntu-22.04, arch: amd64 }
+          - { platform: linux-arm64, runner: ubuntu-22.04-arm, arch: arm64 }
+          - { platform: darwin-arm64, runner: macos-15, arch: arm64 }
+          - { platform: darwin-x64, runner: macos-15, arch: amd64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: of
+        name: Read what is built
+        run: |
+          set -eu
+          python3 - >> "$GITHUB_OUTPUT" <<'READ'
+          import json, os, pathlib, tomllib
+          tag = os.environ["GITHUB_REF_NAME"]
+          for folder in pathlib.Path("servers").iterdir():
+              version = json.loads((folder / "package.json").read_text())["version"]
+              if tag == f"{folder.name}-{version}":
+                  upstream = tomllib.loads((folder / "upstream.toml").read_text())
+                  print(f"name={folder.name}")
+                  for key in ("repository", "tag", "commit", "go"):
+                      print(f"{key}={upstream[key]}")
+                  break
+          else:
+              raise SystemExit(f"no server is of the version that {tag} names")
+          READ
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ steps.of.outputs.go }}
+          cache: false
+      - name: Fetch its source at the pinned commit
+        env:
+          REPOSITORY: ${{ steps.of.outputs.repository }}
+          TAG: ${{ steps.of.outputs.tag }}
+          COMMIT: ${{ steps.of.outputs.commit }}
+          NAME: ${{ steps.of.outputs.name }}
+        run: |
+          set -eu
+          git clone --quiet --depth 1 --branch "$TAG" "$REPOSITORY" source
+          test "$(git -C source rev-parse HEAD)" = "$COMMIT"
+          for patch in "servers/$NAME/patches/"*.patch; do
+            git -C source apply "$PWD/$patch"
+          done
+      - name: Build it, and take the licences of what is in it
+        working-directory: source
+        env:
+          NAME: ${{ steps.of.outputs.name }}
+          CGO_ENABLED: "1"
+          GOARCH: ${{ matrix.arch }}
+          GOFLAGS: -mod=readonly
+          # Go says nothing to the C compiler of the processor it builds for
+          CGO_CFLAGS: ${{ matrix.platform == 'darwin-x64' && '-O2 -arch x86_64' || '-O2' }}
+          CGO_LDFLAGS: ${{ matrix.platform == 'darwin-x64' && '-arch x86_64' || '' }}
+          MACOSX_DEPLOYMENT_TARGET: "11.0"
+        run: |
+          set -eu
+          go build -trimpath -ldflags "-s -w" -o ../built .
+          mkdir -p ../notices/go
+          # what a module without a licence file says of its licence is written here
+          if test -d "../servers/$NAME/notices"; then
+            cp -R "../servers/$NAME/notices/." ../notices/
+          fi
+          cp LICENSE ../notices/LICENSE
+          cp "$(go env GOROOT)/LICENSE" ../notices/go/LICENSE
+          go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Dir}}{{end}}{{end}}' . \
+            | sort -u > ../modules
+          while read -r path dir; do
+            mkdir -p "../notices/$path"
+            find "$dir" -maxdepth 1 -type f \
+              \( -iname 'license*' -o -iname 'licence*' -o -iname 'copying*' -o -iname 'notice*' \) \
+              -exec cp {} "../notices/$path/" \;
+            test -n "$(ls "../notices/$path")" || { echo "::error::$path has no licence"; exit 1; }
+          done < ../modules
+      - name: Speak to it as PiGit does
+        env:
+          NAME: ${{ steps.of.outputs.name }}
+        run: |
+          set -eu
+          file built
+          python3 "servers/$NAME/try.py" ./built
+      - name: Pack it
+        env:
+          NAME: ${{ steps.of.outputs.name }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -eu
+          mkdir packed
+          python3 tools/pack_server.py "$NAME" built notices "packed/${GITHUB_REF_NAME}@${PLATFORM}.vsix"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: packed
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packed
+          merge-multiple: true
+      - name: Release the packages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          cd packed
+          sha256sum *.vsix | tee ../sums
+          {
+            echo "Built by the servers workflow from the pinned source in this repository."
+            echo
+            echo '```'
+            cat ../sums
+            echo '```'
+          } > ../notes
+          gh release create "$GITHUB_REF_NAME" *.vsix --verify-tag --title "$GITHUB_REF_NAME" --notes-file ../notes

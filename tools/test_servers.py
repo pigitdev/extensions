@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Tests of the servers this repository builds. They build and fetch nothing:
+`python3 tools/test_servers.py`."""
+
+import json
+import pathlib
+import sys
+import tempfile
+import tomllib
+import unittest
+import zipfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import pack_server  # noqa: E402
+import registry  # noqa: E402
+
+SERVERS = pack_server.ROOT / "servers"
+
+
+class Servers(unittest.TestCase):
+    def test_a_package_is_what_its_entry_says(self):
+        for folder in SERVERS.iterdir():
+            manifest = json.loads((folder / "package.json").read_text())
+            self.assertEqual(f"{manifest['publisher']}.{manifest['name']}", folder.name)
+            upstream = tomllib.loads((folder / "upstream.toml").read_text())
+            self.assertRegex(upstream["commit"], "^[0-9a-f]{40}$")
+            path = registry.ENTRIES / f"{folder.name}.toml"
+            # the entry comes once there is a package to pin
+            if not path.exists():
+                continue
+            entry = registry.read_entry(path)
+            self.assertEqual(entry["version"], manifest["version"])
+            self.assertEqual(entry["server"]["program"], f"server/{manifest['name']}")
+
+    def test_the_same_files_give_the_same_package(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = pathlib.Path(folder)
+            (folder / "notices" / "a").mkdir(parents=True)
+            (folder / "notices" / "a" / "LICENSE").write_text("free")
+            (folder / "sqls").write_bytes(b"a program")
+            made = []
+            for name in ("one.vsix", "two.vsix"):
+                source = SERVERS / "pigit.sqls"
+                pack_server.pack(source, folder / "sqls", folder / "notices", folder / name)
+                made.append((folder / name).read_bytes())
+            self.assertEqual(*made)
+            with zipfile.ZipFile(folder / "one.vsix") as archive:
+                names = archive.namelist()
+                mode = archive.getinfo("extension/server/sqls").external_attr >> 16
+            self.assertEqual(
+                names,
+                ["extension/LICENSES/a/LICENSE", "extension/package.json", "extension/server/sqls"],
+            )
+            self.assertEqual(mode, 0o100755)
+
+
+if __name__ == "__main__":
+    unittest.main()

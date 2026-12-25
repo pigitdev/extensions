@@ -1,0 +1,15 @@
+{
+  "publisher": "pigit",
+  "name": "sqls",
+  "displayName": "sqls",
+  "version": "0.2.48-pigit.2",
+  "description": "The sqls language server for SQL, built from its project's release.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sqls-server/sqls"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  }
+}

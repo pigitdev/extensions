@@ -93,6 +93,24 @@ PiGit installs a server only from here. A package from Open VSX never
 starts a program, whatever it holds. Installed, the server still starts
 only when the person turns it on for a repository.
 
+### One whose project publishes no package
+
+`sqls` is published as zip files, for Intel and AMD computers alone. Such a
+server is built here, from its project's own release:
+
+| File in `servers/<id>/` | What it is |
+|---|---|
+| `upstream.toml` | The repository, the release's tag and its commit, and the Go it is built with. |
+| `package.json` | The package's manifest. A version of ours ends in `-pigit.1`, counted up. |
+| `patches/` | What is changed in the source, each with its reason at the top. Only faults that keep the server from its work, until a release has them mended. |
+| `notices/` | What a module in it that has no licence file says of its licence. A module that says nothing stops the build. |
+| `try.py` | Speaks to the built server as PiGit does. A package it fails on is not released. |
+
+A tag `<id>-<version>` starts `.github/workflows/servers.yml`. It builds the
+source at the pinned commit on each platform, tries it, packs it with the
+licences of all that is in it, and makes a release of the packages. The entry
+pins those by their hashes.
+
 ## What review means
 
 Before an entry is merged, someone has looked at the pinned package and
@@ -112,8 +130,9 @@ For an entry with `[server]` the review is of more, because PiGit starts
 what it names:
 
 - the package is the server project's own release, fetched from where that
-  project publishes it, and the pinned version is a release it stands
-  behind, not a nightly build;
+  project publishes it, or was built here from that release and the patches
+  beside it. The pinned version is a release the project stands behind, not a
+  nightly build;
 - `program` is the server itself and nothing that wraps it;
 - `args` and `version` are what the server's own documentation gives;
 - `runs` says what the server runs of a project to read it, if anything.
@@ -136,6 +155,7 @@ and SHA-256, so the host of a package cannot change what is installed.
 ## Adding or updating an extension
 
 1. Write or change its file under `extensions/`.
+   A server that is built here has its package released first.
 2. `python3 tools/registry.py check` reads every entry without fetching.
    `python3 tools/registry.py build /tmp/index` fetches and checks the
    packages too, as the workflow does on a pull request.

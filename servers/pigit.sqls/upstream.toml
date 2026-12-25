@@ -1,0 +1,7 @@
+# What `pigit.sqls` is built from. Its project publishes zip files for Intel and
+# AMD computers alone, so .github/workflows/servers.yml builds the same release
+# for every platform PiGit runs on.
+repository = "https://github.com/sqls-server/sqls"
+tag = "v0.2.48"
+commit = "7fcf633d482b0ff85001a14e470f1e5c32c94840"
+go = "1.27.5"

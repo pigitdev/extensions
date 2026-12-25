@@ -20,6 +20,7 @@ jobs:
       - run: python3 -m pip install jsonschema==4.26.0
       - run: python3 tools/test_registry.py
       - run: python3 tools/test_languages.py
+      - run: python3 tools/test_servers.py
       - run: python3 tools/registry.py build dist
       - uses: actions/upload-artifact@v4
         with:

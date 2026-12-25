@@ -36,7 +36,7 @@ size = 1946592
 | `id` | `publisher.name` as the package's own `package.json` has them, in lower case. The file is named after it. |
 | `version` | The package's version. An update is a change of this line and of the package below it. |
 | `summary` | One line, written here, at most 200 characters. |
-| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `language-server`. What a package brings beyond this is ignored. |
+| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `language-server`. What a package brings beyond this is ignored. |
 | `[package.any]` | The one package for every platform: where it is fetched from (https), its SHA-256 and its size in bytes. A package that differs by platform has `[package.linux-x64]`, `[package.darwin-arm64]` and so on in its place. |
 
 The name a person reads, the licence, the repository, the themes by name and
@@ -51,6 +51,17 @@ Give a package `tool-icons` in `uses` to list the sets declared in
 distinct ID, a JSON object of at most 4 MiB and nonempty SVG files inside
 the package. Review the mapping and its pictures together. The grant lets PiGit draw programs, servers
 and tools. It gives no permission to start a program.
+
+## Tool descriptions
+
+Give a package `tools` in `uses` to describe MCP servers and command lines in
+`pigit.tools` in its `package.json`. The index records the number of servers
+and programs. A package can describe up to 4096 in total. Review the names,
+aliases, colours and argument order together. A program can name a script
+language, a check label rule, a subcommand, a filter or a work kind. These
+change what a person sees. They grant no permission to execute code.
+Pictures still need `tool-icons` and a language server still needs its
+reviewed entry.
 
 ## A language server
 

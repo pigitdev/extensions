@@ -1,0 +1,122 @@
+Offer the functions a SQLite file has
+
+There is a list of functions for some databases and none for SQLite, so `count` was
+never offered. SQLite can say itself which it has.
+
+diff --git a/internal/completer/completer.go b/internal/completer/completer.go
+index a690cc950a1732c1f0316769ce7e5ec2ff5f0210..e1fb6b496efffae0818a9c0939a81b4d987abbbe 100644
+--- a/internal/completer/completer.go
++++ b/internal/completer/completer.go
+@@ -192,6 +192,9 @@ func (c *Completer) Complete(text string, params lsp.CompletionParams, lowercase
+ 	if completionTypeIs(ctx.types, CompletionTypeFunction) {
+ 		drivers := dialect.DataBaseFunctions(c.Driver)
+ 		items = append(items, c.functionCandidates(lowercaseKeywords, drivers)...)
++		if c.DBCache != nil {
++			items = append(items, c.functionCandidates(lowercaseKeywords, c.DBCache.Functions)...)
++		}
+ 	}
+ 
+ 	items = filterCandidates(items, lastWord)
+diff --git a/internal/database/cache.go b/internal/database/cache.go
+index dd0ba487dfd55190289a664e84b7470c8b638d34..310ed5385b2d37ffbcb058991b2e789071d114e9 100644
+--- a/internal/database/cache.go
++++ b/internal/database/cache.go
+@@ -57,6 +57,12 @@ func (u *DBCacheGenerator) GenerateDBCachePrimary(ctx context.Context) (*DBCache
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	if lister, ok := u.repo.(FunctionLister); ok {
++		dbCache.Functions, err = lister.Functions(ctx)
++		if err != nil {
++			return nil, err
++		}
++	}
+ 	return dbCache, nil
+ }
+ 
+@@ -133,6 +139,8 @@ type DBCache struct {
+ 	SchemaTables      map[string][]string
+ 	ColumnsWithParent map[string][]*ColumnDesc
+ 	ForeignKeys       map[string]map[string][]*ForeignKey
++	// Functions are those the database says it has.
++	Functions []string
+ }
+ 
+ func (dc *DBCache) Database(dbName string) (db string, ok bool) {
+diff --git a/internal/database/database.go b/internal/database/database.go
+index cc8682e6a3314886d075c859929b5be543daf3b4..19dbc512764faf3993f50430562c5ff4336abbb0 100644
+--- a/internal/database/database.go
++++ b/internal/database/database.go
+@@ -35,6 +35,11 @@ type DBRepository interface {
+ 	DescribeForeignKeysBySchema(ctx context.Context, schemaName string) ([]*ForeignKey, error)
+ }
+ 
++// FunctionLister is a repository that can say which functions its database has.
++type FunctionLister interface {
++	Functions(ctx context.Context) ([]string, error)
++}
++
+ type DBOption struct {
+ 	MaxIdleConns int
+ 	MaxOpenConns int
+diff --git a/internal/database/sqlite3.go b/internal/database/sqlite3.go
+index 577353f2de4adb315a17eb3a177ddb8eca27f7fa..49ed4fedca61541411e43b06354f72d7a8e9f5e2 100644
+--- a/internal/database/sqlite3.go
++++ b/internal/database/sqlite3.go
+@@ -90,6 +90,34 @@ func (db *SQLite3DBRepository) Tables(ctx context.Context) ([]string, error) {
+ 	return tables, nil
+ }
+ 
++// Functions gives the functions SQLite lists, without operators such as `->` and
++// those that only its extensions call (their flags lack SQLITE_INNOCUOUS).
++func (db *SQLite3DBRepository) Functions(ctx context.Context) ([]string, error) {
++	rows, err := db.Conn.QueryContext(ctx, `
++	SELECT DISTINCT
++	  name
++	FROM
++	  pragma_function_list
++	WHERE
++	  flags & 0x200000 AND name GLOB '[a-z]*'
++	ORDER BY
++	  name
++	`)
++	if err != nil {
++		return nil, err
++	}
++	defer rows.Close()
++	functions := []string{}
++	for rows.Next() {
++		var function string
++		if err := rows.Scan(&function); err != nil {
++			return nil, err
++		}
++		functions = append(functions, function)
++	}
++	return functions, rows.Err()
++}
++
+ func (db *SQLite3DBRepository) describeTable(ctx context.Context, tableName string) ([]*ColumnDesc, error) {
+ 	rows, err := db.Conn.QueryContext(ctx, `SELECT cid, name, type, "notnull", dflt_value, pk FROM pragma_table_info(?)`, tableName)
+ 	if err != nil {
+diff --git a/internal/database/sqlite3_test.go b/internal/database/sqlite3_test.go
+index 73dc8fd3c90ad887117d1fff2a9699fe7b41bae2..7849555595d669986e5368dbd3263d3f761e0b90 100644
+--- a/internal/database/sqlite3_test.go
++++ b/internal/database/sqlite3_test.go
+@@ -46,3 +46,17 @@ func TestSQLiteReadsViewsAndNamesThatNeedQuotes(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestSQLiteSaysWhichFunctionsItHas(t *testing.T) {
++	functions := sqliteCache(t, "CREATE TABLE a (x INT)").Functions
++	for _, want := range []string{"count", "coalesce", "strftime", "json_extract"} {
++		if !slices.Contains(functions, want) {
++			t.Errorf("%q is not among %q", want, functions)
++		}
++	}
++	for _, bad := range []string{"->", "rtreenode", "load_extension"} {
++		if slices.Contains(functions, bad) {
++			t.Errorf("%q is among them", bad)
++		}
++	}
++}

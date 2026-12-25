@@ -102,7 +102,7 @@ server is built here, from its project's own release:
 |---|---|
 | `upstream.toml` | The repository, the release's tag and its commit, and the Go it is built with. |
 | `package.json` | The package's manifest. A version of ours ends in `-pigit.1`, counted up. |
-| `patches/` | What is changed in the source, each with its reason at the top. Only faults that keep the server from its work, until a release has them mended. |
+| `patches/` | What is changed in the source, each with its reason at the top. Faults and gaps that people meet in PiGit, until a release of its project has them. They are kept so that each can be sent there. |
 | `notices/` | What a module in it that has no licence file says of its licence. A module that says nothing stops the build. |
 | `try.py` | Speaks to the built server as PiGit does. A package it fails on is not released. |
 

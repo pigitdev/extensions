@@ -1,0 +1,194 @@
+Put a SQLite name in quotes where it needs them
+
+A table called `order` or `paid orders` was put in the text as it is, which is SQL that
+cannot be run. A connection to SQLite did not say either that it is one.
+
+diff --git a/internal/completer/candidates.go b/internal/completer/candidates.go
+index f7b012e025603e11ff91d133badd75ee19f98177..4087ffc2b4155cdac567c75f1f5829e40a631f91 100644
+--- a/internal/completer/candidates.go
++++ b/internal/completer/candidates.go
+@@ -207,7 +207,7 @@ func (c *Completer) joinCandidates(lastTable *parseutil.TableInfo,
+ 		for _, fks := range v {
+ 			for _, fk := range fks {
+ 				candidates = append(candidates, generateForeignKeyCandidate(k, tMap, aliases,
+-					fk, joinOn, lowercaseKeywords))
++					fk, joinOn, lowercaseKeywords, c.quoted))
+ 			}
+ 		}
+ 	}
+@@ -250,7 +250,8 @@ func generateForeignKeyCandidate(target string,
+ 	tMap map[string]*parseutil.TableInfo,
+ 	aliases map[string]interface{},
+ 	fk *database.ForeignKey,
+-	joinOn, lowercaseKeywords bool) lsp.CompletionItem {
++	joinOn, lowercaseKeywords bool,
++	quoted func(string) string) lsp.CompletionItem {
+ 	var tAlias string
+ 	if joinOn {
+ 		tAlias = tMap[target].Alias
+@@ -263,14 +264,19 @@ func generateForeignKeyCandidate(target string,
+ 	builder := []struct {
+ 		sb    *strings.Builder
+ 		alias string
++		// name is how a table or a column is written: as it is in the label, and in
++		// quotes where it needs them in the text
++		name func(string) string
+ 	}{
+ 		{
+ 			sb:    &strings.Builder{},
+ 			alias: tAlias,
++			name:  func(name string) string { return name },
+ 		},
+ 		{
+ 			sb:    &strings.Builder{},
+-			alias: tAlias,
++			alias: quoted(tAlias),
++			name:  quoted,
+ 		},
+ 	}
+ 	if !joinOn {
+@@ -280,7 +286,7 @@ func generateForeignKeyCandidate(target string,
+ 			onKw = "on"
+ 		}
+ 		for _, b := range builder {
+-			fmt.Fprintf(b.sb, "%s %s %s ", target, b.alias, onKw)
++			fmt.Fprintf(b.sb, "%s %s %s ", b.name(target), b.alias, onKw)
+ 		}
+ 	}
+ 	andKw := " AND "
+@@ -298,7 +304,7 @@ func generateForeignKeyCandidate(target string,
+ 		}
+ 		prefix = andKw
+ 		for _, b := range builder {
+-			b.sb.WriteString(strings.Join([]string{b.alias, cur[tIdx].Name}, "."))
++			b.sb.WriteString(strings.Join([]string{b.alias, b.name(cur[tIdx].Name)}, "."))
+ 			b.sb.WriteString(" = ")
+ 		}
+ 		rAlias := tMap[cur[rIdx].Table].Alias
+@@ -306,7 +312,7 @@ func generateForeignKeyCandidate(target string,
+ 			rAlias = cur[rIdx].Table
+ 		}
+ 		for _, b := range builder {
+-			b.sb.WriteString(strings.Join([]string{rAlias, cur[rIdx].Name}, "."))
++			b.sb.WriteString(strings.Join([]string{b.name(rAlias), b.name(cur[rIdx].Name)}, "."))
+ 		}
+ 	}
+ 	builder[1].sb.WriteString("$0")
+diff --git a/internal/completer/completer.go b/internal/completer/completer.go
+index c51fa7eb8894c14ba645b23cb8756d26c1adb075..2e5de3ba7dedac1fc5572eea7110f485507ad9cd 100644
+--- a/internal/completer/completer.go
++++ b/internal/completer/completer.go
+@@ -217,6 +217,9 @@ func (c *Completer) Complete(text string, params lsp.CompletionParams, lowercase
+ 	}
+ 
+ 	items = filterCandidates(items, lastWord)
++	if !withBackQuote {
++		c.quoteNames(items)
++	}
+ 	populateSortText(items)
+ 
+ 	return items, nil
+@@ -431,6 +434,33 @@ func getCompletionTypes(nw *parseutil.NodeWalker) *CompletionContext {
+ 	}
+ }
+ 
++var plainName = regexp.MustCompile("^[A-Za-z_][A-Za-z0-9_]*$")
++
++// quoted puts a name in quotes that SQLite could not read without them: one with a
++// space in it, or one that is a word of the language.
++func (c *Completer) quoted(name string) string {
++	if c.Driver != dialect.DatabaseDriverSQLite3 {
++		return name
++	}
++	isWord := slices.Contains(dialect.DataBaseKeywords(c.Driver), strings.ToUpper(name))
++	if !isWord && plainName.MatchString(name) {
++		return name
++	}
++	return `"` + strings.ReplaceAll(name, `"`, `""`) + `"`
++}
++
++func (c *Completer) quoteNames(items []lsp.CompletionItem) {
++	for i := range items {
++		item := &items[i]
++		if item.Kind != lsp.FieldCompletion && item.Kind != lsp.ClassCompletion {
++			continue
++		}
++		if name := c.quoted(item.Label); name != item.Label {
++			item.InsertText = name
++		}
++	}
++}
++
+ func isInComment(nw *parseutil.NodeWalker) bool {
+ 	return nw.CurNodeIs(astutil.NodeMatcher{
+ 		ExpectTokens: []token.Kind{token.Comment, token.MultilineComment},
+diff --git a/internal/completer/completer_test.go b/internal/completer/completer_test.go
+index 9c65e5a0a9649aee81e38f8322074eb028a77035..0a0f549728465aa8b3762465f0a5a5d1a6837735 100644
+--- a/internal/completer/completer_test.go
++++ b/internal/completer/completer_test.go
+@@ -4,6 +4,7 @@ import (
+ 	"reflect"
+ 	"testing"
+ 
++	"github.com/sqls-server/sqls/dialect"
+ 	"github.com/sqls-server/sqls/internal/lsp"
+ )
+ 
+@@ -170,6 +171,29 @@ func TestComplete(t *testing.T) {
+ 	}
+ }
+ 
++func TestQuoteNames(t *testing.T) {
++	c := &Completer{Driver: dialect.DatabaseDriverSQLite3}
++	tests := map[string]string{
++		"sku":         "",
++		"order":       `"order"`,
++		"paid orders": `"paid orders"`,
++		`a"b`:         `"a""b"`,
++		"2024":        `"2024"`,
++	}
++	for name, want := range tests {
++		items := []lsp.CompletionItem{{Label: name, Kind: lsp.FieldCompletion}}
++		c.quoteNames(items)
++		if got := items[0].InsertText; got != want {
++			t.Errorf("%q: want %q, got %q", name, want, got)
++		}
++	}
++	keyword := []lsp.CompletionItem{{Label: "ORDER", Kind: lsp.KeywordCompletion}}
++	c.quoteNames(keyword)
++	if got := keyword[0].InsertText; got != "" {
++		t.Errorf("a keyword is put in quotes: %q", got)
++	}
++}
++
+ func TestGenerateAlias(t *testing.T) {
+ 	noMatchesTable := make(map[string]interface{})
+ 	noMatchesTable["XX"] = true
+diff --git a/internal/database/sqlite3.go b/internal/database/sqlite3.go
+index 49ed4fedca61541411e43b06354f72d7a8e9f5e2..0ee7b97f012a806924b8bd21947647592f2cffdf 100644
+--- a/internal/database/sqlite3.go
++++ b/internal/database/sqlite3.go
+@@ -21,7 +21,8 @@ func sqlite3Open(connCfg *DBConfig) (*DBConnection, error) {
+ 	conn.SetMaxIdleConns(DefaultMaxIdleConns)
+ 	conn.SetMaxOpenConns(DefaultMaxOpenConns)
+ 	return &DBConnection{
+-		Conn: conn,
++		Conn:   conn,
++		Driver: connCfg.Driver,
+ 	}, nil
+ }
+ 
+diff --git a/internal/database/sqlite3_test.go b/internal/database/sqlite3_test.go
+index 7849555595d669986e5368dbd3263d3f761e0b90..da2119665fbb4603e2580ab15bccdc8a22f5f3d7 100644
+--- a/internal/database/sqlite3_test.go
++++ b/internal/database/sqlite3_test.go
+@@ -19,6 +19,9 @@ func sqliteCache(t *testing.T, made string) *DBCache {
+ 		t.Fatal(err)
+ 	}
+ 	t.Cleanup(func() { _ = conn.Close() })
++	if conn.Driver != dialect.DatabaseDriverSQLite3 {
++		t.Errorf("the connection says it is %q", conn.Driver)
++	}
+ 	repo := NewSQLite3DBRepository(conn.Conn)
+ 	if _, err := repo.Exec(context.Background(), made); err != nil {
+ 		t.Fatal(err)

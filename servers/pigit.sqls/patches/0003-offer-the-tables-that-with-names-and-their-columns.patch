@@ -1,0 +1,296 @@
+Offer the tables that WITH names, and their columns
+
+A query of `WITH big AS (SELECT ...)` was no table, and the tables it reads were taken
+for those of the statement. In `FROM orders o, customers c` a table with a short name
+was left out, so `o.` offered nothing. A sub query with a value such as `count(*)`
+offered no column at all.
+
+diff --git a/internal/completer/completer.go b/internal/completer/completer.go
+index e1fb6b496efffae0818a9c0939a81b4d987abbbe..588edb1c604338577b82e08ecdbe19885de66cd1 100644
+--- a/internal/completer/completer.go
++++ b/internal/completer/completer.go
+@@ -161,7 +161,7 @@ func (c *Completer) Complete(text string, params lsp.CompletionParams, lowercase
+ 			items = append(items, candidates...)
+ 		}
+ 		if completionTypeIs(ctx.types, CompletionTypeSubQueryColumn) {
+-			candidates := c.SubQueryColumnCandidates(definedSubQueries)
++			candidates := c.SubQueryColumnCandidates(readSubQueries(definedSubQueries, definedTables, ctx.parent))
+ 			if withBackQuote {
+ 				candidates = toQuotedCandidates(candidates)
+ 			}
+@@ -412,6 +412,29 @@ func getCompletionTypes(nw *parseutil.NodeWalker) *CompletionContext {
+ 	}
+ }
+ 
++// readSubQueries leaves out the queries that `WITH` names and the statement does
++// not read from, or that are not the one whose columns are asked for.
++func readSubQueries(infos []*parseutil.SubQueryInfo, tables []*parseutil.TableInfo, parent *completionParent) []*parseutil.SubQueryInfo {
++	isRead := func(name string) bool {
++		for _, table := range tables {
++			if table.Name != name {
++				continue
++			}
++			if parent.Type != ParentTypeTable || parent.Name == table.Name || parent.Name == table.Alias {
++				return true
++			}
++		}
++		return false
++	}
++	var read []*parseutil.SubQueryInfo
++	for _, info := range infos {
++		if !info.IsWith || isRead(info.Name) {
++			read = append(read, info)
++		}
++	}
++	return read
++}
++
+ func filterCandidates(candidates []lsp.CompletionItem, lastWord string) []lsp.CompletionItem {
+ 	filtered := []lsp.CompletionItem{}
+ 	for _, candidate := range candidates {
+diff --git a/internal/handler/completion_test.go b/internal/handler/completion_test.go
+index e58a6b5fdc76742fc78982ea22ab3dde409dd26b..d6a59f019379bcb7274c0d6edb195005f723a0d5 100644
+--- a/internal/handler/completion_test.go
++++ b/internal/handler/completion_test.go
+@@ -1076,6 +1076,46 @@ var joinSnippetCompletionCase = []completionTestCase{
+ 	},
+ }
+ 
++var withCase = []completionTestCase{
++	{
++		name:  "tables that WITH names",
++		input: "WITH big AS (SELECT ID FROM city), few(n, at) AS (SELECT 1, 2) SELECT * FROM ",
++		line:  0,
++		col:   77,
++		want:  []string{"big", "few", "city"},
++	},
++	{
++		name:  "columns of the one that is read",
++		input: "WITH big AS (SELECT ID, count(*) AS much, max(1) FROM city), few(n, at) AS (SELECT 1, 2) SELECT  FROM big",
++		line:  0,
++		col:   96,
++		want:  []string{"ID", "much", "big"},
++		bad:   []string{"n", "at", "Name"},
++	},
++	{
++		name:  "columns that are named beside it",
++		input: "WITH RECURSIVE few(n, at) AS (SELECT 1, 2) SELECT f. FROM few f, city",
++		line:  0,
++		col:   52,
++		want:  []string{"n", "at"},
++		bad:   []string{"ID", "few"},
++	},
++	{
++		name:  "columns inside of one",
++		input: "WITH big AS (SELECT  FROM city) SELECT 1",
++		line:  0,
++		col:   20,
++		want:  []string{"ID", "Name"},
++	},
++	{
++		name:  "a value without a name in a sub query",
++		input: "SELECT  FROM (SELECT count(*), ID AS code FROM city) AS it",
++		line:  0,
++		col:   7,
++		want:  []string{"code", "it"},
++	},
++}
++
+ func TestCompleteMain(t *testing.T) {
+ 	tx := newTestContext()
+ 	tx.initServer(t)
+@@ -1095,6 +1135,7 @@ func TestCompleteMain(t *testing.T) {
+ 		"col name":        colNameCase,
+ 		"case value":      caseValueCase,
+ 		"subquery":        subQueryCase,
++		"with":            withCase,
+ 	}
+ 
+ 	for k, v := range testcaseMap {
+@@ -1195,6 +1236,7 @@ func TestCompleteNoneDBConnection(t *testing.T) {
+ 		"col name":        colNameCase,
+ 		"case value":      caseValueCase,
+ 		"subquery":        subQueryCase,
++		"with":            withCase,
+ 	}
+ 
+ 	for k, v := range testcaseMap {
+diff --git a/parser/parseutil/parseutil.go b/parser/parseutil/parseutil.go
+index 44f643df3d55b74166fde6944dd45dd3c841ee69..b66a2122c54d4ef2c846b2bfd218b4715cb97f05 100644
+--- a/parser/parseutil/parseutil.go
++++ b/parser/parseutil/parseutil.go
+@@ -32,6 +32,8 @@ func (ti *TableInfo) hasSubQuery() bool {
+ type SubQueryInfo struct {
+ 	Name  string
+ 	Views []*SubQueryView
++	// IsWith says that `WITH` names it, before the statement begins.
++	IsWith bool
+ }
+ 
+ type SubQueryView struct {
+@@ -146,11 +148,7 @@ func ExtractSubQueryViews(parsed ast.TokenList, pos token.Pos) ([]*SubQueryInfo,
+ 			before = alias
+ 		}
+ 	}
+-	if len(subQueries) == 0 {
+-		return nil, nil
+-	}
+-
+-	results := []*SubQueryInfo{}
++	results := extractWithQueries(stmt)
+ 	for _, subQuery := range subQueries {
+ 		parenthesis, ok := subQuery.RealName.(*ast.Parenthesis)
+ 		if !ok {
+@@ -227,7 +225,7 @@ func extractTables(parsed ast.TokenList, pos token.Pos, stopOnPos bool) ([]*Tabl
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	list := stmt
++	list := afterWith(stmt)
+ 	if encloseIsSubQuery(stmt, pos) {
+ 		list = extractFocusedSubQuery(stmt, pos)
+ 	}
+@@ -430,7 +428,14 @@ func identifierListToTableInfo(il *ast.IdentifierList) ([]*TableInfo, error) {
+ 			}
+ 			tis = append(tis, ti)
+ 		case *ast.Aliased:
+-			// pass
++			if isSubQueryByNode(v) {
++				continue
++			}
++			ti, err := aliasedToTableInfo(v)
++			if err != nil {
++				return nil, err
++			}
++			tis = append(tis, ti)
+ 		default:
+ 			return nil, fmt.Errorf("failed parse table info, unknown node type %T, value %q in %q", ident, ident, il)
+ 		}
+@@ -520,10 +525,8 @@ func parseSubQueryColumns(idents ast.Node, tables []*TableInfo) ([]*SubQueryColu
+ 			return nil, err
+ 		}
+ 		subqueryCols = append(subqueryCols, subqueryCol)
+-	// TODO Add case of function:
+-	// case *ast.Function:
+ 	default:
+-		return nil, fmt.Errorf("failed parse sub query columns, unknown node type %T, value %q", idents, idents)
++		// a value without a name, such as `count(*)`, is no column to write
+ 	}
+ 
+ 	for _, subqueryCol := range subqueryCols {
+@@ -532,6 +535,10 @@ func parseSubQueryColumns(idents ast.Node, tables []*TableInfo) ([]*SubQueryColu
+ 				subqueryCol.ParentTable = table
+ 			}
+ 		}
++		// one of several tables, or of none, is not known to be of any
++		if subqueryCol.ParentTable == nil {
++			subqueryCol.ParentTable = &TableInfo{}
++		}
+ 	}
+ 	return subqueryCols, nil
+ }
+@@ -554,10 +561,7 @@ func aliasedToSubQueryColumn(aliased *ast.Aliased) (*SubQueryColumn, error) {
+ 		}
+ 		return subqueryCol, nil
+ 	default:
+-		return nil, fmt.Errorf(
+-			"failed trans alias to column, unknown node type %T, value %q",
+-			aliased.AliasedName,
+-			aliased.AliasedName,
+-		)
++		// `count(*) AS n` is a column by the name it is given
++		return &SubQueryColumn{ColumnName: aliasedName}, nil
+ 	}
+ }
+diff --git a/parser/parseutil/with.go b/parser/parseutil/with.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..e13f230f0e9feb1b6b0bed27c5dd73cd2707ce62
+--- /dev/null
++++ b/parser/parseutil/with.go
+@@ -0,0 +1,86 @@
++package parseutil
++
++import (
++	"strings"
++
++	"github.com/sqls-server/sqls/ast"
++	"github.com/sqls-server/sqls/ast/astutil"
++	"github.com/sqls-server/sqls/token"
++)
++
++// extractWithQueries gives the queries a statement names before it begins, as in
++// `WITH a AS (SELECT id FROM b), c (d) AS (SELECT 1) SELECT ...`.
++func extractWithQueries(stmt ast.TokenList) []*SubQueryInfo {
++	infos, _ := splitWith(stmt)
++	return infos
++}
++
++// afterWith gives the statement without them, whose tables are not its own.
++func afterWith(stmt ast.TokenList) ast.TokenList {
++	_, end := splitWith(stmt)
++	return &ast.Statement{Toks: stmt.GetTokens()[end:]}
++}
++
++// splitWith gives the queries that `WITH` names, and how many nodes that takes.
++func splitWith(stmt ast.TokenList) ([]*SubQueryInfo, int) {
++	reader := astutil.NewNodeReader(stmt)
++	if !reader.NextNode(true) || !reader.CurNodeIs(genKeywordMatcher([]string{"WITH"})) {
++		return nil, 0
++	}
++	if reader.PeekNodeIs(true, genKeywordMatcher([]string{"RECURSIVE"})) {
++		reader.NextNode(true)
++	}
++	var infos []*SubQueryInfo
++	end := 0
++	for reader.NextNode(true) {
++		named := reader.CurNode
++		if !reader.PeekNodeIs(true, genKeywordMatcher([]string{"AS"})) {
++			break
++		}
++		reader.NextNode(true)
++		if !reader.NextNode(true) {
++			break
++		}
++		query, ok := reader.CurNode.(*ast.Parenthesis)
++		if !ok {
++			break
++		}
++		end = reader.Index
++		if info := withQuery(named, query); info != nil {
++			infos = append(infos, info)
++		}
++		if !reader.PeekNodeIs(true, genTokenMatcher([]token.Kind{token.Comma})) {
++			break
++		}
++		reader.NextNode(true)
++	}
++	return infos, end
++}
++
++func withQuery(named ast.Node, query *ast.Parenthesis) *SubQueryInfo {
++	info := &SubQueryInfo{IsWith: true}
++	var columns []*SubQueryColumn
++	switch v := named.(type) {
++	case *ast.Identifier:
++		info.Name = v.NoQuoteString()
++		// one whose columns cannot be read is offered all the same
++		columns, _, _ = extractSubQueryColumns(query.Inner())
++	case *ast.FunctionLiteral:
++		// `c (d, e)` says its columns itself, which can be words of the language
++		name, inner, _ := strings.Cut(v.String(), "(")
++		info.Name = unquoted(name)
++		for _, column := range strings.Split(strings.TrimSuffix(inner, ")"), ",") {
++			if column = unquoted(column); column != "" {
++				columns = append(columns, &SubQueryColumn{ColumnName: column, ParentTable: &TableInfo{}})
++			}
++		}
++	default:
++		return nil
++	}
++	info.Views = []*SubQueryView{{SubQueryColumns: columns}}
++	return info
++}
++
++func unquoted(name string) string {
++	return strings.Trim(strings.TrimSpace(name), "`\"[]")
++}

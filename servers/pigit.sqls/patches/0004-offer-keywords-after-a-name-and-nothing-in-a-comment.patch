@@ -1,0 +1,190 @@
+Offer keywords after a name, and nothing in a comment
+
+A word after a table's name was taken for a short name of the table and offered as
+such, so `FROM orders w` led to `w` and never to `WHERE`. The same went for `FROM`
+after what is selected. In a comment, keywords were offered.
+
+diff --git a/internal/completer/completer.go b/internal/completer/completer.go
+index 588edb1c604338577b82e08ecdbe19885de66cd1..c51fa7eb8894c14ba645b23cb8756d26c1adb075 100644
+--- a/internal/completer/completer.go
++++ b/internal/completer/completer.go
+@@ -5,6 +5,7 @@ import (
+ 	"bytes"
+ 	"fmt"
+ 	"regexp"
++	"slices"
+ 	"strings"
+ 
+ 	"github.com/sqls-server/sqls/ast"
+@@ -101,7 +102,19 @@ func (c *Completer) Complete(text string, params lsp.CompletionParams, lowercase
+ 	}
+ 
+ 	nodeWalker := parseutil.NewNodeWalker(parsed, pos)
++	if isInComment(nodeWalker) {
++		return []lsp.CompletionItem{}, nil
++	}
+ 	ctx := getCompletionTypes(nodeWalker)
++	afterName := isAfterName(nodeWalker, pos)
++	afterTable := afterName && completionTypeIs(ctx.types, CompletionTypeSchema)
++	if afterName {
++		ctx = &CompletionContext{types: []completionType{CompletionTypeKeyword}, parent: noneParent}
++		// one letter is more often the whole of a short name: `FROM orders o`
++		if len(getLastWord(text, params.Position.Line+1, params.Position.Character)) < 2 {
++			return []lsp.CompletionItem{}, nil
++		}
++	}
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -187,6 +200,12 @@ func (c *Completer) Complete(text string, params lsp.CompletionParams, lowercase
+ 
+ 	if completionTypeIs(ctx.types, CompletionTypeKeyword) {
+ 		drivers := dialect.DataBaseKeywords(c.Driver)
++		if !hasCase.MatchString(parsed.String()) {
++			drivers = slices.DeleteFunc(slices.Clone(drivers), isOfCase)
++		}
++		if afterTable {
++			drivers = afterTableKeywords
++		}
+ 		items = append(items, c.keywordCandidates(lowercaseKeywords, drivers)...)
+ 	}
+ 	if completionTypeIs(ctx.types, CompletionTypeFunction) {
+@@ -412,6 +431,36 @@ func getCompletionTypes(nw *parseutil.NodeWalker) *CompletionContext {
+ 	}
+ }
+ 
++func isInComment(nw *parseutil.NodeWalker) bool {
++	return nw.CurNodeIs(astutil.NodeMatcher{
++		ExpectTokens: []token.Kind{token.Comment, token.MultilineComment},
++	})
++}
++
++// The words that come in a CASE, or before the body of a trigger, and nowhere else:
++// `FROM orders wh` is not on its way to WHEN.
++var hasCase = regexp.MustCompile(`(?i)\b(case|trigger)\b`)
++
++func isOfCase(keyword string) bool {
++	return keyword == "WHEN" || keyword == "THEN" || keyword == "ELSE"
++}
++
++// What can come after a table and the short name it may have.
++var afterTableKeywords = []string{
++	"AS", "CROSS", "EXCEPT", "FULL", "GROUP", "HAVING", "INNER", "INTERSECT", "JOIN", "LEFT",
++	"LIMIT", "NATURAL", "OFFSET", "ON", "ORDER", "OUTER", "RETURNING", "RIGHT", "SELECT", "SET",
++	"UNION", "USING", "VALUES", "WHERE", "WINDOW",
++}
++
++// isAfterName reports whether the word that is being written follows a name or a
++// value. It would be another name for that, which nobody needs help with, but is
++// more often the start of a keyword: `FROM orders w` goes on to `WHERE`.
++func isAfterName(nw *parseutil.NodeWalker, pos token.Pos) bool {
++	node := nw.CurNodeBottomMatched(astutil.NodeMatcher{NodeTypes: []ast.NodeType{ast.TypeAliased}})
++	aliased, ok := node.(*ast.Aliased)
++	return ok && !aliased.IsAs && token.ComparePos(pos, aliased.AliasedName.Pos()) > 0
++}
++
+ // readSubQueries leaves out the queries that `WITH` names and the statement does
+ // not read from, or that are not the one whose columns are asked for.
+ func readSubQueries(infos []*parseutil.SubQueryInfo, tables []*parseutil.TableInfo, parent *completionParent) []*parseutil.SubQueryInfo {
+diff --git a/internal/handler/completion_test.go b/internal/handler/completion_test.go
+index d6a59f019379bcb7274c0d6edb195005f723a0d5..ffcbc6794e5c759e7dadc06a1356cc103b8cc679 100644
+--- a/internal/handler/completion_test.go
++++ b/internal/handler/completion_test.go
+@@ -1076,6 +1076,81 @@ var joinSnippetCompletionCase = []completionTestCase{
+ 	},
+ }
+ 
++var keywordCase = []completionTestCase{
++	{
++		name:  "after a table",
++		input: "SELECT * FROM city WH",
++		line:  0,
++		col:   21,
++		want:  []string{"WHERE"},
++		bad:   []string{"WH", "WHEN"},
++	},
++	{
++		name:  "after a joined table",
++		input: "select * from city join country ord",
++		line:  0,
++		col:   35,
++		want:  []string{"ORDER"},
++		bad:   []string{"ord"},
++	},
++	{
++		name:  "short name of a table is left alone",
++		input: "select * from city join country o",
++		line:  0,
++		col:   33,
++		bad:   []string{"o", "ON", "ORDER"},
++	},
++	{
++		name:  "short name that is the start of a word that cannot come there",
++		input: "select * from country cu",
++		line:  0,
++		col:   24,
++		bad:   []string{"cu", "CURRENT_DATE"},
++	},
++	{
++		name:  "a word of CASE in one",
++		input: "SELECT CASE ID WH",
++		line:  0,
++		col:   17,
++		want:  []string{"WHEN"},
++	},
++	{
++		name:  "after what is selected",
++		input: "select ID fr",
++		line:  0,
++		col:   12,
++		want:  []string{"FROM"},
++	},
++	{
++		name:  "not where a name begins",
++		input: "select * from ci",
++		line:  0,
++		col:   16,
++		want:  []string{"city"},
++	},
++	{
++		name:  "short name of a table still leads to its columns",
++		input: "select c. from city c",
++		line:  0,
++		col:   9,
++		want:  []string{"ID"},
++	},
++	{
++		name:  "nothing in a comment",
++		input: "-- sel",
++		line:  0,
++		col:   6,
++		bad:   []string{"SELECT", "select"},
++	},
++	{
++		name:  "nothing in a comment of several lines",
++		input: "/* all\nsel */ select 1",
++		line:  1,
++		col:   3,
++		bad:   []string{"SELECT", "select"},
++	},
++}
++
+ var withCase = []completionTestCase{
+ 	{
+ 		name:  "tables that WITH names",
+@@ -1136,6 +1211,7 @@ func TestCompleteMain(t *testing.T) {
+ 		"case value":      caseValueCase,
+ 		"subquery":        subQueryCase,
+ 		"with":            withCase,
++		"keyword":         keywordCase,
+ 	}
+ 
+ 	for k, v := range testcaseMap {
+@@ -1237,6 +1313,7 @@ func TestCompleteNoneDBConnection(t *testing.T) {
+ 		"case value":      caseValueCase,
+ 		"subquery":        subQueryCase,
+ 		"with":            withCase,
++		"keyword":         keywordCase,
+ 	}
+ 
+ 	for k, v := range testcaseMap {

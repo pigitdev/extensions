@@ -1,0 +1,53 @@
+Know a sub query that stands before the caret
+
+In `FROM (SELECT ...) AS x WHERE x.` nothing was offered: only a sub query after the
+caret was looked for, and those of other statements were taken along.
+
+diff --git a/internal/handler/completion_test.go b/internal/handler/completion_test.go
+index 46a6217c7bd1632ace4aa161125c45b5eb85bf55..e0353ed11306ac5b92238e58b814a3ca7b817875 100644
+--- a/internal/handler/completion_test.go
++++ b/internal/handler/completion_test.go
+@@ -1183,6 +1183,21 @@ var withCase = []completionTestCase{
+ 		col:   20,
+ 		want:  []string{"ID", "Name"},
+ 	},
++	{
++		name:  "columns of a sub query before the caret",
++		input: "SELECT * FROM (SELECT ID AS code FROM city) AS it WHERE it.",
++		line:  0,
++		col:   59,
++		want:  []string{"code"},
++		bad:   []string{"ID"},
++	},
++	{
++		name:  "not those of another statement",
++		input: "SELECT 1 FROM (SELECT ID AS code FROM city) AS it; SELECT  FROM country",
++		line:  0,
++		col:   58,
++		bad:   []string{"code", "it"},
++	},
+ 	{
+ 		name:  "a value without a name in a sub query",
+ 		input: "SELECT  FROM (SELECT count(*), ID AS code FROM city) AS it",
+diff --git a/parser/parseutil/parseutil.go b/parser/parseutil/parseutil.go
+index b66a2122c54d4ef2c846b2bfd218b4715cb97f05..2fc3c881325a1c9e3cddc2395a653f3663722057 100644
+--- a/parser/parseutil/parseutil.go
++++ b/parser/parseutil/parseutil.go
+@@ -121,14 +121,15 @@ func ExtractSubQueryViews(parsed ast.TokenList, pos token.Pos) ([]*SubQueryInfo,
+ 		return nil, err
+ 	}
+ 
+-	reader := astutil.NewNodeReader(parsed)
++	reader := astutil.NewNodeReader(stmt)
+ 	matcher := astutil.NodeMatcher{NodeTypes: []ast.NodeType{ast.TypeAliased}}
+ 	aliases := reader.FindRecursive(matcher)
+ 
+ 	var subQueries []*ast.Aliased
+ 	var before *ast.Aliased
+ 	for _, alias := range aliases {
+-		if token.ComparePos(alias.Pos(), pos) < 0 {
++		// the one that is being written is not one of its own tables
++		if token.ComparePos(alias.Pos(), pos) < 0 && token.ComparePos(pos, alias.End()) <= 0 {
+ 			continue
+ 		}
+ 		if before != nil && token.ComparePos(alias.End(), before.End()) < 0 {

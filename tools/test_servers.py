@@ -25,11 +25,11 @@ class Servers(unittest.TestCase):
             upstream = tomllib.loads((folder / "upstream.toml").read_text())
             self.assertRegex(upstream["commit"], "^[0-9a-f]{40}$")
             path = registry.ENTRIES / f"{folder.name}.toml"
-            # the entry comes once there is a package to pin
+            # the entry comes once there is a package to pin, and pins the one that
+            # was released last
             if not path.exists():
                 continue
             entry = registry.read_entry(path)
-            self.assertEqual(entry["version"], manifest["version"])
             self.assertEqual(entry["server"]["program"], f"server/{manifest['name']}")
 
     def test_the_same_files_give_the_same_package(self):

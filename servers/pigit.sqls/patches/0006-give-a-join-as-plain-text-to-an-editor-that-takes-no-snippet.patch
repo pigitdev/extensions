@@ -1,0 +1,142 @@
+Give a join as plain text to an editor that takes no snippets
+
+A join by a foreign key is offered as a snippet whatever the editor said it takes, and
+one that takes none has to leave it out.
+
+diff --git a/internal/handler/completion.go b/internal/handler/completion.go
+index 19143bf4d5a8c3eb1e38bf7e452dda5ee6c03f3f..4c029950d76d49e5455b844c47324b7462637f94 100644
+--- a/internal/handler/completion.go
++++ b/internal/handler/completion.go
+@@ -4,12 +4,16 @@ import (
+ 	"context"
+ 	"encoding/json"
+ 	"fmt"
++	"regexp"
+ 
+ 	"github.com/sourcegraph/jsonrpc2"
+ 	"github.com/sqls-server/sqls/internal/completer"
+ 	"github.com/sqls-server/sqls/internal/lsp"
+ )
+ 
++// A place in a snippet: `${1:c1}`, whose text is kept, or `$0`.
++var snippetPlace = regexp.MustCompile(`\$(?:\{\d+:([^}]*)\}|\d+)`)
++
+ func (s *Server) handleTextDocumentCompletion(ctx context.Context, conn *jsonrpc2.Conn, req *jsonrpc2.Request) (result interface{}, err error) {
+ 	if req.Params == nil {
+ 		return nil, &jsonrpc2.Error{Code: jsonrpc2.CodeInvalidParams}
+@@ -35,5 +39,14 @@ func (s *Server) handleTextDocumentCompletion(ctx context.Context, conn *jsonrpc
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	if s.plainText {
++		for i := range completionItems {
++			item := &completionItems[i]
++			if item.InsertTextFormat == lsp.SnippetTextFormat {
++				item.InsertText = snippetPlace.ReplaceAllString(item.InsertText, "$1")
++				item.InsertTextFormat = lsp.PlainTextTextFormat
++			}
++		}
++	}
+ 	return completionItems, nil
+ }
+diff --git a/internal/handler/completion_test.go b/internal/handler/completion_test.go
+index ffcbc6794e5c759e7dadc06a1356cc103b8cc679..46a6217c7bd1632ace4aa161125c45b5eb85bf55 100644
+--- a/internal/handler/completion_test.go
++++ b/internal/handler/completion_test.go
+@@ -1,6 +1,7 @@
+ package handler
+ 
+ import (
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/sqls-server/sqls/internal/config"
+@@ -1295,6 +1296,41 @@ func TestCompleteJoin(t *testing.T) {
+ 	}
+ }
+ 
++func TestCompleteWithoutSnippets(t *testing.T) {
++	tx := newTestContext()
++	tx.initServer(t)
++	defer tx.tearDown()
++	tx.server.plainText = true
++	tx.addWorkspaceConfig(t, &config.Config{
++		Connections: []*database.DBConfig{{Driver: "mock"}},
++	})
++
++	text := "select * from city join "
++	tx.textDocumentDidOpen(t, testFileURI, text)
++	params := lsp.CompletionParams{
++		TextDocumentPositionParams: lsp.TextDocumentPositionParams{
++			TextDocument: lsp.TextDocumentIdentifier{URI: testFileURI},
++			Position:     lsp.Position{Line: 0, Character: len(text)},
++		},
++	}
++	var got []lsp.CompletionItem
++	if err := tx.conn.Call(tx.ctx, "textDocument/completion", params, &got); err != nil {
++		t.Fatal("conn.Call textDocument/completion:", err)
++	}
++	joins := 0
++	for _, item := range got {
++		if item.InsertTextFormat == lsp.SnippetTextFormat || strings.Contains(item.InsertText, "$") {
++			t.Errorf("a snippet is offered: %q", item.InsertText)
++		}
++		if strings.Contains(item.InsertText, " ON ") {
++			joins++
++		}
++	}
++	if joins == 0 {
++		t.Error("no join is offered")
++	}
++}
++
+ func TestCompleteNoneDBConnection(t *testing.T) {
+ 	tx := newTestContext()
+ 	tx.initServer(t)
+diff --git a/internal/handler/handler.go b/internal/handler/handler.go
+index 1d655862ce267498740c198e9e457f1736fce022..ec8a9ec55026a31d1953f4ec80fbc70a7c4a13ab 100644
+--- a/internal/handler/handler.go
++++ b/internal/handler/handler.go
+@@ -38,6 +38,9 @@ type Server struct {
+ 
+ 	worker *database.Worker
+ 	files  map[string]*File
++
++	// plainText says that the client takes no snippets.
++	plainText bool
+ }
+ 
+ type File struct {
+@@ -168,6 +171,7 @@ func (s *Server) handleInitialize(ctx context.Context, conn *jsonrpc2.Conn, req
+ 	}
+ 
+ 	s.initOptionDBConfig = params.InitializationOptions.ConnectionConfig
++	s.plainText = params.Capabilities.TakesNoSnippets()
+ 
+ 	// Initialize database database connection
+ 	// NOTE: If no connection is found at this point, it is possible that the connection settings are sent to workspace config, so don't make an error
+diff --git a/internal/lsp/lsp.go b/internal/lsp/lsp.go
+index f25fc200d6a1c96191f2807a9d3c068beae471e5..44a85859bd8f2d12ee2e9698de5fa6cf5dd5328d 100644
+--- a/internal/lsp/lsp.go
++++ b/internal/lsp/lsp.go
+@@ -24,6 +24,20 @@ type InitializeOptions struct {
+ }
+ 
+ type ClientCapabilities struct {
++	TextDocument struct {
++		Completion struct {
++			CompletionItem struct {
++				// SnippetSupport is nil where the client does not say.
++				SnippetSupport *bool `json:"snippetSupport,omitempty"`
++			} `json:"completionItem,omitempty"`
++		} `json:"completion,omitempty"`
++	} `json:"textDocument,omitempty"`
++}
++
++// TakesNoSnippets reports whether the client says that it only takes plain text.
++func (c *ClientCapabilities) TakesNoSnippets() bool {
++	supported := c.TextDocument.Completion.CompletionItem.SnippetSupport
++	return supported != nil && !*supported
+ }
+ 
+ type InitializeResult struct {

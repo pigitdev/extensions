@@ -2,7 +2,7 @@
   "publisher": "pigit",
   "name": "sqls",
   "displayName": "sqls",
-  "version": "0.2.48-pigit.2",
+  "version": "0.2.48-pigit.3",
   "description": "The sqls language server for SQL, built from its project's release.",
   "license": "MIT",
   "repository": {

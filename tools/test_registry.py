@@ -242,6 +242,51 @@ class Packages(unittest.TestCase):
             with self.assertRaisesRegex(registry.Refused, "brings none"):
                 inspect(valid, [bad])
 
+    def test_languages_grant_only_bounded_editor_declarations(self):
+        row = {"id": "custom", "aliases": ["My code"], "extensions": [".ex.one"],
+               "filenames": ["Examplefile"], "configuration": "./config.json"}
+
+        def inspect(rows, content=b'{"comments":{"lineComment":"//"}}', grant=True):
+            manifest = dict(MANIFEST, contributes=dict(MANIFEST["contributes"], languages=rows))
+            entry, data = package(manifest, extra=[("extension/config.json", content)])
+            return registry.read_package(dict(entry, uses=["languages"]) if grant else entry, data, "any")[0]
+
+        self.assertNotIn("languages", inspect([row], grant=False)["brings"])
+        self.assertEqual(inspect([row, {"id": "c++", "extensions": [".other"]}])["brings"],
+                         {"languages": {"declarations": 2}})
+        for bad in ([], {}, [row]*257, [None], [{"id": "empty"}], [dict(row, id=".x")], [dict(row, id="PLAIN")],
+                    [dict(row, aliases=["\ud800"])], [dict(row, aliases=["é"*65])], [dict(row, extensions=["bad"])],
+                    [dict(row, filenames=["/a"])], [dict(row, filenames=[".."])],
+                    [dict(row, extensions=[".*"])], [dict(row, configuration="../other")],
+                    [dict(row, configuration="C:\\config.json")], [dict(row, configuration="missing")],
+                    [dict(row, aliases=["a"]*128)]*129):
+            with self.assertRaises(registry.Refused):
+                inspect(bad)
+        for path in ("/config.json", "C:config.json", "a/../config.json", "NUL.json", "COM².ini",
+                     "con .txt", "lpt1/config", "config.", "x/config ", "config?.json", "é"*128, None):
+            with self.assertRaises(registry.Refused):
+                registry.check_editor_languages([dict(row, configuration=path)], lambda *_: b"{}")
+        for key, word in (("aliases", "x\u202ey"), ("extensions", ".a\u2028b"), ("extensions", "."),
+                          ("extensions", " .a"), ("filenames", "a\\b"), ("filenames", "a?b")):
+            with self.assertRaises(registry.Refused):
+                inspect([dict(row, **{key: [word]})])
+        self.assertEqual(inspect([{"id": "test", "configuration": "./config.json"}])["brings"],
+                         {"languages": {"declarations": 1}})
+        self.assertIn("languages", inspect([row]*32, b" "*(128*1024))["brings"])
+        reader = mock.Mock(return_value=b" "*(128*1024))
+        with self.assertRaises(registry.Refused):
+            registry.check_editor_languages([dict(row, configuration=str(i)) for i in range(33)], reader)
+        self.assertEqual(reader.call_count, 32)
+        reader = mock.Mock(side_effect=[b" "*(128*1024-1), None])
+        with self.assertRaisesRegex(registry.Refused, "32 bytes available"):
+            registry.check_editor_languages([row]*32 + [dict(row, configuration="last")], reader)
+        reader.assert_called_with("last", 32)
+        for content in (b"", b"\xff", b" "*(128*1024+1)):
+            with self.assertRaises(registry.Refused):
+                inspect([row], content)
+        with self.assertRaises(registry.Refused):
+            inspect([row]*33, b" "*(128*1024))
+
     def test_harness_help_is_display_data_for_existing_harnesses_only(self):
         rows = {"claude": {"icon": "brand-claude", "dark": "#abcDEF", "light": "#102030"},
                 "codex": {"install": "Use the approved package.", "signIn": "Use your work account."},

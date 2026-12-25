@@ -1,6 +1,6 @@
 id = "pigit.sqls"
-version = "0.2.48-pigit.2"
-summary = "The sqls language server: tables and columns as you type, and what a table holds, in SQL files."
+version = "0.2.48-pigit.3"
+summary = "The sqls language server: tables, columns, functions and joins as you type in SQL files."
 uses = ["language-server"]
 
 [server]
@@ -12,21 +12,21 @@ version = ["--version"]
 runs = "Reads the tables of the database a file is run on, or of those in its own configuration."
 
 [package.linux-x64]
-url = "https://github.com/pigitdev/extensions/releases/download/pigit.sqls-0.2.48-pigit.2/pigit.sqls-0.2.48-pigit.2@linux-x64.vsix"
-sha256 = "71be9cf23a873f0710e6a00271f871e991478c01f81bedf93a7fd8124be317d2"
-size = 11035426
+url = "https://github.com/pigitdev/extensions/releases/download/pigit.sqls-0.2.48-pigit.3/pigit.sqls-0.2.48-pigit.3@linux-x64.vsix"
+sha256 = "4f6e4d5f8d474fed170cc5746fb4d4fbfc73c66013ed802a1aec93eef100d30e"
+size = 11041081
 
 [package.linux-arm64]
-url = "https://github.com/pigitdev/extensions/releases/download/pigit.sqls-0.2.48-pigit.2/pigit.sqls-0.2.48-pigit.2@linux-arm64.vsix"
-sha256 = "2bd7f7eca020d36efe1f1c9666c0f7eb9787f8936b934c8986ed8fa5c13fe4e7"
-size = 10019252
+url = "https://github.com/pigitdev/extensions/releases/download/pigit.sqls-0.2.48-pigit.3/pigit.sqls-0.2.48-pigit.3@linux-arm64.vsix"
+sha256 = "4bc7b3a21679d36d858ca30c745b347b3c95c5e5b3b34d390b268333f8c433dd"
+size = 10027167
 
 [package.darwin-arm64]
-url = "https://github.com/pigitdev/extensions/releases/download/pigit.sqls-0.2.48-pigit.2/pigit.sqls-0.2.48-pigit.2@darwin-arm64.vsix"
-sha256 = "0104142cb194ab41921ac12a5456f8d4d8afb9bd07311193d9c7a25441cd25a3"
-size = 10178155
+url = "https://github.com/pigitdev/extensions/releases/download/pigit.sqls-0.2.48-pigit.3/pigit.sqls-0.2.48-pigit.3@darwin-arm64.vsix"
+sha256 = "b031463588696b86d106e1b54efa041c685b33d1e211c489eb462c1b3611556d"
+size = 10182233
 
 [package.darwin-x64]
-url = "https://github.com/pigitdev/extensions/releases/download/pigit.sqls-0.2.48-pigit.2/pigit.sqls-0.2.48-pigit.2@darwin-x64.vsix"
-sha256 = "22686781d68416ae675b6b5fd61ceb6c6500c88eba82561f4088d7d281434c11"
-size = 11034934
+url = "https://github.com/pigitdev/extensions/releases/download/pigit.sqls-0.2.48-pigit.3/pigit.sqls-0.2.48-pigit.3@darwin-x64.vsix"
+sha256 = "dcc95e4b3c1950452d11e4ecacd99c31744df1c54215e7690dc51d94db00b764"
+size = 11043660

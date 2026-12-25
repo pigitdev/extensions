@@ -33,6 +33,7 @@ USES = {
     "colour-themes": ("contributes", "themes"),
     "icon-themes": ("contributes", "iconThemes"),
     "interface-icons": ("pigit", "interfaceIcons"),
+    "tool-icons": ("pigit", "toolIcons"),
 }
 # The one use package.json declares nothing for: the program the entry's
 # own `[server]` names, which PiGit starts in the place of the extension's
@@ -54,6 +55,7 @@ PLATFORMS = {
 # PiGit's own limits: a package it would refuse has no place here.
 MAX_PACKAGE = 256 * 1024 * 1024
 MAX_FILES = 50_000
+MAX_UNPACKED = 1024 * 1024 * 1024
 MAX_MANIFEST = 4 * 1024 * 1024
 MAX_ICON = 2 * 1024 * 1024
 MAX_REDIRECTS = 3
@@ -203,6 +205,51 @@ def text(value, words):
     return value
 
 
+def check_tool_icons(path, raw, files):
+    """Each mapping names at least one picture the app can read."""
+    try:
+        icons = json.loads(raw.decode("utf-8"))
+    except (ValueError, RecursionError) as error:
+        raise Refused(f"invalid tool icons in {path}") from error
+    if not isinstance(icons, dict):
+        raise Refused(f"invalid tool icons in {path}")
+
+    def check_picture(picture):
+        if not isinstance(picture, str) or not picture.lower().endswith(".svg"):
+            raise Refused(f"{path} needs an SVG picture")
+        name = pathlib.PurePosixPath(picture)
+        if name.is_absolute() or "\\" in picture or ":" in picture:
+            raise Refused(f"{path} needs a picture inside the extension")
+        parts = list(pathlib.PurePosixPath(path).parent.parts)
+        for part in name.parts:
+            if part == "..":
+                if not parts:
+                    raise Refused(f"{path} needs a picture inside the extension")
+                parts.pop()
+            else:
+                parts.append(part)
+        info = files.get("extension/" + "/".join(parts))
+        if not info or info.is_dir() or not info.file_size:
+            raise Refused(f"{path} names a missing or empty SVG picture")
+
+    count = 0
+    for key in ("programs", "servers", "tools"):
+        table = icons.get(key, {})
+        if not isinstance(table, dict) or len(table) > 20_000:
+            raise Refused(f"{path} needs a table of at most 20000 {key}")
+        for name, value in table.items():
+            pictures = [value]
+            if isinstance(value, dict):
+                pictures = [value[k] for k in ("icon", "dark", "light") if k in value]
+            if not name.strip() or not pictures:
+                raise Refused(f"{path} needs a name and a picture for each tool icon")
+            for picture in pictures:
+                check_picture(picture)
+            count += 1
+    if not count:
+        raise Refused(f"{path} holds no tool icons")
+
+
 def read_package(entry, data, platform):
     """What a package holds, held against its entry. Reads the archive in
     memory: its manifest, the labels beside it and its picture."""
@@ -215,6 +262,10 @@ def read_package(entry, data, platform):
     except zipfile.BadZipFile as error:
         raise Refused(f"package.{platform} is no .vsix: {error}") from error
     files = {info.filename: info for info in archive.infolist()}
+    if len(files) != len(archive.infolist()):
+        raise Refused(f"package.{platform} repeats a filename")
+    if sum(info.file_size for info in files.values()) > MAX_UNPACKED:
+        raise Refused(f"package.{platform} exceeds the unpacked size limit")
     if len(files) > MAX_FILES:
         raise Refused(f"package.{platform} holds more than {MAX_FILES} files")
     for info in files.values():
@@ -234,6 +285,8 @@ def read_package(entry, data, platform):
     manifest = json.loads(raw)
     words_raw = read("package.nls.json", MAX_MANIFEST)
     words = json.loads(words_raw) if words_raw else {}
+    if not isinstance(words, dict):
+        words = {}
     ident = f"{manifest.get('publisher')}.{manifest.get('name')}".lower()
     if ident != entry["id"]:
         raise Refused(f"package.{platform} is {ident}, not {entry['id']}")
@@ -245,22 +298,46 @@ def read_package(entry, data, platform):
 
     brings = {}
     for use, (group, key) in USES.items():
-        declared = (manifest.get(group) or {}).get(key) or []
+        if use not in entry["uses"]:
+            continue
+        section = manifest.get(group)
+        declared = section.get(key) if isinstance(section, dict) else None
         kept = []
-        for item in declared:
-            path = inside(item.get("path", ""))
-            if path is None or f"extension/{path}" not in files:
+        seen = set()
+        checked = set()
+        for item in (declared if isinstance(declared, list) else []):
+            if not isinstance(item, dict):
                 continue
-            label = text(item.get("label"), words) or item.get("id") or path
+            # PiGit resolves these fields with package.nls.json too.
+            named = text(item.get("path"), words) or ""
+            if use == "tool-icons" and ("\\" in named or ":" in named):
+                raise Refused("tool icon paths must use relative forward slashes")
+            path = inside(named)
+            info = files.get(f"extension/{path}") if path else None
+            if info is None or info.is_dir() or info.file_size == 0:
+                continue
+            set_id = text(item.get("id"), words)
+            if use != "colour-themes" and (not set_id or not set_id.strip()):
+                continue
+            if use == "tool-icons":
+                if set_id in seen:
+                    raise Refused(f"tool-icons repeats the id {set_id}")
+                seen.add(set_id)
+                if path not in checked:
+                    raw = read(path, MAX_MANIFEST)
+                    if raw is None:
+                        raise Refused(f"tool icons in {path} exceed {MAX_MANIFEST} bytes")
+                    check_tool_icons(path, raw, files)
+                    checked.add(path)
+            label = text(item.get("label"), words) or set_id or path
             if use == "colour-themes":
                 light = item.get("uiTheme") in ("vs", "hc-light")
                 kept.append({"label": label, "base": "light" if light else "dark"})
             else:
-                kept.append({"id": item.get("id"), "label": label})
-        if use in entry["uses"]:
-            if not kept:
-                raise Refused(f"`uses` names {use}, and package.{platform} brings none")
-            brings[use] = kept
+                kept.append({"id": set_id, "label": label})
+        if not kept:
+            raise Refused(f"`uses` names {use}, and package.{platform} brings none")
+        brings[use] = kept
     server = entry.get("server")
     if server is not None:
         # the program is a plain file of this platform's package: PiGit makes

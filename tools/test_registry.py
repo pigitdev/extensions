@@ -10,6 +10,7 @@ import stat
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -81,6 +82,12 @@ class Entries(unittest.TestCase):
         'uses = ["colour-themes"]\n[package.any]\nurl = "https://example.com/night.vsix"\n'
         f'sha256 = "{"a" * 64}"\nsize = 10\n'
     )
+
+    def test_tool_icons_are_an_independent_grant(self):
+        entry = self.GOOD.replace('["colour-themes"]', '["tool-icons"]')
+        self.assertEqual(registry.read_entry(self.write("someone.night.toml", entry))["uses"], ["tool-icons"])
+        with self.assertRaisesRegex(registry.Refused, "go together"):
+            registry.read_entry(self.write("someone.night.toml", entry + '[server]\nid = "x"\n'))
 
     def test_an_entry_that_is_whole_is_read(self):
         entry = registry.read_entry(self.write("someone.night.toml", self.GOOD))
@@ -163,6 +170,65 @@ class Packages(unittest.TestCase):
             {"script": True, "settings": True, "commands": 1, "grammars": 0, "fontIcons": 0},
         )
         self.assertEqual(icon, b"\x89PNG")
+
+    def test_tool_icon_sets_are_named_only_when_the_entry_grants_them(self):
+        items = [
+            {"id": "cloud", "label": "%name%", "path": "./tools.json"},
+            {"id": "outside", "path": "../tools.json"},
+            {"id": "absent", "path": "./absent.json"},
+            {"path": "./tools.json"},
+        ]
+        manifest = dict(MANIFEST, pigit={"toolIcons": items})
+        entry, data = package(manifest, [("extension/tools.json", '{"programs":{"go":"./go.svg"}}'),
+                                         ("extension/go.svg", "<svg/>")])
+        described, _ = registry.read_package(entry, data, "any")
+        self.assertNotIn("tool-icons", described["brings"])
+        entry["uses"] = ["tool-icons"]
+        described, _ = registry.read_package(entry, data, "any")
+        self.assertEqual(described["uses"], ["tool-icons"])
+        self.assertEqual(described["brings"], {"tool-icons": [{"id": "cloud", "label": "Night Themes"}]})
+        for invalid in [items[1:], "bad", [None], [{"id": "empty", "path": "empty.json"}]]:
+            other, data = package(dict(MANIFEST, pigit={"toolIcons": invalid}),
+                                  [("extension/tools.json", "{}"), ("extension/empty.json", "")])
+            with self.assertRaisesRegex(registry.Refused, "brings none"):
+                registry.read_package(dict(other, uses=["tool-icons"]), data, "any")
+
+    def test_tool_icons_follow_the_apps_label_fallback_and_check_each_picture(self):
+        item = {"id": "%name%", "path": "./sets/tools.json"}
+        icons = {"servers": {"cloud": {"light": "../cloud.svg", "dark": "dark.svg"}}}
+
+        def inspect(mapping, items=None):
+            manifest = dict(MANIFEST, pigit={"toolIcons": items or [item]})
+            entry, data = package(manifest, [
+                ("extension/sets/tools.json", mapping),
+                ("extension/cloud.svg", "<svg/>"),
+                ("extension/sets/dark.svg", "<svg/>"),
+            ])
+            return registry.read_package(dict(entry, uses=["tool-icons"]), data, "any")[0]
+
+        valid = json.dumps(icons)
+        self.assertEqual(inspect(valid)["brings"]["tool-icons"],
+                         [{"id": "Night Themes", "label": "Night Themes"}])
+        with self.assertRaisesRegex(registry.Refused, "repeats"):
+            inspect(valid, [item, item])
+        for bad in ["{}", "[]", "bad", '{"programs":[]}', '{"programs":{"go":{}}}',
+                    valid.replace("dark.svg", "missing.svg"), valid.replace("dark.svg", "../../outside.svg"),
+                    valid.replace("dark.svg", "/dark.svg"), valid.replace("dark.svg", "dark.png")]:
+            with self.subTest(bad=bad), self.assertRaises(registry.Refused):
+                inspect(bad)
+        for bad in [dict(item, id=" "), dict(item, id=1), dict(item, path=1)]:
+            with self.assertRaisesRegex(registry.Refused, "brings none"):
+                inspect(valid, [bad])
+
+    def test_the_archive_bounds_apply_before_checking_tool_icon_files(self):
+        entry, data = package()
+        with mock.patch.object(registry, "MAX_UNPACKED", 1):
+            with self.assertRaisesRegex(registry.Refused, "unpacked size"):
+                registry.read_package(entry, data, "any")
+        with self.assertWarns(UserWarning):
+            entry, data = package(extra=[("extension/package.json", "{}")])
+        with self.assertRaisesRegex(registry.Refused, "repeats a filename"):
+            registry.read_package(entry, data, "any")
 
     def test_a_package_that_is_not_the_one_pinned_is_refused(self):
         entry, data = package()

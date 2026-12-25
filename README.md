@@ -36,7 +36,7 @@ size = 1946592
 | `id` | `publisher.name` as the package's own `package.json` has them, in lower case. The file is named after it. |
 | `version` | The package's version. An update is a change of this line and of the package below it. |
 | `summary` | One line, written here, at most 200 characters. |
-| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `forges`, `harnesses`, `language-server`. What a package brings beyond this is ignored. |
+| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `forges`, `harnesses`, `languages`, `language-server`. What a package brings beyond this is ignored. |
 | `[package.any]` | The one package for every platform: where it is fetched from (https), its SHA-256 and its size in bytes. A package that differs by platform has `[package.linux-x64]`, `[package.darwin-arm64]` and so on in its place. |
 
 The name a person reads, the licence, the repository, the themes by name and
@@ -93,6 +93,27 @@ one field. The index records the number of harnesses.
   invisible fillers.
 
 Commands, URLs, probe results and sign-in state stay with PiGit.
+
+## Editor language declarations
+
+A `languages` grant lets PiGit use VS Code's `contributes.languages` for
+file endings, exact file names, aliases and line comments. It grants no
+grammar, program or language server. The index counts the declarations.
+
+Give each of up to 256 entries a plain `id`. PiGit reserves the name
+`plain` for unrecognized files. Each of `extensions`,
+`filenames` and `aliases` holds up to 128 strings of at most 128 UTF-8
+bytes each. Endings start with a dot. Use file names without paths or
+wildcards. A package may name at most 16,384 selectors.
+
+Use portable paths without reserved Windows names. Each component may
+use at most 255 UTF-8 bytes. Selectors and paths
+exclude control and format characters and line or paragraph separators.
+An optional `configuration` points inside the package to a UTF-8 file
+of at most 128 KiB. The registry checks the path and size. PiGit reads
+`comments.lineComment` from JSON with comments and ignores malformed
+configuration. The editor reads at most 4 MiB across the scan, counting
+repeated references.
 
 ## A language server
 

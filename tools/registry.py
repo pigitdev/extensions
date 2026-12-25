@@ -19,6 +19,7 @@ import pathlib
 import re
 import sys
 import tomllib
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -37,6 +38,7 @@ USES = {
     "tools": ("pigit", "tools"),
     "forges": ("pigit", "forges"),
     "harnesses": ("pigit", "harnesses"),
+    "languages": ("contributes", "languages"),
 }
 # The one use package.json declares nothing for: the program the entry's
 # own `[server]` names, which PiGit starts in the place of the extension's
@@ -206,6 +208,71 @@ def text(value, words):
         if isinstance(found, str):
             return found
     return value
+
+
+def check_editor_languages(rows, read):
+    """Selectors and optional configuration files, never server or grammar grants."""
+    def bounded(value, size):
+        return (isinstance(value, str) and 0 < len(value) <= size
+                and not any(unicodedata.category(c) in ("Cc", "Cf", "Cs", "Zl", "Zp") for c in value)
+                and len(value.encode("utf-8")) <= size)
+
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 256:
+        raise Refused("contributes.languages must hold between 1 and 256 declarations")
+    checked_sizes = {}
+    total = 0
+    selectors = 0
+    for row in rows:
+        ident = row.get("id") if isinstance(row, dict) else None
+        if (not isinstance(ident, str) or not re.fullmatch(r"[a-zA-Z0-9_+-][a-zA-Z0-9_+.-]{0,127}", ident)
+                or ident.lower() == "plain"):
+            raise Refused("a language needs a plain id")
+        found = False
+        for key in ("extensions", "filenames", "aliases"):
+            words = row.get(key, [])
+            if not isinstance(words, list) or len(words) > 128:
+                raise Refused(f"{ident}.{key} must list at most 128 strings")
+            selectors += len(words)
+            if selectors > 16384:
+                raise Refused("too many editor language selectors")
+            for word in words:
+                if not bounded(word, 128) or word.strip() != word:
+                    raise Refused(f"{ident}.{key} needs short, nonempty strings")
+                if key != "aliases" and (word in (".", "..") or re.search(r"[/\\:*?]", word)):
+                    raise Refused(f"invalid file name in {ident}.{key}")
+                if key == "extensions" and not word.startswith("."):
+                    raise Refused(f"{ident} file endings must start with a dot")
+                found = True
+        if "configuration" not in row:
+            if not found:
+                raise Refused(f"{ident} has no editor language data")
+            continue
+        name = row["configuration"]
+        if not bounded(name, 512) or "\\" in name or ":" in name or not (path := inside(name)):
+            raise Refused(f"{ident} needs a configuration path in its package")
+        for part in path.split("/"):
+            stem = part.split(".", 1)[0].rstrip(" ").upper()
+            if (len(part.encode("utf-8")) > 255
+                    or part.strip() != part or part.endswith(".") or re.search(r'[<>?"*|]', part)
+                    or re.fullmatch(r"CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³]", stem)):
+                raise Refused(f"{ident} needs a portable configuration path")
+        remaining = 4 * 1024 * 1024 - total
+        if remaining == 0:
+            raise Refused("language configurations exceed the editor's read limit")
+        if path not in checked_sizes:
+            raw = read(path, min(128 * 1024, remaining))
+            if not raw:
+                raise Refused(f"missing, empty or oversized configuration for {ident} "
+                              f"(up to {min(remaining, 128 * 1024)} bytes available)")
+            try:
+                raw.decode("utf-8")
+            except UnicodeDecodeError as error:
+                raise Refused(f"{ident} needs UTF-8 configuration") from error
+            checked_sizes[path] = len(raw)
+        total += checked_sizes[path]
+        if total > 4 * 1024 * 1024:
+            raise Refused("language configurations exceed the editor's read limit")
+    return {"declarations": len(rows)}
 
 
 def check_harnesses(harnesses):
@@ -423,6 +490,9 @@ def read_package(entry, data, platform):
             continue
         section = manifest.get(group)
         declared = section.get(key) if isinstance(section, dict) else None
+        if use == "languages":
+            brings[use] = check_editor_languages(declared, read)
+            continue
         if use == "harnesses":
             brings[use] = check_harnesses(declared)
             continue

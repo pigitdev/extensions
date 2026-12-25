@@ -45,7 +45,8 @@ USES = {
 # script.
 SERVER = "language-server"
 # What `[server]` may hold, and the most words it is started or asked with.
-SERVER_KEYS = {"id", "language", "grammars", "program", "args", "version", "runs"}
+SERVER_KEYS = {"id", "language", "grammars", "program", "args", "version", "runs",
+               "language_id", "initialization_options", "vscode", "zed"}
 MAX_WORDS = 32
 # The platforms a package may be pinned for. `any` is one package for all.
 PLATFORMS = {
@@ -127,6 +128,63 @@ def read_entry(path):
     return entry
 
 
+def editor_path(path):
+    """The same relative, slash-separated components as a language pack."""
+    return (isinstance(path, str) and 0 < len(path) <= 512
+            and all(re.fullmatch(r"[a-zA-Z0-9_+@-][a-zA-Z0-9._+@-]*", part)
+                    and len(part) <= 255 and not part.endswith(".")
+                    and not re.fullmatch(r"CON|PRN|AUX|NUL|(?:COM|LPT)[1-9]", part.split(".", 1)[0].upper())
+                    for part in path.split("/")))
+
+
+def server_details(server):
+    """Optional settings of a server PiGit has no shipped record for."""
+    details = {}
+    if "language_id" in server:
+        language = server["language_id"]
+        if not isinstance(language, str) or not re.fullmatch(r"[a-z0-9][a-z0-9+_-]{0,127}", language):
+            raise Refused("server.language_id must be a language id")
+        details["language_id"] = language
+    if "initialization_options" in server:
+        options = server["initialization_options"]
+        if not isinstance(options, dict):
+            raise Refused("server.initialization_options must be an object")
+        pending = [(options, 1)]
+        while pending:
+            item, depth = pending.pop()
+            if depth > 32:
+                raise Refused("server.initialization_options is nested too deeply")
+            if isinstance(item, dict) and not all(isinstance(key, str) for key in item):
+                raise Refused("server.initialization_options needs string keys")
+            for child in item.values() if isinstance(item, dict) else item:
+                if isinstance(child, (list, dict)):
+                    pending.append((child, depth + 1))
+                elif not isinstance(child, (str, bool, int, float, type(None))):
+                    raise Refused("server.initialization_options must be JSON")
+        try:
+            raw = json.dumps(options, allow_nan=False, ensure_ascii=False, separators=(",", ":"))
+            size = len(raw.encode("utf-8"))
+        except (ValueError, TypeError, RecursionError) as error:
+            raise Refused("server.initialization_options must be JSON") from error
+        if size > 65536:
+            raise Refused("server.initialization_options exceeds 64 KiB")
+        details["initialization_options"] = options
+    if "vscode" in server:
+        editor = server["vscode"]
+        if (not isinstance(editor, dict) or set(editor) != {"prefix", "program"}
+                or not editor_path(editor["prefix"])
+                or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*\.[a-zA-Z0-9][a-zA-Z0-9_-]*-", editor["prefix"])
+                or not editor_path(editor["program"])):
+            raise Refused("server.vscode needs one folder prefix and a relative program path")
+        details["vscode"] = editor
+    if "zed" in server:
+        name = server["zed"]
+        if not isinstance(name, str) or len(name) > 512 or not editor_path(name.removesuffix("/.bin")):
+            raise Refused("server.zed must be a relative language folder")
+        details["zed"] = name
+    return details
+
+
 def read_server(server):
     """An entry's `[server]`, checked and with its program's path made plain."""
     if not isinstance(server, dict) or not set(server) <= SERVER_KEYS:
@@ -157,6 +215,7 @@ def read_server(server):
     read = {"id": server["id"], "language": language.strip(), "program": program, **words}
     if runs is not None:
         read["runs"] = runs
+    read.update(server_details(server))
     return read
 
 

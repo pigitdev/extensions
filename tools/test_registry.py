@@ -410,6 +410,19 @@ class Packages(unittest.TestCase):
             registry.check_tools({"tools": {f"x{i}": label for i in range(4096)},
                                   "programs": {"extra": {"filter": True}}})
 
+    def test_display_words_cannot_hide_the_end_of_a_name_or_change_its_direction(self):
+        for gap in ["  ", "\u00ad", "\u061c", "\u200b", "\u200f", "\u202e", "\u2060", "\u2069", "\u206f", "\ufeff"]:
+            text = f"one{gap}two"
+            for entry in [{"servers": {"weather": {"title": text}}},
+                          {"servers": {"weather": {"title": "Weather", "arguments": [text]}}},
+                          {"servers": {"weather": {"title": "Weather", "aliases": [text]}}},
+                          {"tools": {"Search": {"title": text, "glyph": "world"}}},
+                          {"programs": {text: {"kind": "read"}}}]:
+                with self.subTest(text=text, entry=entry), self.assertRaises(registry.Refused):
+                    registry.check_tools(entry)
+        self.assertEqual(registry.check_tools({"servers": {"weather": {"title": "Météo locale"}}}),
+                         {"servers": 1, "programs": 0})
+
     def test_a_tools_grant_describes_calls_without_starting_anything(self):
         server = {"title": "Weather", "aliases": ["rain_api"], "dark": "#cceeff",
                   "light": "#112233", "arguments": ["city", "date"]}

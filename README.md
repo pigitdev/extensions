@@ -36,12 +36,21 @@ size = 1946592
 | `id` | `publisher.name` as the package's own `package.json` has them, in lower case. The file is named after it. |
 | `version` | The package's version. An update is a change of this line and of the package below it. |
 | `summary` | One line, written here, at most 200 characters. |
-| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `language-server`. What a package brings beyond this is ignored. |
+| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `language-server`. What a package brings beyond this is ignored. |
 | `[package.any]` | The one package for every platform: where it is fetched from (https), its SHA-256 and its size in bytes. A package that differs by platform has `[package.linux-x64]`, `[package.darwin-arm64]` and so on in its place. |
 
 The name a person reads, the licence, the repository, the themes by name and
 the picture are not written here. They are read from the pinned package when
 the index is built, so they cannot disagree with it.
+
+## Tool icons
+
+Give a package `tool-icons` in `uses` to list the sets declared in
+`pigit.toolIcons` in its `package.json`. Each set names an `id`, an optional
+`label` and the `path` of its JSON file inside the package. The index checks that each set has a
+distinct ID, a JSON object of at most 4 MiB and nonempty SVG files inside
+the package. Review the mapping and its pictures together. The grant lets PiGit draw programs, servers
+and tools. It gives no permission to start a program.
 
 ## A language server
 

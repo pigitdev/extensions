@@ -395,8 +395,10 @@ def check_tools(tools):
         return (isinstance(value, str) and 0 < len(value) <= 128
                 and not re.search(r"[\ud800-\udfff]", value)
                 and len(value.encode("utf-8")) <= 128
-                and value == value.strip() and all(c == " " or not c.isspace() for c in value)
-                and not re.search(r"[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", value))
+                and value == value.strip() and "  " not in value
+                and all(c == " " or not c.isspace() for c in value)
+                and not re.search(r"[\x00-\x1f\x7f-\x9f\u00ad\u061c\u200b-\u200f"
+                                  r"\u202a-\u202e\u2060-\u206f\ufeff]", value))
 
     def names(values):
         return (isinstance(values, list) and len(values) <= 64
@@ -452,7 +454,7 @@ def check_tools(tools):
     for name, item in calls.items():
         if (not identifier(name) or name.lower().startswith("mcp__") or not isinstance(item, dict)
                 or len(item) != 2 or "title" not in item or "glyph" not in item
-                or not word(item["title"]) or "  " in item["title"]
+                or not word(item["title"])
                 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._+()-]*", item["title"])
                 or item["glyph"] not in ("tool", "bolt", "search", "file-text", "message", "terminal", "world")):
             raise Refused("invalid harness tool description")

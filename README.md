@@ -62,7 +62,9 @@ together. A program can name a script
 language, a check label rule, a subcommand, a filter or a work kind. These
 change what a person sees. They grant no permission to execute code.
 Pictures still need `tool-icons` and a language server still needs its
-reviewed entry.
+reviewed entry. Use single spaces between words. Leave out soft hyphens,
+zero-width spaces and joiners, byte order marks, directional marks and
+bidirectional formatting controls.
 
 The optional `tools` map inside `pigit.tools` gives an unfamiliar harness
 call a title and a glyph. For example, `"Forecast": {"title": "Look up weather", "glyph": "world"}`.

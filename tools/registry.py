@@ -34,6 +34,7 @@ USES = {
     "icon-themes": ("contributes", "iconThemes"),
     "interface-icons": ("pigit", "interfaceIcons"),
     "tool-icons": ("pigit", "toolIcons"),
+    "tools": ("pigit", "tools"),
 }
 # The one use package.json declares nothing for: the program the entry's
 # own `[server]` names, which PiGit starts in the place of the extension's
@@ -205,6 +206,67 @@ def text(value, words):
     return value
 
 
+def check_tools(tools):
+    """Check display descriptions and return only their counts for the index."""
+    def word(value):
+        return (isinstance(value, str) and 0 < len(value) <= 128
+                and not re.search(r"[\ud800-\udfff]", value)
+                and len(value.encode("utf-8")) <= 128
+                and value == value.strip() and all(c == " " or not c.isspace() for c in value)
+                and not re.search(r"[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", value))
+
+    def names(values):
+        return (isinstance(values, list) and len(values) <= 64
+                and all(map(word, values)) and len(set(values)) == len(values))
+
+    def identifier(value):
+        return word(value) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_+.-]*", value)
+
+    def key(name):
+        if name.startswith("claude_ai_"):
+            name = name[len("claude_ai_"):]
+        elif name.startswith("plugin_"):
+            _, _, server = name[len("plugin_"):].partition("_")
+            name = server or name
+        return "-".join(part.lower() for part in re.split(r"[_\s-]+", name) if part)
+
+    if not isinstance(tools, dict) or set(tools) - {"servers", "programs"}:
+        raise Refused("pigit.tools needs server or program descriptions")
+    servers = tools.get("servers", {})
+    programs = tools.get("programs", {})
+    if (not isinstance(servers, dict) or not isinstance(programs, dict)
+            or not 1 <= len(servers) + len(programs) <= 4096):
+        raise Refused("pigit.tools needs 1 to 4096 descriptions")
+    seen = set()
+    for name, item in servers.items():
+        if (not word(name) or key(name) != name or not isinstance(item, dict)
+                or set(item) - {"title", "icon", "aliases", "arguments", "dark", "light"}
+                or not word(item.get("title")) or not names(item.get("aliases", []))
+                or not names(item.get("arguments", []))
+                or ("icon" in item and not identifier(item["icon"]))):
+            raise Refused("invalid MCP server description")
+        if "dark" in item or "light" in item:
+            for ground in ("dark", "light"):
+                colour = item.get(ground)
+                if not isinstance(colour, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", colour):
+                    raise Refused("MCP server colours need dark and light #RRGGBB values")
+        for alias in [name, *item.get("aliases", [])]:
+            folded = key(alias)
+            if not folded or folded in seen:
+                raise Refused("empty or repeated MCP server name")
+            seen.add(folded)
+    for name, item in programs.items():
+        if (not word(name) or not isinstance(item, dict) or not item
+                or set(item) - {"kind", "subcommand", "filter", "language", "check"}
+                or name.count(" ") > 1 or (" " in name and set(item) != {"kind"})
+                or any(flag in item and not isinstance(item[flag], bool) for flag in ("subcommand", "filter"))
+                or ("language" in item and not identifier(item["language"]))
+                or ("kind" in item and item["kind"] not in ("run", "read", "search", "test"))
+                or ("check" in item and item["check"] not in ("subcommand", "module", "hook"))):
+            raise Refused("invalid program description")
+    return {"servers": len(servers), "programs": len(programs)}
+
+
 def check_tool_icons(path, raw, files):
     """Each mapping names at least one picture the app can read."""
     try:
@@ -304,6 +366,9 @@ def read_package(entry, data, platform):
             continue
         section = manifest.get(group)
         declared = section.get(key) if isinstance(section, dict) else None
+        if use == "tools":
+            brings[use] = check_tools(declared)
+            continue
         kept = []
         seen = set()
         checked = set()

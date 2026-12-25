@@ -89,6 +89,12 @@ class Entries(unittest.TestCase):
         with self.assertRaisesRegex(registry.Refused, "go together"):
             registry.read_entry(self.write("someone.night.toml", entry + '[server]\nid = "x"\n'))
 
+    def test_tool_descriptions_have_their_own_grant(self):
+        entry = self.GOOD.replace('["colour-themes"]', '["tools"]')
+        self.assertEqual(registry.read_entry(self.write("someone.night.toml", entry))["uses"], ["tools"])
+        with self.assertRaisesRegex(registry.Refused, "go together"):
+            registry.read_entry(self.write("someone.night.toml", entry + '[server]\nid = "x"\n'))
+
     def test_an_entry_that_is_whole_is_read(self):
         entry = registry.read_entry(self.write("someone.night.toml", self.GOOD))
         self.assertEqual(entry["uses"], ["colour-themes"])
@@ -235,6 +241,57 @@ class Packages(unittest.TestCase):
         for bad in [dict(item, id=" "), dict(item, id=1), dict(item, path=1)]:
             with self.assertRaisesRegex(registry.Refused, "brings none"):
                 inspect(valid, [bad])
+
+    def test_a_tools_grant_describes_calls_without_starting_anything(self):
+        server = {"title": "Weather", "aliases": ["rain_api"], "dark": "#cceeff",
+                  "light": "#112233", "arguments": ["city", "date"]}
+        program = {"subcommand": True, "language": "lua", "check": "subcommand"}
+        tools = {"servers": {"weather": server},
+                 "programs": {"forecast": program, "forecast show": {"kind": "read"}}}
+        entry, data = package(dict(MANIFEST, pigit={"tools": tools}))
+        self.assertNotIn("tools", registry.read_package(entry, data, "any")[0]["brings"])
+        listed, _ = registry.read_package(dict(entry, uses=["tools"]), data, "any")
+        self.assertEqual(listed["brings"], {"tools": {"servers": 1, "programs": 2}})
+        self.assertNotIn("server", listed)
+        for invalid in [None, {}, {"servers": []}, {"start": "go"},
+                        {"servers": {}, "programs": {}},
+                        {"servers": {"one": {}}},
+                        {"servers": {"One": {"title": "One"}}},
+                        {"servers": {"one": {"title": "One", "dark": "#ffffff"}}},
+                        {"servers": {"one": dict(server, icon="..")}},
+                        {"servers": {"one": dict(server, title="é" * 65)}},
+                        {"servers": {"one": dict(server, title="one\u2028two")}},
+                        {"servers": {"one": dict(server, title="x\u202ey")}},
+                        {"servers": {"one": dict(server, title=" one ")}},
+                        {"servers": {"one": dict(server, aliases=["claude_ai_One"])}},
+                        {"servers": {"one": dict(server, aliases=["plugin_shop_One"])}},
+                        {"servers": {"one": dict(server, arguments=list(map(str, range(65))))}},
+                        {"servers": {"one": dict(server, aliases=list(map(str, range(65))))}},
+                        {"programs": {"forecast": {}}},
+                        {"programs": {"forecast": {"language": "."}}},
+                        {"programs": {"forecast": {"language": ".."}}},
+                        {"programs": {"a\u00a0b": program}},
+                        {"servers": {"weather": dict(server, light="#fff")}},
+                        {"servers": {"weather": dict(server, aliases=["weather"])}},
+                        {"servers": {"weather": server, "rain-api": {"title": "Rain"}}},
+                        {"servers": {"weather": dict(server, arguments=["x", "x"])}},
+                        {"servers": {"weather": dict(server, title="z" * 129)}},
+                        {"servers": {"weather": dict(server, title="\ud800")}},
+                        {"programs": {"forecast": {"mayWrite": False}}},
+                        {"programs": {"forecast": {"filter": "yes"}}},
+                        {"programs": {"forecast": {"check": []}}},
+                        {"programs": {"forecast show": program}},
+                        {"programs": {"forecast  show": {"kind": "read"}}},
+                        {"programs": {"forecast show all": {"kind": "read"}}},
+                        {"programs": {"forecast": {"kind": "build"}}},
+                        {"programs": {"forecast": {"language": "../lua"}}}]:
+            with self.subTest(invalid=invalid), self.assertRaises(registry.Refused):
+                registry.check_tools(invalid)
+        limit = {"servers": {"one": server}, "programs": {str(i): program for i in range(4095)}}
+        self.assertEqual(registry.check_tools(limit), {"servers": 1, "programs": 4095})
+        limit["programs"]["more"] = program
+        with self.assertRaisesRegex(registry.Refused, "4096"):
+            registry.check_tools(limit)
 
     def test_the_archive_bounds_apply_before_checking_tool_icon_files(self):
         entry, data = package()

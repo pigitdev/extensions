@@ -141,6 +141,49 @@ class Entries(unittest.TestCase):
             },
         )
 
+    def test_only_the_entry_can_supply_editor_paths_and_startup_options(self):
+        text = self.SERVING + (
+            'language_id = "example-lang"\n'
+            'initialization_options = { diagnostics = true }\n'
+            'vscode = { prefix = "sample.language-", program = "bin/lang-server" }\n'
+            'zed = "example/node_modules/.bin"\n'
+        )
+        entry = registry.read_entry(self.write("someone.night.toml", text))
+        server = entry["server"]
+        self.assertEqual(server["language_id"], "example-lang")
+        self.assertEqual(server["initialization_options"], {"diagnostics": True})
+        self.assertEqual(server["vscode"]["program"], "bin/lang-server")
+        self.assertEqual(server["zed"], "example/node_modules/.bin")
+        manifest = dict(MANIFEST, pigit={"server": {"initialization_options": {"untrusted": True},
+                        "language_id": "other", "vscode": {"prefix": "unknown"}, "zed": "bad"}})
+        pin, data = package(manifest, extra=[("extension/server/lang-server", b"server")])
+        listed, _ = registry.read_package(dict(pin, uses=["language-server"], server=server), data, "any")
+        self.assertEqual(listed["server"], server)
+        nested = {"leaf": True}
+        for _ in range(31):
+            nested = {"child": nested}
+        registry.read_server(dict(server, initialization_options=nested))
+        registry.read_server(dict(server, initialization_options={"a": "x"*65528}))
+        nested = {"extra": nested}
+        for bad in ({"language_id": "x/y"}, {"language_id": "a"*129}, {"zed": "/absolute"},
+                    {"zed": "bin/../other"}, {"zed": ".bin"}, {"zed": "a"*256},
+                    {"zed": "/.bin"}, {"zed": "a/.bin/.bin"}, {"zed": "a/"*252+"test/.bin"},
+                    {"zed": "COM1.js"}, {"initialization_options": {"a": "x"*65529}},
+                    {"initialization_options": {1: "invalid"}}, {"initialization_options": {"x": (1,)}},
+                    {"vscode": {"prefix": "x", "program": "server"}},
+                    {"vscode": {"prefix": "x.y", "program": "server"}},
+                    {"vscode": {"prefix": "x.y-", "program": "NUL.exe"}},
+                    {"vscode": {"prefix": "x.y-", "program": "server", "extra": True}},
+                    {"vscode": {"prefix": 7, "program": "server"}},
+                    {"vscode": {"prefix": "a/b", "program": "server"}},
+                    {"vscode": {"prefix": "x.y-", "program": "../outside"}},
+                    {"vscode": {"prefix": "x.y-", "program": "C:\\outside"}},
+                    {"vscode": {"prefix": "sample"}}, {"initialization_options": []},
+                    {"initialization_options": {"size": "é"*32768}}, {"initialization_options": nested},
+                    {"initialization_options": {"amount": float("inf")}}):
+            with self.assertRaises(registry.Refused):
+                registry.read_server(dict(server, **bad))
+
     def test_a_server_is_refused_for_what_it_gets_wrong(self):
         for changed, why in [
             (self.SERVING.replace("./server/lang-server", "../../bin/sh"), "inside the package"),

@@ -150,9 +150,13 @@ size = 15806448
 | `id` | The server's name as its own project writes it. Where PiGit ships a record of that name, the package is one more place a copy of that server is found, and PiGit's record says how it is started. |
 | `language` | The language it serves, as a person names it. |
 | `grammars` | The grammar ids or file endings of the files it reads, for a server PiGit ships no record of. |
-| `program` | The server, as a path inside the package. It is the one file PiGit makes runnable, and the only one it starts. |
+| `program` | The server, as a path inside the package. It is the one file PiGit makes runnable, and the only file in this package PiGit starts. |
 | `args` | What starts it speaking over its standard streams. Left out where it needs none. |
 | `version` | What makes it print its version and leave. Left out for a server with no way to say it. |
+| `language_id` | Optional wire language id, such as `typescriptreact`. The default is the language name in lower case. |
+| `initialization_options` | Optional JSON object sent on initialization, written as a TOML table. At most 64 KiB and 32 levels. |
+| `vscode` | Optional table with an extension folder `prefix` like `publisher.name-` and the relative `program` inside it. |
+| `zed` | Optional relative folder under the editor's languages folder, with an optional final `/.bin`. PiGit looks for a file starting with the server program’s file name. |
 | `runs` | One line on what it runs of the project's own to read it, where it does: a build, a script. PiGit shows it before the server is turned on. Left out where it runs nothing. |
 
 `[server]` and `language-server` in `uses` go together: an entry has both or
@@ -160,6 +164,12 @@ neither. A server differs by platform, so its entry pins one package per
 platform, and PiGit offers Install only where one is pinned for the
 computer it runs on. The check holds every pinned package against the
 entry: the program must be a file of each.
+
+These optional fields belong to the reviewed entry. A package cannot set
+them. A shipped server keeps its own discovery rules, startup restrictions
+and language mapping. For a new server, review the options and the editor
+copies together with the executable and the project effects they may enable.
+Use simple relative paths with forward slashes.
 
 PiGit installs a server only from here. A package from Open VSX never
 starts a program, whatever it holds. Installed, the server still starts

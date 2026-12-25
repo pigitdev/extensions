@@ -54,14 +54,24 @@ and tools. It gives no permission to start a program.
 
 ## Tool descriptions
 
-Give a package `tools` in `uses` to describe MCP servers and command lines in
-`pigit.tools` in its `package.json`. The index records the number of servers
-and programs. A package can describe up to 4096 in total. Review the names,
-aliases, colours and argument order together. A program can name a script
+Give a package `tools` in `uses` to describe MCP servers, command lines and
+harness tools in `pigit.tools` in its `package.json`. The index records the
+counts of servers, programs and any harness tools. A package can describe
+up to 4096 in total. Review the names, aliases, colours and argument order
+together. A program can name a script
 language, a check label rule, a subcommand, a filter or a work kind. These
 change what a person sees. They grant no permission to execute code.
 Pictures still need `tool-icons` and a language server still needs its
 reviewed entry.
+
+The optional `tools` map inside `pigit.tools` gives an unfamiliar harness
+call a title and a glyph. For example, `"Forecast": {"title": "Look up weather", "glyph": "world"}`.
+Use an exact name. The `mcp__` prefix is reserved in every case. Names and titles start with an
+ASCII letter or digit and have up to 128 characters. Both also allow dots,
+hyphens, underscores and plus signs. Titles allow parentheses and single internal
+spaces. The glyph is `tool`, `bolt`, `search`, `file-text`, `message`,
+`terminal` or `world`. PiGit keeps the original call name visible. A title
+never decides whether a tool can write or how a call is approved.
 
 ## Private forge names
 

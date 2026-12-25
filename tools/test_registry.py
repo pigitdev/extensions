@@ -387,6 +387,29 @@ class Packages(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(registry.Refused):
                 registry.check_forges(bad)
 
+    def test_only_the_tools_grant_carries_a_fallback_name_and_glyph(self):
+        label = {"title": "Look up weather", "glyph": "world"}
+        tools = {"tools": {"Forecast": label}}
+        entry, data = package(dict(MANIFEST, pigit={"tools": tools}))
+        self.assertNotIn("tools", registry.read_package(entry, data, "any")[0]["brings"])
+        listed, _ = registry.read_package(dict(entry, uses=["tools"]), data, "any")
+        self.assertEqual(listed["brings"]["tools"], {"servers": 0, "programs": 0, "tools": 1})
+        self.assertEqual(registry.check_tools({"tools": {"T" * 128: dict(label, title="A" * 128)}})["tools"], 1)
+        self.assertEqual(registry.check_tools({"tools": {f"x{i}": label for i in range(4096)}})["tools"], 4096)
+        for bad in [[], None, {"mcp__pigit__thread_ask": label}, {"bad/name": label},
+                    {"Mcp__other__write": label}, {"X" * 129: label}, {"x": None},
+                    {"x": dict(label, title="One  two")}, {"x": dict(label, title=1)},
+                    {"x": dict(label, title=" one")}, {"x": dict(label, title="")},
+                    {"Tool": dict(label, title="Invisible\u200b")},
+                    {"Tool": dict(label, title="x" * 129)}, {"Tool": dict(label, glyph="shield")},
+                    {"Tool": dict(label, glyph=[])}, {"Tool": {"title": "Read"}},
+                    {"Tool": dict(label, kind="read")}, {"Tool": dict(label, start="run")}]:
+            with self.subTest(bad=bad), self.assertRaises(registry.Refused):
+                registry.check_tools({"tools": bad})
+        with self.assertRaises(registry.Refused):
+            registry.check_tools({"tools": {f"x{i}": label for i in range(4096)},
+                                  "programs": {"extra": {"filter": True}}})
+
     def test_a_tools_grant_describes_calls_without_starting_anything(self):
         server = {"title": "Weather", "aliases": ["rain_api"], "dark": "#cceeff",
                   "light": "#112233", "arguments": ["city", "date"]}

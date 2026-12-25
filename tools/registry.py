@@ -413,12 +413,13 @@ def check_tools(tools):
             name = server or name
         return "-".join(part.lower() for part in re.split(r"[_\s-]+", name) if part)
 
-    if not isinstance(tools, dict) or set(tools) - {"servers", "programs"}:
-        raise Refused("pigit.tools needs server or program descriptions")
+    if not isinstance(tools, dict) or set(tools) - {"servers", "programs", "tools"}:
+        raise Refused("pigit.tools needs server, program or harness tool descriptions")
     servers = tools.get("servers", {})
     programs = tools.get("programs", {})
-    if (not isinstance(servers, dict) or not isinstance(programs, dict)
-            or not 1 <= len(servers) + len(programs) <= 4096):
+    calls = tools.get("tools", {})
+    if (not isinstance(servers, dict) or not isinstance(programs, dict) or not isinstance(calls, dict)
+            or not 1 <= len(servers) + len(programs) + len(calls) <= 4096):
         raise Refused("pigit.tools needs 1 to 4096 descriptions")
     seen = set()
     for name, item in servers.items():
@@ -447,7 +448,17 @@ def check_tools(tools):
                 or ("kind" in item and item["kind"] not in ("run", "read", "search", "test"))
                 or ("check" in item and item["check"] not in ("subcommand", "module", "hook"))):
             raise Refused("invalid program description")
-    return {"servers": len(servers), "programs": len(programs)}
+    counts = {"servers": len(servers), "programs": len(programs)}
+    for name, item in calls.items():
+        if (not identifier(name) or name.lower().startswith("mcp__") or not isinstance(item, dict)
+                or len(item) != 2 or "title" not in item or "glyph" not in item
+                or not word(item["title"]) or "  " in item["title"]
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._+()-]*", item["title"])
+                or item["glyph"] not in ("tool", "bolt", "search", "file-text", "message", "terminal", "world")):
+            raise Refused("invalid harness tool description")
+    if calls:
+        counts["tools"] = len(calls)
+    return counts
 
 
 def check_tool_icons(path, raw, files):

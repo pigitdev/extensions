@@ -1,0 +1,22 @@
+{
+  "bundled": [
+    "cargo",
+    "node",
+    "python",
+    "just",
+    "make",
+    "go",
+    "deno",
+    "task",
+    "jvm",
+    "composer",
+    "dotnet",
+    "ctest",
+    "phpunit",
+    "ruby",
+    "swift",
+    "dart",
+    "sql",
+    "mix"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "publisher": "pigit",
+  "name": "run-go",
+  "displayName": "Go Run provider",
+  "version": "1.0.0",
+  "description": "Discover Go project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "go",
+        "label": "Go",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "go": [
+              "go.mod"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Go project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

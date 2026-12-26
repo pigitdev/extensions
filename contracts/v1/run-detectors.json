@@ -1,0 +1,98 @@
+[
+  {
+    "valid": true,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"mise-tasks\",\"label\":\"Mise\",\"reader\":{\"kind\":\"toml-keys\",\"file\":\"mise.toml\",\"path\":[\"tasks\"]},\"requires\":[\"mise.toml\"],\"program\":\"mise\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Mise project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":2,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":true,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"../turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"x/y\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\",\"unknown\":true}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"key\":false}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"sh -c\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"a;b\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"script\"},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"\\r\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"other\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"-bad\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"./bin\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"native\",\"files\":{}},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":0,\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"},{\"version\":0,\"version\":1,\"id\":\"mise-tasks\",\"label\":\"Mise\",\"reader\":{\"kind\":\"toml-keys\",\"file\":\"mise.toml\",\"path\":[\"tasks\"]},\"requires\":[\"mise.toml\"],\"program\":\"mise\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Mise project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"sh\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"MixedCase\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"x\",\"key\":true}],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"marker\",\"script\":\"hello\"},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[],\"effects\":[\"project-code\",\"build\",\"network\",\"writes\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  },
+  {
+    "valid": false,
+    "manifest": "{\"pigit\":{\"runDetectors\":[{\"version\":1,\"id\":\"turbo-tasks\",\"label\":\"Turbo\",\"reader\":{\"kind\":\"json-keys\",\"file\":\"turbo.json\",\"path\":[\"tasks\"]},\"requires\":[\"turbo.json\"],\"program\":\"turbo\",\"args\":[{\"literal\":\"run\"},{\"key\":true}],\"effects\":[\"project-code\",\"project-code\"],\"runs\":\"Runs Turbo project tasks that may write files or use the network.\"}]}}"
+  }
+]

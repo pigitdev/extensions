@@ -1,0 +1,41 @@
+{
+  "publisher": "pigit",
+  "name": "run-jvm",
+  "displayName": "Gradle and Maven Run provider",
+  "version": "1.0.0",
+  "description": "Discover Gradle and Maven project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "jvm",
+        "label": "Gradle and Maven",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "gradle_build": [
+              "build.gradle",
+              "build.gradle.kts"
+            ],
+            "gradle_settings": [
+              "settings.gradle",
+              "settings.gradle.kts"
+            ],
+            "maven": [
+              "pom.xml"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes",
+          "project-executable"
+        ],
+        "runs": "Runs Gradle and Maven project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

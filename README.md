@@ -104,7 +104,31 @@ one field. The index records the number of harnesses.
   Use precomposed letters without combining marks, surrounding spaces or
   invisible fillers.
 
-Commands, URLs, probe results and sign-in state stay with PiGit.
+Installation commands, URLs, probe results and sign-in state stay with PiGit.
+
+## Harness commands
+
+The same `harnesses` grant lets `pigit.harnessCommands` describe the slash
+commands a harness does not list itself, for any harness by its name:
+
+```json
+"harnessCommands": {
+  "codex": [
+    { "name": "review", "args": "[what to look for]", "description": "Review the changes not committed yet" },
+    { "name": "tidy", "description": "Tidy a folder", "prompt": "Tidy $ARGUMENTS up." }
+  ]
+}
+```
+
+A `prompt` is sent as the person's own message, so read it as one. A command
+without a prompt is offered only where PiGit's adapter runs that name: a
+package names no request, program or file. What a harness lists itself always
+comes first.
+
+`harnesses/codex/commands.json` keeps what Codex's own terminal offers.
+`tools/codex_commands.py` reads it from Codex's source at a release's tag with
+ast-grep, and a weekly job opens an issue when the newest release differs. It
+is a list to choose from: PiGit offers only what a package or PiGit names.
 
 ## Editor language declarations
 

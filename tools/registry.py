@@ -48,6 +48,10 @@ SERVER = "language-server"
 SERVER_KEYS = {"id", "language", "grammars", "program", "args", "version", "runs",
                "language_id", "initialization_options", "vscode", "zed"}
 MAX_WORDS = 32
+# The other program an entry can name: what speaks to a kind of database in PiGit's
+# place, over its standard streams, in the format of docs/database-drivers.md.
+DRIVER = "database-driver"
+DRIVER_KEYS = {"id", "name", "program", "format"}
 # The platforms a package may be pinned for. `any` is one package for all.
 PLATFORMS = {
     "any",
@@ -82,7 +86,7 @@ def read_entry(path):
     """One entry, checked as far as its own text goes."""
     with open(path, "rb") as file:
         entry = tomllib.load(file)
-    unknown = set(entry) - {"id", "version", "summary", "uses", "package", "server"}
+    unknown = set(entry) - {"id", "version", "summary", "uses", "package", "server", "driver"}
     if unknown:
         raise Refused(f"it has keys the registry does not read: {sorted(unknown)}")
     ident = entry.get("id")
@@ -101,12 +105,17 @@ def read_entry(path):
     uses = entry.get("uses")
     if not isinstance(uses, list) or not uses or len(set(uses)) != len(uses):
         raise Refused("`uses` lists what PiGit may use, each once")
-    if not set(uses) <= set(USES) | {SERVER}:
-        raise Refused(f"`uses` may hold {sorted(set(USES) | {SERVER})}")
+    known = set(USES) | {SERVER, DRIVER}
+    if not set(uses) <= known:
+        raise Refused(f"`uses` may hold {sorted(known)}")
     if ("server" in entry) != (SERVER in uses):
         raise Refused(f"`[server]` and `{SERVER}` in `uses` go together")
     if "server" in entry:
         entry["server"] = read_server(entry["server"])
+    if ("driver" in entry) != (DRIVER in uses):
+        raise Refused(f"`[driver]` and `{DRIVER}` in `uses` go together")
+    if "driver" in entry:
+        entry["driver"] = read_driver(entry["driver"])
     packages = entry.get("package")
     if not isinstance(packages, dict) or not packages:
         raise Refused("it pins no package")
@@ -217,6 +226,23 @@ def read_server(server):
         read["runs"] = runs
     read.update(server_details(server))
     return read
+
+
+def read_driver(driver):
+    """An entry's `[driver]`, checked and with its program's path made plain."""
+    if not isinstance(driver, dict) or set(driver) != DRIVER_KEYS:
+        raise Refused(f"`[driver]` holds exactly {sorted(DRIVER_KEYS)}")
+    if not plain(driver["id"]) or driver["id"] != driver["id"].lower():
+        raise Refused("driver.id is the kind of database, in lower case, as a folder could be named")
+    name = driver["name"]
+    if not isinstance(name, str) or not 0 < len(name.strip()) <= 64 or "\n" in name:
+        raise Refused("driver.name is the database as a person names it")
+    if not isinstance(driver["format"], int) or isinstance(driver["format"], bool) or driver["format"] < 1:
+        raise Refused("driver.format is the number of the format it speaks")
+    program = inside(driver["program"]) if isinstance(driver["program"], str) else None
+    if program is None:
+        raise Refused("driver.program is a path inside the package")
+    return {"id": driver["id"], "name": name.strip(), "program": program, "format": driver["format"]}
 
 
 class HttpsOnly(urllib.request.HTTPRedirectHandler):
@@ -612,13 +638,15 @@ def read_package(entry, data, platform):
         if not kept:
             raise Refused(f"`uses` names {use}, and package.{platform} brings none")
         brings[use] = kept
-    server = entry.get("server")
-    if server is not None:
+    server, driver = entry.get("server"), entry.get("driver")
+    for what, named in (("server", server), ("driver", driver)):
+        if named is None:
+            continue
         # the program is a plain file of this platform's package: PiGit makes
         # that one file runnable and starts nothing else
-        info = files.get(f"extension/{server['program']}")
+        info = files.get(f"extension/{named['program']}")
         if info is None or info.is_dir() or info.file_size == 0:
-            raise Refused(f"package.{platform} does not hold the server at {server['program']}")
+            raise Refused(f"package.{platform} does not hold the {what} at {named['program']}")
     contributes = manifest.get("contributes") or {}
     left_out = {
         "script": "main" in manifest or "browser" in manifest,
@@ -647,6 +675,7 @@ def read_package(entry, data, platform):
         "brings": brings,
         "leftOut": left_out,
         **({"server": server} if server is not None else {}),
+        **({"driver": driver} if driver is not None else {}),
     }, icon
 
 

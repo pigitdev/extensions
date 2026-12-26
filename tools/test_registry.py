@@ -201,6 +201,31 @@ class Entries(unittest.TestCase):
                 registry.read_entry(self.write("someone.night.toml", changed))
             self.assertIn(why, str(refused.exception))
 
+    DRIVING = GOOD.replace('["colour-themes"]', '["database-driver"]') + (
+        '[driver]\nid = "postgres"\nname = "PostgreSQL"\nprogram = "./driver/postgres"\nformat = 1\n'
+    )
+
+    def test_a_driver_is_named_by_its_entry_and_is_in_its_package(self):
+        entry = registry.read_entry(self.write("someone.night.toml", self.DRIVING))
+        driver = {"id": "postgres", "name": "PostgreSQL", "program": "driver/postgres", "format": 1}
+        self.assertEqual(entry["driver"], driver)
+        pin, data = package(extra=[("extension/driver/postgres", b"driver")])
+        drives = {"uses": ["database-driver"], "driver": driver}
+        self.assertEqual(registry.read_package(dict(pin, **drives), data, "any")[0]["driver"], driver)
+        pin, data = package()
+        with self.assertRaisesRegex(registry.Refused, "does not hold the driver"):
+            registry.read_package(dict(pin, **drives), data, "any")
+        for changed, why in [
+            (self.DRIVING.replace("./driver/postgres", "../../bin/sh"), "inside the package"),
+            (self.DRIVING.replace('id = "postgres"', 'id = "../x"'), "driver.id"),
+            (self.DRIVING.replace('"PostgreSQL"', '" "'), "driver.name"),
+            (self.DRIVING.replace("format = 1", 'format = "1"'), "driver.format"),
+            (self.DRIVING + 'args = ["-x"]\n', "holds exactly"),
+            (self.DRIVING.replace("database-driver", "language-server"), "go together"),
+        ]:
+            with self.assertRaisesRegex(registry.Refused, why):
+                registry.read_entry(self.write("someone.night.toml", changed))
+
 
 class Packages(unittest.TestCase):
     def test_a_package_says_what_it_brings_and_what_is_left_out(self):

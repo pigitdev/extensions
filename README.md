@@ -36,7 +36,7 @@ size = 1946592
 | `id` | `publisher.name` as the package's own `package.json` has them, in lower case. The file is named after it. |
 | `version` | The package's version. An update is a change of this line and of the package below it. |
 | `summary` | One line, written here, at most 200 characters. |
-| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `forges`, `harnesses`, `languages`, `language-server`. What a package brings beyond this is ignored. |
+| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `forges`, `harnesses`, `languages`, `language-server`, `database-driver`. What a package brings beyond this is ignored. |
 | `[package.any]` | The one package for every platform: where it is fetched from (https), its SHA-256 and its size in bytes. A package that differs by platform has `[package.linux-x64]`, `[package.darwin-arm64]` and so on in its place. |
 
 The name a person reads, the licence, the repository, the themes by name and
@@ -204,6 +204,13 @@ A tag `<id>-<version>` starts `.github/workflows/servers.yml`. It builds the
 source at the pinned commit on each platform, tries it, packs it with the
 licences of all that is in it, and makes a release of the packages. The entry
 pins those by their hashes.
+
+## A database driver
+
+An entry with `[driver]` names the program that speaks to one kind of database in PiGit,
+such as PostgreSQL. [Database drivers](docs/database-drivers.md) has the entry, what a
+driver is asked and answers, and what its review is of. `drivers/<id>/` has those that
+are built here.
 
 ## What review means
 

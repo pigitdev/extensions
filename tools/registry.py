@@ -391,6 +391,48 @@ def check_harnesses(harnesses):
     return {"harnesses": len(harnesses)}
 
 
+HIDDEN = (r"[\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff"
+          r"\ud800-\udfff\U000e0000-\U000e007f]")
+
+
+def check_harness_commands(harnesses):
+    """The commands a harness does not list, by its name. A harness PiGit does
+    not run yet may be described. Gives the names of the harnesses."""
+    name = r"[a-z0-9][a-z0-9_-]{0,63}"
+
+    def line(value):
+        return (isinstance(value, str) and value == value.strip()
+                and not re.search(r"[\x00-\x1f\x7f-\x9f]", value) and not re.search(HIDDEN, value)
+                and len(value.encode("utf-8")) <= 160)
+
+    if not isinstance(harnesses, dict) or not 1 <= len(harnesses) <= 32:
+        raise Refused("pigit.harnessCommands must describe between 1 and 32 harnesses")
+    for harness, commands in harnesses.items():
+        if not re.fullmatch(name, harness):
+            raise Refused("a harness is named in lower case letters, digits, - and _")
+        if not isinstance(commands, list) or not 1 <= len(commands) <= 64:
+            raise Refused("a harness has between 1 and 64 commands")
+        seen = set()
+        for command in commands:
+            if (not isinstance(command, dict) or not {"name", "description"} <= set(command)
+                    or not set(command) <= {"name", "args", "description", "prompt"}):
+                raise Refused("a command has a name, args, a description and a prompt")
+            if not isinstance(command["name"], str) or not re.fullmatch(name, command["name"]):
+                raise Refused("a command is named in lower case letters, digits, - and _")
+            if command["name"] in seen:
+                raise Refused("a harness has a command twice")
+            seen.add(command["name"])
+            if not line(command.get("args", "")) or not line(command["description"]) or not command["description"]:
+                raise Refused("a command's arguments and description are one short line each")
+            if "prompt" in command:
+                prompt = command["prompt"]
+                if (not isinstance(prompt, str) or not prompt.strip()
+                        or re.search(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]", prompt) or re.search(HIDDEN, prompt)
+                        or len(prompt.encode("utf-8")) > 16 * 1024):
+                    raise Refused("a prompt is plain text of at most 16 KB")
+    return set(harnesses)
+
+
 def check_forges(hosts):
     """Validate private forge display names. Only the count goes in the index."""
     if not isinstance(hosts, dict) or not 1 <= len(hosts) <= 256:
@@ -592,7 +634,14 @@ def read_package(entry, data, platform):
             brings[use] = check_editor_languages(declared, read)
             continue
         if use == "harnesses":
-            brings[use] = check_harnesses(declared)
+            commands = section.get("harnessCommands") if isinstance(section, dict) else None
+            named = set()
+            if declared is not None or commands is None:
+                check_harnesses(declared)
+                named.update(declared)
+            if commands is not None:
+                named.update(check_harness_commands(commands))
+            brings[use] = {"harnesses": min(len(named), 4)}
             continue
         if use == "forges":
             brings[use] = check_forges(declared)

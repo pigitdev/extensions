@@ -383,6 +383,24 @@ class Packages(unittest.TestCase):
         with self.assertRaises(registry.Refused):
             registry.read_package(granted, package(MANIFEST)[1], "any")
 
+    def test_harness_commands_are_words_and_never_a_request(self):
+        go = {"name": "go", "args": "<folder>", "description": "Go", "prompt": "Go to\n$ARGUMENTS"}
+        rows = {"codex": [go, {"name": "review", "description": "Review"}], "a-later-one": [go]}
+        entry, data = package(dict(MANIFEST, pigit={"harnessCommands": rows}))
+        self.assertNotIn("harnesses", registry.read_package(entry, data, "any")[0]["brings"])
+        granted = dict(entry, uses=["harnesses"])
+        self.assertEqual(registry.read_package(granted, data, "any")[0]["brings"], {"harnesses": {"harnesses": 2}})
+        entry, data = package(dict(MANIFEST, pigit={"harnessCommands": rows, "harnesses": {"codex": {"letter": "C"}}}))
+        self.assertEqual(registry.read_package(dict(entry, uses=["harnesses"]), data, "any")[0]["brings"], {"harnesses": {"harnesses": 2}})
+        for bad in [None, {}, [], {"codex": []}, {"Codex": [go]}, {"codex": [go, go]}, {"codex": [go] * 65}]:
+            with self.subTest(bad=str(bad)[:60]), self.assertRaises(registry.Refused):
+                registry.check_harness_commands(bad)
+        for bad in [{"method": "thread/delete"}, {"name": "/go"}, {"name": "go on"}, {"name": None},
+                    {"description": ""}, {"description": "a\nb"}, {"description": "x" * 161}, {"args": 1},
+                    {"prompt": " "}, {"prompt": "a\u202eb"}, {"prompt": "\x1b[2J"}, {"prompt": "x" * 16385}]:
+            with self.subTest(bad=str(bad)[:60]), self.assertRaises(registry.Refused):
+                registry.check_harness_commands({"codex": [{**go, **bad}]})
+
     def test_only_an_explicit_grant_lists_private_forge_names(self):
         display = {"label": "Team Forge", "icon": "gitlab"}
         hosts = {"code.team.test": display}

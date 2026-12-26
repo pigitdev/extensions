@@ -1,0 +1,491 @@
+{
+  "source": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/tui/src/slash_command.rs",
+  "licence": "Apache-2.0",
+  "version": "0.180.0",
+  "commands": [
+    {
+      "name": "model",
+      "aliases": [],
+      "description": "choose what model and reasoning effort to use",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "presets",
+      "aliases": [],
+      "description": "run or save reusable prompts and slash commands",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "daybreak",
+      "aliases": [],
+      "description": "turn Daybreak on or off",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "ide",
+      "aliases": [],
+      "description": "include current selection, open files, and other context from your IDE",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "permissions",
+      "aliases": [],
+      "description": "choose what Codex is allowed to do",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "keymap",
+      "aliases": [],
+      "description": "remap TUI shortcuts",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "vim",
+      "aliases": [],
+      "description": "toggle Vim mode for the composer",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "setup-default-sandbox",
+      "aliases": [],
+      "description": "set up elevated agent sandbox",
+      "arguments": false,
+      "duringTurn": false
+    },
+    {
+      "name": "experimental",
+      "aliases": [],
+      "description": "toggle experimental features",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "approve",
+      "aliases": [],
+      "description": "approve one retry of a recent auto-review denial",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "memories",
+      "aliases": [],
+      "description": "configure memory use and generation",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "skills",
+      "aliases": [],
+      "description": "use skills to improve how Codex performs specific tasks",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "import",
+      "aliases": [],
+      "description": "import setup, this project, and recent chats from Claude Code",
+      "arguments": false,
+      "duringTurn": false
+    },
+    {
+      "name": "hooks",
+      "aliases": [],
+      "description": "view and manage lifecycle hooks",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "review",
+      "aliases": [],
+      "description": "review my current changes and find issues",
+      "arguments": true,
+      "duringTurn": false
+    },
+    {
+      "name": "rename",
+      "aliases": [],
+      "description": "rename the current thread",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "new",
+      "aliases": [],
+      "description": "start a new chat during a conversation",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "archive",
+      "aliases": [],
+      "description": "archive this session",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "delete",
+      "aliases": [],
+      "description": "permanently delete this session",
+      "arguments": false,
+      "duringTurn": false
+    },
+    {
+      "name": "resume",
+      "aliases": [],
+      "description": "resume a saved chat",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "fork",
+      "aliases": [],
+      "description": "fork the current chat",
+      "arguments": true,
+      "duringTurn": false
+    },
+    {
+      "name": "worktree",
+      "aliases": [],
+      "description": "start or continue a conversation in a new worktree",
+      "arguments": false,
+      "duringTurn": false
+    },
+    {
+      "name": "app",
+      "aliases": [],
+      "description": "continue this session in the Desktop app",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "init",
+      "aliases": [],
+      "description": "create an AGENTS.md file with instructions for Codex",
+      "arguments": false,
+      "duringTurn": false
+    },
+    {
+      "name": "compact",
+      "aliases": [],
+      "description": "summarize conversation to prevent hitting the context limit",
+      "arguments": false,
+      "duringTurn": false
+    },
+    {
+      "name": "config",
+      "aliases": [],
+      "description": "configure Codex preferences",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "recap",
+      "aliases": [],
+      "description": "summarize the current conversation now",
+      "arguments": false,
+      "duringTurn": false
+    },
+    {
+      "name": "plan",
+      "aliases": [],
+      "description": "switch to Plan mode",
+      "arguments": true,
+      "duringTurn": false
+    },
+    {
+      "name": "voice",
+      "aliases": [],
+      "description": "start or stop voice; use /voice settings to choose a voice",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "goal",
+      "aliases": [],
+      "description": "set or view the goal for a long-running task",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "persistent",
+      "aliases": [],
+      "description": "enable persistent mode",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "agents",
+      "aliases": [],
+      "description": "open the agent command center",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "dot",
+      "aliases": [],
+      "description": "open your Dot conversation",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "side",
+      "aliases": [],
+      "description": "start a side conversation",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "btw",
+      "aliases": [],
+      "description": "start a side conversation",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "copy",
+      "aliases": [],
+      "description": "copy the last response or part of it",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "export",
+      "aliases": [],
+      "description": "export the conversation as markdown",
+      "arguments": true,
+      "duringTurn": false
+    },
+    {
+      "name": "raw",
+      "aliases": [],
+      "description": "toggle raw scrollback mode for copy-friendly terminal selection",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "tui",
+      "aliases": [],
+      "description": "choose the TUI mode for the next launch",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "diff",
+      "aliases": [],
+      "description": "show git diff (including untracked files)",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "mention",
+      "aliases": [],
+      "description": "mention a file",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "status",
+      "aliases": [],
+      "description": "show current session configuration and token usage",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "daemon",
+      "aliases": [],
+      "description": "Manage the local background server",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "rc",
+      "aliases": [
+        "remote"
+      ],
+      "description": "manage remote control for the local background server",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "warnings",
+      "aliases": [],
+      "description": "view retained warnings and diagnostic details",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "cd",
+      "aliases": [],
+      "description": "change the current working directory",
+      "arguments": true,
+      "duringTurn": false
+    },
+    {
+      "name": "pwd",
+      "aliases": [
+        "cwd"
+      ],
+      "description": "show the current working directory",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "usage",
+      "aliases": [],
+      "description": "view ChatGPT account analytics",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "debug-config",
+      "aliases": [],
+      "description": "show config layers and requirement sources for debugging",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "title",
+      "aliases": [],
+      "description": "configure which items appear in the terminal title",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "statusline",
+      "aliases": [],
+      "description": "configure which items appear in the status line",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "theme",
+      "aliases": [],
+      "description": "choose a syntax highlighting theme",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "pets",
+      "aliases": [
+        "pet"
+      ],
+      "description": "choose or hide the terminal pet",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "mcp",
+      "aliases": [],
+      "description": "list MCP tools; /mcp verbose or /mcp login <name> [--environment <id>]",
+      "arguments": true,
+      "duringTurn": true
+    },
+    {
+      "name": "apps",
+      "aliases": [],
+      "description": "manage apps",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "plugins",
+      "aliases": [],
+      "description": "browse plugins",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "logout",
+      "aliases": [],
+      "description": "log out of Codex",
+      "arguments": false,
+      "duringTurn": false
+    },
+    {
+      "name": "quit",
+      "aliases": [],
+      "description": "exit Codex",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "exit",
+      "aliases": [],
+      "description": "exit Codex",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "feedback",
+      "aliases": [],
+      "description": "send logs to maintainers or save a ZIP",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "rollout",
+      "aliases": [],
+      "description": "print the rollout file path",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "ps",
+      "aliases": [],
+      "description": "list background terminals",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "stop",
+      "aliases": [
+        "clean"
+      ],
+      "description": "stop all background terminals",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "clear",
+      "aliases": [],
+      "description": "clear the terminal and start a new chat",
+      "arguments": true,
+      "duringTurn": false
+    },
+    {
+      "name": "test-approval",
+      "aliases": [],
+      "description": "test approval request",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "subagents",
+      "aliases": [],
+      "description": "switch between this session's subagents",
+      "arguments": false,
+      "duringTurn": true
+    },
+    {
+      "name": "debug-m-drop",
+      "aliases": [],
+      "description": "DO NOT USE",
+      "arguments": false,
+      "duringTurn": false
+    },
+    {
+      "name": "debug-m-update",
+      "aliases": [],
+      "description": "DO NOT USE",
+      "arguments": false,
+      "duringTurn": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "publisher": "pigit",
+  "name": "run-phpunit",
+  "displayName": "PHPUnit Run provider",
+  "version": "1.0.0",
+  "description": "Discover PHPUnit project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "phpunit",
+        "label": "PHPUnit",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "phpunit": [
+              "phpunit.xml",
+              "phpunit.xml.dist"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes",
+          "project-executable"
+        ],
+        "runs": "Runs PHPUnit project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

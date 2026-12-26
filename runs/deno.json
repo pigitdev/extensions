@@ -1,0 +1,35 @@
+{
+  "publisher": "pigit",
+  "name": "run-deno",
+  "displayName": "Deno Run provider",
+  "version": "1.0.0",
+  "description": "Discover Deno project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "deno",
+        "label": "Deno",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "deno": [
+              "deno.json"
+            ],
+            "deno_comments": [
+              "deno.jsonc"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Deno project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

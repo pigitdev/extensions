@@ -1,0 +1,33 @@
+{
+  "publisher": "pigit",
+  "name": "run-node",
+  "displayName": "Node Run provider",
+  "version": "1.0.0",
+  "description": "Discover Node project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "node",
+        "label": "Node",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "node": [
+              "package.json"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes",
+          "project-executable"
+        ],
+        "runs": "Runs Node project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

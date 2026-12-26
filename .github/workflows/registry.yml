@@ -19,6 +19,7 @@ jobs:
           python-version: "3.12"
       - run: python3 -m pip install jsonschema==4.26.0
       - run: python3 tools/test_registry.py
+      - run: python3 tools/test_run_providers.py
       - run: python3 tools/test_languages.py
       - run: python3 tools/test_servers.py
       - run: python3 tools/registry.py build dist
@@ -51,6 +52,6 @@ jobs:
           git init --quiet --initial-branch index
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.json icons languages/v1
+          git add index.json icons languages/v1 runs/v1
           git commit --quiet --message "Index of ${GITHUB_SHA}"
           git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" index

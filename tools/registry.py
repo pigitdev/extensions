@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Checks the registry's entries and builds the index PiGit reads.
 
-    registry.py check              read every entry; fetch nothing
+    registry.py check              read every entry and validate local packages
+    registry.py runs <folder>      stage Run providers and release pins offline
     registry.py build <folder>     fetch every package, hold it against its
                                    entry, and write <folder>/index.json and
                                    <folder>/icons/<id>.png
@@ -39,6 +40,7 @@ USES = {
     "forges": ("pigit", "forges"),
     "harnesses": ("pigit", "harnesses"),
     "languages": ("contributes", "languages"),
+    "run-detectors": ("pigit", "runDetectors"),
 }
 # The one use package.json declares nothing for: the program the entry's
 # own `[server]` names, which PiGit starts in the place of the extension's
@@ -108,6 +110,8 @@ def read_entry(path):
     known = set(USES) | {SERVER, DRIVER}
     if not set(uses) <= known:
         raise Refused(f"`uses` may hold {sorted(known)}")
+    if "run-detectors" in uses and (publisher == "personal" or ident.startswith("pigit.run-")):
+        raise Refused("Reserved Run identity. PiGit packages belong in runs/.")
     if ("server" in entry) != (SERVER in uses):
         raise Refused(f"`[server]` and `{SERVER}` in `uses` go together")
     if "server" in entry:
@@ -588,6 +592,15 @@ def read_package(entry, data, platform):
             continue
         section = manifest.get(group)
         declared = section.get(key) if isinstance(section, dict) else None
+        if use == "run-detectors":
+            if len(data) > 131072:
+                raise Refused("A Run provider package exceeds 128 KiB.")
+            import run_providers
+            try:
+                brings[use] = run_providers.validate(raw, ident)
+            except (KeyError, ValueError, TypeError) as why:
+                raise Refused(f"Invalid Run provider. {why}") from why
+            continue
         if use == "languages":
             brings[use] = check_editor_languages(declared, read)
             continue
@@ -716,6 +729,8 @@ def build(out):
         except (Refused, json.JSONDecodeError, KeyError) as why:
             print(f"{entry['id']}: {why}", file=sys.stderr)
             failed = True
+    import run_providers
+    listed.extend(run_providers.build(read_package, {e["id"] for e in found}, out))
     index = {"format": 1, "extensions": listed}
     (out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return failed or check_languages(found, out)
@@ -732,8 +747,17 @@ def check_languages(found, out=None):
 
 
 def main(args):
+    if len(args) == 2 and args[0] == "runs":
+        import run_providers
+        found, failed = entries()
+        if failed:
+            return 1
+        run_providers.build(read_package, {e["id"] for e in found}, pathlib.Path(args[1]))
+        return 0
     if args == ["check"]:
         found, failed = entries()
+        import run_providers
+        run_providers.build(read_package, {e["id"] for e in found})
         print(f"{len(found)} entries read")
         return 1 if failed or check_languages(found) else 0
     if len(args) == 2 and args[0] == "build":

@@ -1,0 +1,28 @@
+{
+  "publisher": "pigit",
+  "name": "run-sql",
+  "displayName": "SQL Run provider",
+  "version": "1.0.0",
+  "description": "Discover SQL project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "sql",
+        "label": "SQL",
+        "reader": {
+          "kind": "native",
+          "files": {}
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs SQL project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

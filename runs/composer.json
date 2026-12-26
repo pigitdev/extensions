@@ -1,0 +1,32 @@
+{
+  "publisher": "pigit",
+  "name": "run-composer",
+  "displayName": "Composer Run provider",
+  "version": "1.0.0",
+  "description": "Discover Composer project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "composer",
+        "label": "Composer",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "composer": [
+              "composer.json"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Composer project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

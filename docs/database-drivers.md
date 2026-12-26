@@ -13,7 +13,7 @@ which version it speaks (`format` in its entry), and PiGit installs none of anot
 ## The entry
 
 ```toml
-id = "pigit.postgres"
+id = "pigit.postgres-driver"
 version = "0.1.0"
 summary = "PostgreSQL databases: run SQL and look through schemas and tables."
 uses = ["database-driver"]
@@ -21,7 +21,7 @@ uses = ["database-driver"]
 [driver]
 id = "postgres"
 name = "PostgreSQL"
-program = "driver/postgres"
+program = "driver/postgres-driver"
 format = 1
 ```
 
@@ -33,6 +33,9 @@ format = 1
 | `format` | The version of the format it speaks. |
 
 An entry pins one package per platform, as one of a language server does.
+
+Its id ends in `-driver`: the language of a database can have a pack here too, and the
+pack of PostgreSQL's is `pigit.postgres`.
 
 ## What it is asked
 
@@ -91,7 +94,7 @@ A column is `{"name": "total", "declared": "NUMERIC", "holds": "Real"}`, where `
 `{"Number": "12.50"}`, `{"Text": "…"}`, `{"Start": ["the first letters", 90000]}` of a text
 of that many bytes, or `{"Bytes": 12}`.
 
-`src/wire.rs` of `drivers/pigit.postgres` has all of it.
+`src/wire.rs` of `drivers/pigit.postgres-driver` has all of it.
 
 ## The rules of a run
 

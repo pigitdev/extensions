@@ -1,5 +1,5 @@
 [package]
-name = "pigit-postgres"
+name = "pigit-postgres-driver"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
@@ -8,7 +8,7 @@ repository = "https://github.com/pigitdev/extensions"
 publish = false
 
 [[bin]]
-name = "postgres"
+name = "postgres-driver"
 path = "src/main.rs"
 
 [dependencies]

@@ -1,0 +1,30 @@
+id = "pigit.postgres-driver"
+version = "0.1.0"
+summary = "PostgreSQL databases: run SQL and look through schemas and tables."
+uses = ["database-driver"]
+
+[driver]
+id = "postgres"
+name = "PostgreSQL"
+program = "driver/postgres-driver"
+format = 1
+
+[package.linux-x64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.postgres-driver-0.1.0/pigit.postgres-driver-0.1.0@linux-x64.vsix"
+sha256 = "3387933e4453c498256c629a60f19c9a1572adddc915b5dfc18dc61fce971496"
+size = 2070561
+
+[package.linux-arm64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.postgres-driver-0.1.0/pigit.postgres-driver-0.1.0@linux-arm64.vsix"
+sha256 = "dca2e5b6c7f8581a81db4dce598bedf4cccb3378d346152302ceb89c402db001"
+size = 1920977
+
+[package.darwin-arm64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.postgres-driver-0.1.0/pigit.postgres-driver-0.1.0@darwin-arm64.vsix"
+sha256 = "82025b368e32329d60ca69b109dd815c2dd5f6ecb84eba4630f2c453fb220deb"
+size = 1965361
+
+[package.darwin-x64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.postgres-driver-0.1.0/pigit.postgres-driver-0.1.0@darwin-x64.vsix"
+sha256 = "998399e89eed025c1ac23faad90b12dfd67a918a609196ba1fd555e0c3757496"
+size = 2106585

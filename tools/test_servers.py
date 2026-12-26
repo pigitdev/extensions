@@ -15,6 +15,7 @@ import pack_server  # noqa: E402
 import registry  # noqa: E402
 
 SERVERS = pack_server.ROOT / "servers"
+DRIVERS = pack_server.ROOT / "drivers"
 
 
 class Servers(unittest.TestCase):
@@ -31,6 +32,18 @@ class Servers(unittest.TestCase):
                 continue
             entry = registry.read_entry(path)
             self.assertEqual(entry["server"]["program"], f"server/{manifest['name']}")
+
+    def test_a_drivers_package_is_what_its_source_and_its_entry_say(self):
+        for folder in DRIVERS.iterdir():
+            manifest = json.loads((folder / "package.json").read_text())
+            self.assertEqual(f"{manifest['publisher']}.{manifest['name']}", folder.name)
+            made = tomllib.loads((folder / "Cargo.toml").read_text())
+            self.assertEqual(made["package"]["version"], manifest["version"])
+            self.assertEqual(made["bin"][0]["name"], manifest["name"])
+            path = registry.ENTRIES / f"{folder.name}.toml"
+            if path.exists():
+                driver = registry.read_entry(path)["driver"]
+                self.assertEqual(driver["program"], f"driver/{manifest['name']}")
 
     def test_the_same_files_give_the_same_package(self):
         with tempfile.TemporaryDirectory() as folder:

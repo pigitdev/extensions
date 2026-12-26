@@ -1,0 +1,26 @@
+[package]
+name = "pigit-postgres"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "PostgreSQL for PiGit: runs SQL and reads what is in a database, asked over a pipe."
+repository = "https://github.com/pigitdev/extensions"
+publish = false
+
+[[bin]]
+name = "postgres"
+path = "src/main.rs"
+
+[dependencies]
+bytes = "1"
+fallible-iterator = "0.2"
+postgres-protocol = "0.6"
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+rustls-native-certs = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+strip = true
+lto = "thin"
+panic = "unwind"

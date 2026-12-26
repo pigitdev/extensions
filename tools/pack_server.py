@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Packs a language server that was built here as the package an entry pins.
+"""Packs a language server or a database's driver that was built here as the package
+an entry pins.
 
     pack_server.py <name> <program> <notices> <package.vsix>
 
-`<name>` is a folder of `servers/`, `<program>` what was built of it, and
+`<name>` is a folder of `servers/` or `drivers/`, `<program>` what was built of it, and
 `<notices>` a folder with the licences of what is in it. The same files give the
 same package, byte for byte: their order, times and modes are fixed.
 """
@@ -18,7 +19,9 @@ TIME = (1980, 1, 1, 0, 0, 0)
 
 
 def pack(source, program, notices, out):
-    """Writes the package at `out`: the manifest, the program and the notices."""
+    """Writes the package at `out`: the manifest, the program and the notices. The
+    program is in `server/` or `driver/`, as its source is in one of the two."""
+    place = source.parent.name.removesuffix("s")
     manifest = (source / "package.json").read_bytes()
     name = json.loads(manifest)["name"]
     licences = {
@@ -28,13 +31,13 @@ def pack(source, program, notices, out):
     }
     if not licences:
         raise SystemExit(f"{notices} holds no licence")
-    files = {"package.json": manifest, f"server/{name}": program.read_bytes(), **licences}
+    files = {"package.json": manifest, f"{place}/{name}": program.read_bytes(), **licences}
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path, data in sorted(files.items()):
             info = zipfile.ZipInfo(f"extension/{path}", TIME)
             info.create_system = 3
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = (0o100755 if path.startswith("server/") else 0o100644) << 16
+            info.external_attr = (0o100755 if path.startswith(f"{place}/") else 0o100644) << 16
             archive.writestr(info, data)
 
 
@@ -43,7 +46,11 @@ def main(args):
         print(__doc__, file=sys.stderr)
         return 2
     name, program, notices, out = args
-    pack(ROOT / "servers" / name, pathlib.Path(program), pathlib.Path(notices), pathlib.Path(out))
+    folders = [ROOT / kind / name for kind in ("servers", "drivers")]
+    source = next((folder for folder in folders if folder.is_dir()), None)
+    if source is None:
+        raise SystemExit(f"nothing here is called {name}")
+    pack(source, pathlib.Path(program), pathlib.Path(notices), pathlib.Path(out))
     return 0
 
 

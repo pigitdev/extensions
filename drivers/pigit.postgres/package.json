@@ -1,0 +1,15 @@
+{
+  "publisher": "pigit",
+  "name": "postgres",
+  "displayName": "PostgreSQL",
+  "version": "0.1.0",
+  "description": "PostgreSQL databases in PiGit: run SQL and look through schemas and tables.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pigitdev/extensions"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "publisher": "pigit",
+  "name": "run-ctest",
+  "displayName": "CTest Run provider",
+  "version": "1.0.0",
+  "description": "Discover CTest project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "ctest",
+        "label": "CTest",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "ctest": [
+              "CMakeLists.txt"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs CTest project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

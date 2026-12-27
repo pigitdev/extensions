@@ -1,5 +1,7 @@
 # PiGit extensions
 
+[Run providers](docs/run-providers.md) describe project tasks and the offline defaults shipped with PiGit.
+
 The extensions PiGit has reviewed. Each entry pins one package in VS Code's
 format by its SHA-256 and says what PiGit may use from it. PiGit's
 Preferences › Extensions lists what is here and installs from it.

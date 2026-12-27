@@ -1,0 +1,43 @@
+{
+  "publisher": "pigit",
+  "name": "run-turbo",
+  "displayName": "Turbo Run provider",
+  "version": "1.0.0",
+  "description": "Discover Turbo project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "turbo-tasks",
+        "label": "Turbo",
+        "reader": {
+          "kind": "json-keys",
+          "file": "turbo.json",
+          "path": [
+            "tasks"
+          ]
+        },
+        "requires": [
+          "turbo.json"
+        ],
+        "program": "turbo",
+        "args": [
+          {
+            "literal": "run"
+          },
+          {
+            "key": true
+          }
+        ],
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Turbo project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "publisher": "pigit",
+  "name": "run-mix",
+  "displayName": "Mix Run provider",
+  "version": "1.0.0",
+  "description": "Discover Mix project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "test",
+        "label": "Mix",
+        "reader": {
+          "kind": "marker"
+        },
+        "requires": [
+          "mix.exs"
+        ],
+        "program": "mix",
+        "args": [
+          {
+            "literal": "test"
+          }
+        ],
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Mix project tasks that may write files or use the network."
+      },
+      {
+        "version": 1,
+        "id": "compile",
+        "label": "Mix",
+        "reader": {
+          "kind": "marker"
+        },
+        "requires": [
+          "mix.exs"
+        ],
+        "program": "mix",
+        "args": [
+          {
+            "literal": "compile"
+          }
+        ],
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Mix project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

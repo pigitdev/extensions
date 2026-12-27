@@ -1,0 +1,28 @@
+{
+  "publisher": "pigit",
+  "name": "run-dotnet",
+  "displayName": ".NET Run provider",
+  "version": "1.0.0",
+  "description": "Discover .NET project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "dotnet",
+        "label": ".NET",
+        "reader": {
+          "kind": "native",
+          "files": {}
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs .NET project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

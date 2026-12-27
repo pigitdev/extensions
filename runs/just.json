@@ -1,0 +1,34 @@
+{
+  "publisher": "pigit",
+  "name": "run-just",
+  "displayName": "Just Run provider",
+  "version": "1.0.0",
+  "description": "Discover Just project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "just",
+        "label": "Just",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "just": [
+              "justfile",
+              "Justfile",
+              ".justfile"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Just project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

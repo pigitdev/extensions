@@ -1,0 +1,34 @@
+{
+  "publisher": "pigit",
+  "name": "run-task",
+  "displayName": "Task Run provider",
+  "version": "1.0.0",
+  "description": "Discover Task project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "task",
+        "label": "Task",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "task": [
+              "Taskfile.yml",
+              "Taskfile.yaml",
+              "taskfile.yml"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Task project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "publisher": "pigit",
+  "name": "run-cargo",
+  "displayName": "Cargo Run provider",
+  "version": "1.0.0",
+  "description": "Discover Cargo project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "cargo",
+        "label": "Cargo",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "cargo": [
+              "Cargo.toml"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Cargo project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

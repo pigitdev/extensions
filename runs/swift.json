@@ -1,0 +1,36 @@
+{
+  "publisher": "pigit",
+  "name": "run-swift",
+  "displayName": "Swift Run provider",
+  "version": "1.0.0",
+  "description": "Discover Swift project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "test",
+        "label": "Swift",
+        "reader": {
+          "kind": "marker"
+        },
+        "requires": [
+          "Package.swift"
+        ],
+        "program": "swift",
+        "args": [
+          {
+            "literal": "test"
+          }
+        ],
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Swift project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

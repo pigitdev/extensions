@@ -1,0 +1,34 @@
+{
+  "publisher": "pigit",
+  "name": "run-make",
+  "displayName": "Make Run provider",
+  "version": "1.0.0",
+  "description": "Discover Make project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "make",
+        "label": "Make",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "make": [
+              "GNUmakefile",
+              "makefile",
+              "Makefile"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Make project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

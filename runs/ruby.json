@@ -1,0 +1,29 @@
+{
+  "publisher": "pigit",
+  "name": "run-ruby",
+  "displayName": "Ruby Run provider",
+  "version": "1.0.0",
+  "description": "Discover Ruby project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "ruby",
+        "label": "Ruby",
+        "reader": {
+          "kind": "native",
+          "files": {}
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes",
+          "project-executable"
+        ],
+        "runs": "Runs Ruby project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

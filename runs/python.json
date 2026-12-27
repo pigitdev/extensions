@@ -1,0 +1,32 @@
+{
+  "publisher": "pigit",
+  "name": "run-python",
+  "displayName": "Python Run provider",
+  "version": "1.0.0",
+  "description": "Discover Python project tasks in Run.",
+  "license": "SEE LICENSE IN LICENSE",
+  "pigit": {
+    "runDetectors": [
+      {
+        "version": 1,
+        "id": "python",
+        "label": "Python",
+        "reader": {
+          "kind": "native",
+          "files": {
+            "python": [
+              "pyproject.toml"
+            ]
+          }
+        },
+        "effects": [
+          "project-code",
+          "build",
+          "network",
+          "writes"
+        ],
+        "runs": "Runs Python project tasks that may write files or use the network."
+      }
+    ]
+  }
+}

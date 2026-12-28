@@ -1,0 +1,17 @@
+{
+  "image": "elixir:alpine",
+  "runs": [
+    {
+      "command": "mix test --seed 0",
+      "expect": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 1,
+        "names": [
+          "test totals (ShopTest)"
+        ],
+        "code": 2
+      }
+    }
+  ]
+}

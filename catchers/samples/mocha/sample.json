@@ -1,0 +1,17 @@
+{
+  "image": "node:alpine",
+  "runs": [
+    {
+      "command": "npm install --silent >/dev/null 2>&1; npx mocha",
+      "expect": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 1,
+        "names": [
+          "totals"
+        ],
+        "code": 1
+      }
+    }
+  ]
+}

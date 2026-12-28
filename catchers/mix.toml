@@ -1,0 +1,24 @@
+id = "mix"
+kind = "tests"
+begins = [["mix", "test"]]
+
+[[results]]
+says = "failed"
+line = '^ +[0-9]+\) (?<name>(test|doctest|property) .+ \(\S+\))$'
+
+[[results]]
+says = "counts"
+line = '^Result: (?<passed>[0-9]+)/[0-9]+ passed(, (?<skipped>[0-9]+) skipped)?'
+
+[[results]]
+says = "counts"
+line = '^Failed: (?<failed>[0-9]+) tests?'
+
+# before Elixir said it as above
+[[results]]
+says = "counts"
+line = '^([0-9]+ \w+, )*(?<total>[0-9]+) tests?, (?<failed>[0-9]+) failures?(, (?<skipped>[0-9]+) (skipped|excluded))?'
+
+[[results]]
+says = "counts"
+line = '^Finished in (?<took>[0-9.]+ seconds)'

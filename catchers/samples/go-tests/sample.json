@@ -1,0 +1,47 @@
+{
+  "image": "golang:alpine",
+  "runs": [
+    {
+      "command": "go test ./...",
+      "expect": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "names": [
+          "TestTotals"
+        ],
+        "groups": [
+          1,
+          1
+        ],
+        "code": 1
+      }
+    },
+    {
+      "command": "go test -v ./...",
+      "expect": {
+        "passed": 2,
+        "failed": 1,
+        "skipped": 1,
+        "names": [
+          "TestTotals"
+        ],
+        "code": 1
+      }
+    },
+    {
+      "command": "go test ./till",
+      "expect": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "names": [],
+        "groups": [
+          1,
+          0
+        ],
+        "code": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+id = "deno"
+kind = "tests"
+begins = [["deno", "test"]]
+
+[[results]]
+says = "passed"
+line = '^(?<name>\S.*) [.]{3} ok \('
+
+[[results]]
+says = "failed"
+line = '^(?<name>\S.*) [.]{3} FAILED \('
+
+[[results]]
+says = "skipped"
+line = '^\S.* [.]{3} ignored \('
+
+# it tells why at its end: "totals => ./cart_test.ts:2:6"
+[[results]]
+says = "why"
+line = '^(?<name>\S.*) => \S+:[0-9]+:[0-9]+$'
+
+[[results]]
+says = "counts"
+line = '^(ok|FAILED) \| (?<passed>[0-9]+) passed( \([^)]*\))? \| (?<failed>[0-9]+) failed( \| (?<skipped>[0-9]+) ignored)?.* \((?<took>[^)]+)\)$'

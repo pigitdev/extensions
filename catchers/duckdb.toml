@@ -15,9 +15,12 @@ flags = [
     "-ascii", "-bail", "-batch", "-box", "-column", "-csv", "-echo", "-header", "-html",
     "-interactive", "-json", "-jsonlines", "-latex", "-line", "-list", "-markdown",
     "-no-init", "-no-stdin", "-noheader", "-quote", "-readonly", "-safe", "-table", "-tabs",
-    "-unsigned",
+    "-unsigned", "-agent", "-dark-mode", "-light-mode", "-no-agent", "-unredacted",
 ]
-skips = ["-help", "-version"]
+skips = [
+    "-h", "-help", "-version", "-format", "-format-file", "-manual", "-ui", "-connect",
+    "-serve",
+]
 
 [means]
 "-separator" = "separator"

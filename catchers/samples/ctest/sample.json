@@ -1,0 +1,17 @@
+{
+  "image": "alpine:edge",
+  "runs": [
+    {
+      "command": "apk add -q cmake make >/dev/null 2>&1; cmake -S . -B build >/dev/null 2>&1; ctest --test-dir build",
+      "expect": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 1,
+        "names": [
+          "totals"
+        ],
+        "code": 8
+      }
+    }
+  ]
+}

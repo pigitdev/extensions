@@ -25,7 +25,10 @@ SETS = {
 }
 ROWS = {"psql", "tabs", "list", "drawn", "csv", "json"}
 OPTIONS = ("takes", "takes-two", "attached", "flags", "skips", "first")
-FIELDS = {"id", "kind", "name", "begins", "packaged", "style", *OPTIONS, "means", "sets", "asks",
+# What a line of a runner says, and the parts a line of counts may have.
+SAYS = {"begins", "passed", "failed", "skipped", "counts", "why", "group-passed", "group-failed"}
+COUNTS = {"passed", "failed", "errors", "skipped", "total", "took"}
+FIELDS = {"id", "kind", "name", "begins", "packaged", "results", "why", "group", "style", *OPTIONS, "means", "sets", "asks",
           "words", "rest", "rows", "always", "heads", "hears", "shell"}
 # What an agent's every command goes through. Nothing stands in front of those.
 NEVER = {"sh", "bash", "zsh", "fish", "dash", "env", "sudo", "doas", "su", "login", "pigit", "true"}
@@ -56,6 +59,24 @@ def texts(value, check=lambda _: True):
 
 def table(value):
     return isinstance(value, dict) and all(isinstance(one, str) for one in value.values())
+
+
+def check_line(told):
+    """How one line says how a test went. PiGit's patterns have no way to look ahead or back and
+    none to say a part again, so that their time grows evenly with the text."""
+    require(isinstance(told, dict) and set(told) == {"says", "line"}, "a line has `says` and `line`")
+    says, line = told["says"], told["line"]
+    require(says in SAYS, f"`says` is one of {sorted(SAYS)}")
+    require(isinstance(line, str) and 1 <= len(line.encode()) <= 256, "a line's pattern has 1 to 256 bytes")
+    plainly = re.sub(r"\\\\", "", line)
+    require(not re.search(r"\(\?(=|!|<=|<!|>|P=|\()", plainly) and not re.search(r"\\[1-9kGZ]", plainly),
+            "a pattern looks neither ahead nor back, and says no part again")
+    try:
+        parts = set(re.compile(re.sub(r"\(\?<(?=[A-Za-z_])", "(?P<", line)).groupindex)
+    except re.error as why:
+        raise Wrong(f"{line} is no pattern: {why}") from why
+    require(parts <= (COUNTS if says == "counts" else {"name"}), "a part of a line's pattern has a name nobody reads")
+    require(parts or says not in {"begins", "why", "counts"}, "a line's pattern does not hold what it says")
 
 
 def check(catcher):
@@ -103,7 +124,15 @@ def check(catcher):
     require("heads" not in catcher or option(catcher["heads"]), "`heads` is an option")
     require("heads" in catcher or not catcher.get("first"), "`first` goes with `heads`")
     require("hears" not in catcher or (kind == "carrier" and texts(catcher["hears"])), "`hears` is of a carrier")
-    require(not catcher.get("packaged") or kind == "tests", "`packaged` is of a runner of tests")
+    results = catcher.get("results", [])
+    require(not (catcher.get("packaged") or results) or kind == "tests",
+            "`packaged` and `results` are of a runner of tests")
+    require(isinstance(results, list) and len(results) <= 64, "it has at most 64 lines in `results`")
+    require(results or not {"why", "group"} & set(catcher), "`why` and `group` go with `results`")
+    require(catcher.get("why", "after") in {"after", "before"}, "`why` is after or before")
+    require("group" not in catcher or plain(catcher["group"]), "`group` is what one is called: package")
+    for told in results:
+        check_line(told)
     if kind == "shell":
         shell = catcher["shell"]
         require(isinstance(shell, dict) and set(shell) <= {"variable", "file", "files"}, "a shell has a field nobody reads")

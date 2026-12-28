@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.10)
+project(shop NONE)
+enable_testing()
+add_test(NAME adds COMMAND true)
+add_test(NAME totals COMMAND false)
+add_test(NAME later COMMAND true)
+set_tests_properties(later PROPERTIES DISABLED TRUE)

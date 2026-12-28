@@ -13,7 +13,13 @@ takes = [
     "--net-buffer-length", "--plugin-dir", "--port", "--prompt", "--protocol",
     "--select-limit", "--server-public-key-path", "--socket", "--ssl-ca", "--ssl-capath",
     "--ssl-cert", "--ssl-cipher", "--ssl-crl", "--ssl-crlpath", "--ssl-key", "--ssl-mode",
-    "--tee", "--tls-ciphersuites", "--tls-version", "--user",
+    "--tee", "--tls-ciphersuites", "--tls-version", "--user", "--init-command-add",
+    "--dns-srv-name", "--ssl-fips-mode", "--tls-kex", "--ssl-session-data",
+    "--tls-sni-servername", "--network-namespace", "--zstd-compression-level",
+    "--load-data-local-dir", "--authentication-oci-client-config-profile",
+    "--oci-config-file", "--authentication-openid-connect-client-id-token-file",
+    "--plugin-authentication-webauthn-device", "--register-factor",
+    "--quick-max-column-width", "--script-dir", "--server-arg", "--ssl-fp", "--ssl-fplist",
 ]
 # `-psecret` holds a password in the same word, and `-p` asks for one
 attached = ["-p", "-#"]
@@ -27,7 +33,16 @@ flags = [
     "--skip-column-names", "--skip-comments", "--skip-line-numbers", "--skip-pager",
     "--skip-reconnect", "--skip-ssl", "--ssl", "--ssl-verify-server-cert",
     "--skip-ssl-verify-server-cert", "--table", "--unbuffered", "--verbose", "--vertical",
-    "--xml",
+    "--xml", "--auto-vertical-output", "--binary-as-hex", "--column-type-info",
+    "--commands", "--debug", "--debug-check", "--debug-info", "--enable-cleartext-plugin",
+    "--named-commands", "--ignore-spaces", "--sigint-ignore", "--pager", "--password1",
+    "--password2", "--password3", "--reconnect", "--get-server-public-key", "--force-pqc",
+    "--use-pqc-sign", "--ssl-session-data-continue-on-failed-reuse", "--i-am-a-dummy",
+    "--wait", "--syslog", "--connect-expired-password", "--telemetry-client",
+    "--plugin-authentication-webauthn-client-preserve-privacy", "--system-command",
+    "--print-defaults", "--no-login-paths", "--abort-source-on-error",
+    "--print-query-on-error", "--progress-reports", "--sandbox", "--secure-auth",
+    "--show-query-costs",
 ]
 skips = ["-?", "-V", "--help", "--version"]
 

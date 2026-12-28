@@ -1,0 +1,41 @@
+{
+  "image": "alpine:edge",
+  "runs": [
+    {
+      "command": "apk add -q zig >/dev/null 2>&1; zig test src/root.zig",
+      "expect": {
+        "passed": 1,
+        "failed": 2,
+        "skipped": 1,
+        "names": [
+          "root.test.totals with tax",
+          "root.test.empties"
+        ],
+        "code": 1
+      }
+    },
+    {
+      "command": "apk add -q zig >/dev/null 2>&1; zig build test",
+      "expect": {
+        "passed": 1,
+        "failed": 2,
+        "skipped": 1,
+        "names": [
+          "root.test.totals with tax",
+          "root.test.empties"
+        ],
+        "code": 1
+      }
+    },
+    {
+      "command": "apk add -q zig >/dev/null 2>&1; zig test src/till.zig",
+      "expect": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "names": [],
+        "code": 0
+      }
+    }
+  ]
+}

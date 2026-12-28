@@ -1,0 +1,25 @@
+id = "mocha"
+kind = "tests"
+begins = [["mocha"]]
+packaged = true
+
+# "    1) totals" among the tests, and at the end "       totals:" over why it failed
+[[results]]
+says = "failed"
+line = '^ {4,}[0-9]+\) (?<name>.+)$'
+
+[[results]]
+says = "why"
+line = '^ {7}(?<name>\S.*):$'
+
+[[results]]
+says = "counts"
+line = '^ +(?<passed>[0-9]+) passing( \((?<took>[^)]+)\))?$'
+
+[[results]]
+says = "counts"
+line = '^ +(?<failed>[0-9]+) failing$'
+
+[[results]]
+says = "counts"
+line = '^ +(?<skipped>[0-9]+) pending$'

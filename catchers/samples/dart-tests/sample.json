@@ -1,0 +1,17 @@
+{
+  "image": "dart:stable",
+  "runs": [
+    {
+      "command": "dart pub get >/dev/null 2>&1; dart test --no-color",
+      "expect": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 1,
+        "names": [
+          "test/cart_test.dart: totals"
+        ],
+        "code": 1
+      }
+    }
+  ]
+}

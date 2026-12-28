@@ -1,0 +1,21 @@
+id = "rspec"
+kind = "tests"
+begins = [["rspec"]]
+packaged = true
+
+# "  1) Cart totals", under Failures and under Pending alike, so a line under it says which
+[[results]]
+says = "begins"
+line = '^ +[0-9]+\) (?<name>\S.*)$'
+
+[[results]]
+says = "failed"
+line = '^ +Failure/Error: '
+
+[[results]]
+says = "counts"
+line = '^(?<total>[0-9]+) examples?, (?<failed>[0-9]+) failures?(, (?<skipped>[0-9]+) pending)?'
+
+[[results]]
+says = "counts"
+line = '^Finished in (?<took>[0-9.]+ seconds)'

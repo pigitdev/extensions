@@ -1,0 +1,17 @@
+{
+  "image": "denoland/deno:alpine",
+  "runs": [
+    {
+      "command": "NO_COLOR=1 deno test cart_test.ts",
+      "expect": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 1,
+        "names": [
+          "totals"
+        ],
+        "code": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "image": "ruby:alpine",
+  "runs": [
+    {
+      "command": "bundle install --quiet >/dev/null 2>&1; bundle exec rake test 2>&1",
+      "expect": {
+        "passed": 1,
+        "failed": 2,
+        "skipped": 1,
+        "code": 1
+      }
+    }
+  ]
+}

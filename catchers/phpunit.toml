@@ -1,0 +1,19 @@
+id = "phpunit"
+kind = "tests"
+begins = [["phpunit"]]
+
+[[results]]
+says = "failed"
+line = '^[0-9]+\) (?<name>\S+::\S.*)$'
+
+[[results]]
+says = "counts"
+line = '^OK \((?<passed>[0-9]+) tests?,'
+
+[[results]]
+says = "counts"
+line = '^Tests: (?<total>[0-9]+), Assertions: [0-9]+(, Errors: (?<errors>[0-9]+))?(, Failures: (?<failed>[0-9]+))?(.*, Skipped: (?<skipped>[0-9]+))?'
+
+[[results]]
+says = "counts"
+line = '^Time: (?<took>[0-9:.]+),'

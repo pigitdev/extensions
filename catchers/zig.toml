@@ -1,0 +1,29 @@
+id = "zig"
+kind = "tests"
+begins = [["zig", "test"], ["zig", "build", "test"]]
+
+# zig test: "2/4 cart.test.totals with tax...", then what it prints, and OK, SKIP or FAIL
+[[results]]
+says = "begins"
+line = '^[0-9]+/[0-9]+ (?<name>.+?)[.]{3}'
+
+[[results]]
+says = "failed"
+line = 'FAIL [(]\w+[)]$'
+
+# zig build test: "error: 'cart.test.empties' failed:". One where all pass prints nothing.
+[[results]]
+says = "failed"
+line = "^error: '(?<name>.+)' failed"
+
+[[results]]
+says = "counts"
+line = '^(?<passed>[0-9]+) passed; (?<skipped>[0-9]+) skipped; (?<failed>[0-9]+) failed'
+
+[[results]]
+says = "counts"
+line = '^All (?<passed>[0-9]+) tests passed'
+
+[[results]]
+says = "counts"
+line = '^Build Summary: .*; (?<passed>[0-9]+)/[0-9]+ tests passed( [(]((?<skipped>[0-9]+) skipped)?(, )?((?<failed>[0-9]+) failed)?[)])?'

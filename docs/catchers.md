@@ -54,6 +54,8 @@ always = ["tuples-only"]
 | `rows` | How a database's program prints rows: `psql`, `tabs`, `list`, `drawn`, `csv` or `json`. |
 | `heads`, `first` | For a request: the option that has the heads of answers written to a file besides, and the options that count only as the first word. |
 | `hears` | The words that have a carrier pass on what it is sent. One with none always does. |
+| `results` | What the lines of a runner say of its tests. See below. |
+| `why`, `group` | `before` where a runner says why a test failed before it says that it did, and what a group of its tests is called: `package`. |
 | `packaged` | A runner a package brings, so that `npx` and the like start it. |
 | `shell` | The variable that says where the shell's start files are, the one it names, and their text. |
 
@@ -61,8 +63,37 @@ always = ["tuples-only"]
 `print` and `separator`; for a request `address`, `method`, `header`, `body`, `json`, `form`,
 `upload`, `user-agent`, `referer`, `cookie`, `account`, `answer-file` and `answer-folder`.
 
+### Results
+
+Each of `[[catchers.results]]` is a pattern, `line`, and what a line it matches `says`:
+
+| `says` | A line of it |
+|---|---|
+| `begins` | A test begins, by `name`. What is printed until the next begins is about it, and a line that says how a test went without a name is of this one. |
+| `passed`, `failed`, `skipped` | How one went, by `name` where the line has it. |
+| `counts` | How many there were: `passed`, `failed`, `errors`, `skipped`, or `total` in place of those that passed, and how long it `took`. Several add up, and count over the lines above. |
+| `why` | Why the test of that `name` failed is told from here on, where the runner does that in a place of its own. |
+| `group-passed`, `group-failed` | A package or a file of tests, where the runner says no more of those that passed. |
+
+A part of a pattern is written `(?<name>…)`. A pattern looks neither ahead nor back and says no part
+again: its time grows evenly with the text. It has at most 256 bytes, and a runner 64 of them.
+
+Take them from what the real program prints of one test that passes, one that fails and one that is
+skipped, and of a run where all pass. `zig build test` prints nothing then, `go test` names only its
+packages, and Bun says why before the test: none of that is in a manual.
+
 `tools/registry.py` refuses one that is not as it must be. It and PiGit read the same examples,
 [`contracts/v1/catchers.json`](../contracts/v1/catchers.json).
+
+## When a program changes
+
+Once a week `tools/catcher_watch.py` runs the newest version of each program in a container. It
+holds the options its help lists against its catcher, and gives each runner of tests the project in
+`catchers/samples/<id>`: one test that passes, one that fails, one that is skipped. What differs
+opens an issue. By hand, with docker: `python3 tools/catcher_watch.py curl go-tests`.
+
+A runner with `results` has a sample. A database's program or one that asks servers is named in
+`HELP` of that file.
 
 ## What a review looks for
 

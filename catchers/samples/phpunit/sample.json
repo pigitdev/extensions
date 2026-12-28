@@ -1,0 +1,27 @@
+{
+  "image": "composer:latest",
+  "runs": [
+    {
+      "command": "wget -q https://phar.phpunit.de/phpunit.phar && php phpunit.phar --do-not-cache-result tests",
+      "expect": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 1,
+        "names": [
+          "CartTest::testTotals"
+        ],
+        "code": 1
+      }
+    },
+    {
+      "command": "wget -q https://phar.phpunit.de/phpunit.phar && php phpunit.phar --do-not-cache-result --filter testAdds tests",
+      "expect": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "names": [],
+        "code": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+id = "go-tests"
+kind = "tests"
+begins = [["go", "test"]]
+takes = ["-C"]
+# without -v it says no test that passed, and only that its package did
+group = "package"
+
+[[results]]
+says = "begins"
+line = '^=== RUN +(?<name>\S+)'
+
+[[results]]
+says = "passed"
+line = '^--- PASS: (?<name>\S+)'
+
+[[results]]
+says = "failed"
+line = '^--- FAIL: (?<name>\S+)'
+
+[[results]]
+says = "skipped"
+line = '^--- SKIP: \S+'
+
+[[results]]
+says = "group-passed"
+line = '^ok\s+\S+'
+
+[[results]]
+says = "group-failed"
+line = '^FAIL\s+\S+'

@@ -1,0 +1,16 @@
+id = "dart-tests"
+kind = "tests"
+begins = [["dart", "test"]]
+
+[[results]]
+says = "begins"
+line = '^[0-9:]+ \+[0-9]+.*?: (?<name>.+)$'
+
+[[results]]
+says = "failed"
+line = '^[0-9:]+ \+[0-9]+.*?: (?<name>.+) \[E\]$'
+
+# "00:00 +1 ~1 -1: Some tests failed.", with none of what is none
+[[results]]
+says = "counts"
+line = '^(?<took>[0-9:]+) \+(?<passed>[0-9]+)( ~(?<skipped>[0-9]+))?( -(?<failed>[0-9]+))?: (Some tests failed[.]|All tests passed!)$'

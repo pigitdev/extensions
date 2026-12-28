@@ -21,6 +21,7 @@ jobs:
       - run: python3 tools/test_registry.py
       - run: python3 tools/test_run_providers.py
       - run: python3 tools/test_catchers.py
+      - run: python3 tools/test_catcher_watch.py
       - run: python3 tools/test_languages.py
       - run: python3 tools/test_servers.py
       - run: python3 tools/test_codex_commands.py

@@ -1,0 +1,17 @@
+{
+  "image": "ruby:alpine",
+  "runs": [
+    {
+      "command": "bundle install --quiet >/dev/null 2>&1; bundle exec rspec",
+      "expect": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 1,
+        "names": [
+          "Cart totals"
+        ],
+        "code": 1
+      }
+    }
+  ]
+}

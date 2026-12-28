@@ -1,0 +1,17 @@
+{
+  "image": "oven/bun:alpine",
+  "runs": [
+    {
+      "command": "NO_COLOR=1 bun test",
+      "expect": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 1,
+        "names": [
+          "totals"
+        ],
+        "code": 1
+      }
+    }
+  ]
+}

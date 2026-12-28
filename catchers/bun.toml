@@ -1,0 +1,21 @@
+id = "bun"
+kind = "tests"
+begins = [["bun", "test"]]
+# what a test prints comes before how it went
+why = "before"
+
+[[results]]
+says = "passed"
+line = '^\(pass\) (?<name>.+?)( \[[0-9.]+m?s\])?$'
+
+[[results]]
+says = "failed"
+line = '^\(fail\) (?<name>.+?)( \[[0-9.]+m?s\])?$'
+
+[[results]]
+says = "skipped"
+line = '^\((skip|todo)\) .+'
+
+[[results]]
+says = "counts"
+line = '^Ran [0-9]+ tests? across [0-9]+ files?[.] \[(?<took>[^\]]+)\]'

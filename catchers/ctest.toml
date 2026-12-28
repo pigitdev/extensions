@@ -1,0 +1,19 @@
+id = "ctest"
+kind = "tests"
+begins = [["ctest"]]
+
+[[results]]
+says = "passed"
+line = '^ *[0-9]+/[0-9]+ Test +#[0-9]+: (?<name>.+?) [.]+ +Passed'
+
+[[results]]
+says = "failed"
+line = '^ *[0-9]+/[0-9]+ Test +#[0-9]+: (?<name>.+?) [.]+[*]{3}(Failed|Timeout|Exception)'
+
+[[results]]
+says = "skipped"
+line = '^ *[0-9]+/[0-9]+ Test +#[0-9]+: .+? [.]+[*]{3}(Not Run|Skipped)'
+
+[[results]]
+says = "counts"
+line = '^Total Test time \(real\) = +(?<took>[0-9.]+ sec)'

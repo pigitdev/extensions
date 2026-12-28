@@ -38,6 +38,7 @@ takes = [
     "--trace-ascii", "--trace-config", "--unix-socket", "-T", "--upload-file",
     "--upload-flags", "--url", "--url-query", "-u", "--user", "-A", "--user-agent",
     "--variable", "--vlan-priority", "-w", "--write-out", "--proxy-ssl-sessions",
+    "--knownhosts", "--parallel-max-host",
 ]
 flags = [
     "--anyauth", "-a", "--append", "--basic", "--ca-native", "--cert-status",
@@ -68,7 +69,7 @@ flags = [
     "--suppress-connect-headers", "--tcp-fastopen", "--tcp-nodelay", "--tftp-no-options",
     "--tls-earlydata", "-1", "--tlsv1", "--tlsv1.0", "--tlsv1.1", "--tlsv1.2", "--tlsv1.3",
     "--tr-encoding", "--trace-ids", "--trace-time", "-B", "--use-ascii", "-v", "--verbose",
-    "--xattr", "--include",
+    "--xattr", "--include", "--follow", "--out-null", "--proxy-http3",
 ]
 skips = ["-h", "--help", "-V", "--version", "-M", "--manual"]
 

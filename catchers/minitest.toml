@@ -1,0 +1,17 @@
+id = "minitest"
+kind = "tests"
+begins = [["rake", "test"], ["rails", "test"]]
+packaged = true
+
+# "  1) Failure:", and on the next line the test and where it is
+[[results]]
+says = "failed"
+line = '^(?<name>[A-Z]\S*#\S+?)( \[.+\])?:$'
+
+[[results]]
+says = "counts"
+line = '^(?<total>[0-9]+) runs?, [0-9]+ assertions?, (?<failed>[0-9]+) failures?, (?<errors>[0-9]+) errors?, (?<skipped>[0-9]+) skips?'
+
+[[results]]
+says = "counts"
+line = '^Finished in (?<took>[0-9.]+s),'

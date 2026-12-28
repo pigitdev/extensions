@@ -3,6 +3,7 @@
 
     registry.py check              read every entry and validate local packages
     registry.py runs <folder>      stage Run providers and release pins offline
+    registry.py catchers           check the catchers of programs without an extension
     registry.py build <folder>     fetch every package, hold it against its
                                    entry, and write <folder>/index.json and
                                    <folder>/icons/<id>.png
@@ -54,6 +55,10 @@ MAX_WORDS = 32
 # place, over its standard streams, in the format of docs/database-drivers.md.
 DRIVER = "database-driver"
 DRIVER_KEYS = {"id", "name", "program", "format"}
+# How PiGit reads what an agent runs of a program, as the entry's own `[[catchers]]` say it
+# (docs/catchers.md), and the leave for one of a shell to bring its start files.
+CATCHERS = "catchers"
+SHELLS = "shell-start"
 # The platforms a package may be pinned for. `any` is one package for all.
 PLATFORMS = {
     "any",
@@ -88,7 +93,7 @@ def read_entry(path):
     """One entry, checked as far as its own text goes."""
     with open(path, "rb") as file:
         entry = tomllib.load(file)
-    unknown = set(entry) - {"id", "version", "summary", "uses", "package", "server", "driver"}
+    unknown = set(entry) - {"id", "version", "summary", "uses", "package", "server", "driver", "catchers"}
     if unknown:
         raise Refused(f"it has keys the registry does not read: {sorted(unknown)}")
     ident = entry.get("id")
@@ -107,7 +112,7 @@ def read_entry(path):
     uses = entry.get("uses")
     if not isinstance(uses, list) or not uses or len(set(uses)) != len(uses):
         raise Refused("`uses` lists what PiGit may use, each once")
-    known = set(USES) | {SERVER, DRIVER}
+    known = set(USES) | {SERVER, DRIVER, CATCHERS, SHELLS}
     if not set(uses) <= known:
         raise Refused(f"`uses` may hold {sorted(known)}")
     if "run-detectors" in uses and (publisher == "personal" or ident.startswith("pigit.run-")):
@@ -120,6 +125,19 @@ def read_entry(path):
         raise Refused(f"`[driver]` and `{DRIVER}` in `uses` go together")
     if "driver" in entry:
         entry["driver"] = read_driver(entry["driver"])
+    if (CATCHERS in entry) != (CATCHERS in uses):
+        raise Refused(f"`[[catchers]]` and `{CATCHERS}` in `uses` go together")
+    if CATCHERS in entry:
+        import catchers
+        try:
+            catchers.read(entry[CATCHERS])
+        except catchers.Wrong as why:
+            raise Refused(f"catchers: {why}") from why
+    has_shell = any(one["kind"] == "shell" for one in entry.get(CATCHERS, []))
+    if has_shell != (SHELLS in uses):
+        raise Refused(f"a shell among the catchers and `{SHELLS}` in `uses` go together")
+    if has_shell and set(uses) != {CATCHERS, SHELLS}:
+        raise Refused("an entry that brings a shell's start files brings nothing but catchers")
     packages = entry.get("package")
     if not isinstance(packages, dict) or not packages:
         raise Refused("it pins no package")
@@ -733,11 +751,14 @@ def read_package(entry, data, platform):
         "summary": entry["summary"],
         "licence": licence.strip(),
         "repository": repository if isinstance(repository, str) else None,
-        "uses": entry["uses"],
+        # a PiGit that knows no catchers passes over an entry with a use it does not know, and
+        # it is to keep the driver: `catchers` below says it where there is another use
+        "uses": [use for use in entry["uses"] if use != CATCHERS or set(entry["uses"]) <= {CATCHERS, SHELLS}],
         "brings": brings,
         "leftOut": left_out,
         **({"server": server} if server is not None else {}),
         **({"driver": driver} if driver is not None else {}),
+        **({"catchers": entry[CATCHERS]} if CATCHERS in entry else {}),
     }, icon
 
 
@@ -780,9 +801,34 @@ def build(out):
             failed = True
     import run_providers
     listed.extend(run_providers.build(read_package, {e["id"] for e in found}, out))
+    failed = build_catchers(found, listed, out) or failed
     index = {"format": 1, "extensions": listed}
     (out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return failed or check_languages(found, out)
+
+
+def build_catchers(found, listed=None, out=None):
+    """Adds the extension that holds the catchers of programs without one, and holds those of
+    every entry against it: one program is told of once."""
+    import catchers
+    try:
+        row = catchers.build(read_package, {e["id"] for e in found}, out)
+    except (catchers.Wrong, Refused, tomllib.TOMLDecodeError, OSError, KeyError) as why:
+        print(f"catchers: {why}", file=sys.stderr)
+        return True
+    if listed is not None:
+        listed.append(row)
+    # an extension of the program's own takes the place of the one here, so both may tell of it;
+    # two extensions may not
+    seen, failed = {}, False
+    for entry in found:
+        for catcher in entry.get(CATCHERS, []):
+            for key in catchers.about(catcher):
+                other = seen.setdefault(key, entry["id"])
+                if other != entry["id"]:
+                    print(f"{entry['id']}: {other} tells of {key[1]} as well", file=sys.stderr)
+                    failed = True
+    return failed
 
 
 def check_languages(found, out=None):
@@ -803,10 +849,14 @@ def main(args):
             return 1
         run_providers.build(read_package, {e["id"] for e in found}, pathlib.Path(args[1]))
         return 0
+    if args == ["catchers"]:
+        found, failed = entries()
+        return 1 if build_catchers(found) or failed else 0
     if args == ["check"]:
         found, failed = entries()
         import run_providers
         run_providers.build(read_package, {e["id"] for e in found})
+        failed = build_catchers(found) or failed
         print(f"{len(found)} entries read")
         return 1 if failed or check_languages(found) else 0
     if len(args) == 2 and args[0] == "build":

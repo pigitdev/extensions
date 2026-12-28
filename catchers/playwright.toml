@@ -1,0 +1,5 @@
+id = "playwright"
+kind = "tests"
+name = "playwright"
+begins = [["playwright", "test"]]
+packaged = true

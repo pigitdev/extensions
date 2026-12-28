@@ -1,0 +1,4 @@
+# a package's own test script
+id = "package-tests"
+kind = "tests"
+begins = [["npm", "test"], ["pnpm", "test"], ["yarn", "test"]]

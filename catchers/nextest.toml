@@ -1,0 +1,5 @@
+id = "nextest"
+kind = "tests"
+name = "cargo nextest"
+begins = [["cargo", "nextest", "run"], ["cargo", "nextest", "r"]]
+takes = ["--config", "--color", "-Z", "-C", "--manifest-path", "--profile", "-P", "--config-file"]

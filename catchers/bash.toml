@@ -1,0 +1,24 @@
+# bash reads the file BASH_ENV names before a command or a script
+id = "bash"
+kind = "shell"
+
+[shell]
+variable = "BASH_ENV"
+file = "bash"
+
+[shell.files]
+"bash" = '''
+# PiGit's, for the shells of an agent it started: bash reads it before a command or a script.
+if [ -r "${PIGIT_BASH_ENV-}" ]; then . "$PIGIT_BASH_ENV"; fi
+. "${BASH_SOURCE[0]%/*}/first"
+'''
+"first" = '''
+# PiGit's folder first on PATH, once.
+_pigit=":$PATH:"
+while case $_pigit in *":$PIGIT_FRONT:"*) ;; *) false ;; esac; do
+  _pigit="${_pigit%%":$PIGIT_FRONT:"*}:${_pigit#*":$PIGIT_FRONT:"}"
+done
+_pigit=${_pigit#:}
+export PATH="$PIGIT_FRONT:${_pigit%:}"
+unset _pigit
+'''

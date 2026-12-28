@@ -1,0 +1,4 @@
+id = "kubectl"
+kind = "carrier"
+begins = [["kubectl"]]
+hears = ["-i", "--stdin"]

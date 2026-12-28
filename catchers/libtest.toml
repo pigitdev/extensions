@@ -1,0 +1,6 @@
+id = "libtest"
+kind = "tests"
+name = "cargo test"
+begins = [["cargo", "test"], ["cargo", "t"]]
+# what may stand before the word that says what to do
+takes = ["--config", "--color", "-Z", "-C", "--manifest-path"]

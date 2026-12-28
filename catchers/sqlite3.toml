@@ -1,0 +1,32 @@
+id = "sqlite3"
+kind = "database"
+begins = [["sqlite3"]]
+rows = "list"
+style = "words"
+words = ["database"]
+rest = "statement"
+takes = [
+    "-cmd", "-cmdline-edit", "-escape", "-heap", "-init", "-maxsize", "-mmap", "-newline",
+    "-nonce", "-nullvalue", "-screenwidth", "-separator", "-vfs",
+]
+takes-two = ["-lookaside", "-pagecache"]
+flags = [
+    "-append", "-ascii", "-bail", "-batch", "-box", "-column", "-csv", "-deserialize",
+    "-echo", "-header", "-html", "-ifexists", "-interactive", "-json", "-line", "-list",
+    "-markdown", "-memtrace", "-no-rowid-in-view", "-nofollow", "-noheader", "-noinit",
+    "-pcachetrace", "-quote", "-readonly", "-safe", "-stats", "-table", "-tabs",
+    "-unsafe-testing", "-utf8", "-vfstrace", "-zip",
+]
+skips = ["-help", "-version"]
+
+[means]
+"-separator" = "separator"
+
+[sets]
+"-csv" = "csv"
+"-json" = "json"
+"-table" = "table"
+"-box" = "box"
+"-markdown" = "markdown"
+"-column" = "column"
+"-header" = "header"

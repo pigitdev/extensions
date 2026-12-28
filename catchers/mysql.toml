@@ -1,0 +1,44 @@
+# mariadb is the same program by another name
+id = "mysql"
+kind = "database"
+begins = [["mysql"], ["mariadb"]]
+rows = "tabs"
+words = ["database"]
+takes = [
+    "-e", "-D", "-h", "-P", "-u", "-S", "--bind-address", "--character-sets-dir",
+    "--compression-algorithms", "--connect-timeout", "--database", "--default-auth",
+    "--default-character-set", "--defaults-extra-file", "--defaults-file",
+    "--defaults-group-suffix", "--delimiter", "--execute", "--histignore", "--host",
+    "--init-command", "--login-path", "--max-allowed-packet", "--max-join-size",
+    "--net-buffer-length", "--plugin-dir", "--port", "--prompt", "--protocol",
+    "--select-limit", "--server-public-key-path", "--socket", "--ssl-ca", "--ssl-capath",
+    "--ssl-cert", "--ssl-cipher", "--ssl-crl", "--ssl-crlpath", "--ssl-key", "--ssl-mode",
+    "--tee", "--tls-ciphersuites", "--tls-version", "--user",
+]
+# `-psecret` holds a password in the same word, and `-p` asks for one
+attached = ["-p", "-#"]
+flags = [
+    "-A", "-B", "-C", "-E", "-G", "-H", "-I", "-L", "-N", "-T", "-U", "-W", "-X", "-b",
+    "-c", "-f", "-i", "-j", "-m", "-n", "-o", "-q", "-r", "-s", "-t", "-v", "-w",
+    "--auto-rehash", "--batch", "--binary-mode", "--column-names", "--comments",
+    "--compress", "--force", "--html", "--line-numbers", "--local-infile",
+    "--no-auto-rehash", "--no-beep", "--no-defaults", "--one-database", "--password",
+    "--quick", "--raw", "--safe-updates", "--show-warnings", "--silent",
+    "--skip-column-names", "--skip-comments", "--skip-line-numbers", "--skip-pager",
+    "--skip-reconnect", "--skip-ssl", "--ssl", "--ssl-verify-server-cert",
+    "--skip-ssl-verify-server-cert", "--table", "--unbuffered", "--verbose", "--vertical",
+    "--xml",
+]
+skips = ["-?", "-V", "--help", "--version"]
+
+[means]
+"-e" = "statement"
+"--execute" = "statement"
+"-D" = "database"
+"--database" = "database"
+
+[sets]
+"-t" = "table"
+"--table" = "table"
+"-N" = "tuples-only"
+"--skip-column-names" = "tuples-only"

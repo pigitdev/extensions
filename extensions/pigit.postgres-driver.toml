@@ -1,13 +1,63 @@
 id = "pigit.postgres-driver"
 version = "0.1.0"
 summary = "PostgreSQL databases: run SQL and look through schemas and tables."
-uses = ["database-driver"]
+uses = ["database-driver", "catchers"]
 
 [driver]
 id = "postgres"
 name = "PostgreSQL"
 program = "driver/postgres-driver"
 format = 1
+
+# How PiGit reads what an agent asks by the database's own program (docs/catchers.md).
+[[catchers]]
+id = "psql"
+kind = "database"
+begins = [["psql"]]
+rows = "psql"
+words = ["connection"]
+takes = [
+    "-c", "-d", "-f", "-F", "-h", "-L", "-p", "-P", "-R", "-T", "-U", "-v", "--command",
+    "--dbname", "--file", "--host", "--port", "--username", "--variable", "--set",
+    "--field-separator", "--record-separator", "--table-attr", "--pset", "--log-file",
+]
+flags = [
+    "-0", "-1", "-A", "-E", "-H", "-S", "-W", "-X", "-a", "-b", "-e", "-l", "-n", "-q",
+    "-s", "-t", "-w", "-x", "-z", "--list", "--no-psqlrc", "--single-transaction",
+    "--echo-all", "--echo-errors", "--echo-queries", "--echo-hidden", "--no-readline",
+    "--quiet", "--single-step", "--single-line", "--no-align", "--csv", "--html",
+    "--tuples-only", "--expanded", "--field-separator-zero", "--record-separator-zero",
+    "--no-password", "--password",
+]
+# it writes the rows elsewhere, or explains itself
+skips = ["-o", "--output", "-?", "-V", "--help", "--version"]
+
+[catchers.means]
+"-c" = "statement"
+"--command" = "statement"
+"-d" = "connection"
+"--dbname" = "connection"
+"-f" = "statement-file"
+"--file" = "statement-file"
+"-F" = "separator"
+"--field-separator" = "separator"
+"-P" = "print"
+"--pset" = "print"
+
+[catchers.sets]
+"-t" = "tuples-only"
+"--tuples-only" = "tuples-only"
+"-A" = "no-align"
+"--no-align" = "no-align"
+"-x" = "expanded"
+"--expanded" = "expanded"
+"--csv" = "csv"
+"-H" = "html"
+"--html" = "html"
+
+[catchers.asks]
+"-l" = "\\l"
+"--list" = "\\l"
 
 [package.linux-x64]
 url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.postgres-driver-0.1.0/pigit.postgres-driver-0.1.0@linux-x64.vsix"

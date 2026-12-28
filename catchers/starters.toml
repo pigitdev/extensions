@@ -1,0 +1,4 @@
+# what a package's own runners are started with
+id = "starters"
+kind = "starter"
+begins = [["npx"], ["bunx"], ["pnpm", "exec"], ["pnpm"], ["yarn"], ["npm", "exec"]]

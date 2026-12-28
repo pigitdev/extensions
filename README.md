@@ -238,6 +238,13 @@ such as PostgreSQL. [Database drivers](docs/database-drivers.md) has the entry, 
 driver is asked and answers, and what its review is of. `drivers/<id>/` has those that
 are built here.
 
+## Catchers
+
+An entry with `[[catchers]]` says how PiGit reads what an agent runs of a program in its shell:
+the queries of `psql`, the tests of a runner, a request of `curl`. Those of programs with no
+extension of their own are in `catchers/`. [Catchers](docs/catchers.md) has the format and what
+its review is of.
+
 ## What review means
 
 Before an entry is merged, someone has looked at the pinned package and

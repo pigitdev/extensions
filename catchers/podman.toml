@@ -1,0 +1,5 @@
+id = "podman"
+kind = "carrier"
+begins = [["podman"]]
+# compose passes on what it is sent without being told to
+hears = ["-i", "--interactive", "compose"]

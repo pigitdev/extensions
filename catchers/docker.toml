@@ -1,0 +1,5 @@
+id = "docker"
+kind = "carrier"
+begins = [["docker"]]
+# compose passes on what it is sent without being told to
+hears = ["-i", "--interactive", "compose"]

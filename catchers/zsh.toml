@@ -1,0 +1,54 @@
+# zsh finds its start files by ZDOTDIR
+id = "zsh"
+kind = "shell"
+
+[shell]
+variable = "ZDOTDIR"
+
+[shell.files]
+".zshenv" = '''
+# PiGit's, for the shells of an agent it started. Your own start files are read as zsh
+# would have read them, from where they are; then PiGit's folder is first on PATH again.
+if [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi
+if [[ -r ${ZDOTDIR:-$HOME}/.zshenv ]]; then . "${ZDOTDIR:-$HOME}/.zshenv"; fi
+# your own file may say where the others are
+export PIGIT_ZDOTDIR=${ZDOTDIR-}
+export ZDOTDIR=$PIGIT_SHELLS/zsh
+. "$PIGIT_SHELLS/zsh/first"
+'''
+".zprofile" = '''
+if [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi
+if [[ -r ${ZDOTDIR:-$HOME}/.zprofile ]]; then . "${ZDOTDIR:-$HOME}/.zprofile"; fi
+export ZDOTDIR=$PIGIT_SHELLS/zsh
+. "$PIGIT_SHELLS/zsh/first"
+'''
+".zshrc" = '''
+# the system's own file may have put the history beside this one
+if [[ ${HISTFILE-} == $PIGIT_SHELLS/zsh/* ]]; then HISTFILE=${PIGIT_ZDOTDIR:-$HOME}/${HISTFILE##*/}; fi
+if [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi
+if [[ -r ${ZDOTDIR:-$HOME}/.zshrc ]]; then . "${ZDOTDIR:-$HOME}/.zshrc"; fi
+export ZDOTDIR=$PIGIT_SHELLS/zsh
+. "$PIGIT_SHELLS/zsh/first"
+'''
+".zlogin" = '''
+if [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi
+if [[ -r ${ZDOTDIR:-$HOME}/.zlogin ]]; then . "${ZDOTDIR:-$HOME}/.zlogin"; fi
+export ZDOTDIR=$PIGIT_SHELLS/zsh
+. "$PIGIT_SHELLS/zsh/first"
+'''
+".zlogout" = '''
+if [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi
+if [[ -r ${ZDOTDIR:-$HOME}/.zlogout ]]; then . "${ZDOTDIR:-$HOME}/.zlogout"; fi
+export ZDOTDIR=$PIGIT_SHELLS/zsh
+. "$PIGIT_SHELLS/zsh/first"
+'''
+"first" = '''
+# PiGit's folder first on PATH, once.
+_pigit=":$PATH:"
+while case $_pigit in *":$PIGIT_FRONT:"*) ;; *) false ;; esac; do
+  _pigit="${_pigit%%":$PIGIT_FRONT:"*}:${_pigit#*":$PIGIT_FRONT:"}"
+done
+_pigit=${_pigit#:}
+export PATH="$PIGIT_FRONT:${_pigit%:}"
+unset _pigit
+'''

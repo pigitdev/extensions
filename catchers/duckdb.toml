@@ -1,0 +1,35 @@
+id = "duckdb"
+kind = "database"
+begins = [["duckdb"]]
+rows = "drawn"
+# it says the names of columns without being told to
+always = ["header"]
+style = "words"
+words = ["database"]
+rest = "statement"
+takes = [
+    "-cmd", "-init", "-newline", "-nullvalue", "-separator", "-storage-version", "-c", "-s",
+    "-f",
+]
+flags = [
+    "-ascii", "-bail", "-batch", "-box", "-column", "-csv", "-echo", "-header", "-html",
+    "-interactive", "-json", "-jsonlines", "-latex", "-line", "-list", "-markdown",
+    "-no-init", "-no-stdin", "-noheader", "-quote", "-readonly", "-safe", "-table", "-tabs",
+    "-unsigned",
+]
+skips = ["-help", "-version"]
+
+[means]
+"-separator" = "separator"
+"-c" = "statement"
+"-s" = "statement"
+"-f" = "statement-file"
+
+[sets]
+"-csv" = "csv"
+"-json" = "json"
+"-table" = "table"
+"-box" = "box"
+"-markdown" = "markdown"
+"-column" = "column"
+"-header" = "header"

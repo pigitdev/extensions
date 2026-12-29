@@ -53,6 +53,7 @@ always = ["tuples-only"]
 | `sets`, `asks`, `always` | What a flag tells of the rows or the request, the statement a flag stands for, and what is so without a flag. |
 | `rows` | How a database's program prints rows: `psql`, `tabs`, `list`, `drawn`, `csv` or `json`. |
 | `heads`, `first` | For a request: the option that has the heads of answers written to a file besides, and the options that count only as the first word. |
+| `exits` | For a request: what it came to by the code its program ends with, for one that no answer tells of: `7 = "refused"`. |
 | `hears` | The words that have a carrier pass on what it is sent. One with none always does. |
 | `results` | What the lines of a runner say of its tests. See below. |
 | `why`, `group` | `before` where a runner says why a test failed before it says that it did, and what a group of its tests is called: `package`. |

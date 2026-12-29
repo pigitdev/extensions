@@ -29,7 +29,7 @@ OPTIONS = ("takes", "takes-two", "attached", "flags", "skips", "first")
 SAYS = {"begins", "passed", "failed", "skipped", "counts", "why", "group-passed", "group-failed"}
 COUNTS = {"passed", "failed", "errors", "skipped", "total", "took"}
 FIELDS = {"id", "kind", "name", "begins", "packaged", "results", "why", "group", "style", *OPTIONS, "means", "sets", "asks",
-          "words", "rest", "rows", "always", "heads", "hears", "shell"}
+          "words", "rest", "rows", "always", "heads", "exits", "hears", "shell"}
 # What an agent's every command goes through. Nothing stands in front of those.
 NEVER = {"sh", "bash", "zsh", "fish", "dash", "env", "sudo", "doas", "su", "login", "pigit", "true"}
 # The variables that are not a shell's own to point somewhere else.
@@ -123,6 +123,11 @@ def check(catcher):
             "`heads` is an option of a program that asks servers")
     require("heads" not in catcher or option(catcher["heads"]), "`heads` is an option")
     require("heads" in catcher or not catcher.get("first"), "`first` goes with `heads`")
+    exits = catcher.get("exits", {})
+    require(table(exits) and (not exits or kind == "request")
+            and all(re.fullmatch(r"[1-9][0-9]{0,2}", code) and int(code) < 256 and 0 < len(words) <= 128
+                    for code, words in exits.items()),
+            "`exits` says of a request what the codes 1 to 255 mean")
     require("hears" not in catcher or (kind == "carrier" and texts(catcher["hears"])), "`hears` is of a carrier")
     results = catcher.get("results", [])
     require(not (catcher.get("packaged") or results) or kind == "tests",

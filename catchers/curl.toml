@@ -115,3 +115,15 @@ skips = ["-h", "--help", "-V", "--version", "-M", "--manual"]
 "--remote-name-all" = "answer-named"
 "-n" = "account"
 "--netrc" = "account"
+
+# what it came to where there is no answer to tell it
+[exits]
+5 = "no such proxy"
+6 = "no such host"
+7 = "refused"
+28 = "timed out"
+35 = "TLS failed"
+47 = "too many redirects"
+52 = "no answer"
+56 = "broken off"
+60 = "not trusted"

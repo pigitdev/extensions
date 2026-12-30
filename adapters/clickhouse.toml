@@ -1,0 +1,6 @@
+kind = "image"
+id = "clickhouse"
+name = "ClickHouse"
+images = ["clickhouse", "clickhouse/clickhouse-server"]
+port = 8123
+pages = [8123]

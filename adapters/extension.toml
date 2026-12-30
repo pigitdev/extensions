@@ -1,0 +1,3 @@
+version = "1.0.0"
+displayName = "Adapters"
+summary = "How PiGit reads Docker and Podman, the kinds operators add to a cluster, and what an image holds."

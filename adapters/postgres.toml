@@ -1,0 +1,14 @@
+kind = "image"
+id = "postgres"
+name = "PostgreSQL"
+images = ["postgres", "pgvector/pgvector", "postgis/postgis", "timescale/timescaledb", "supabase/postgres"]
+port = 5432
+
+[connects]
+driver = "postgres"
+user = ["POSTGRES_USER"]
+user-else = "postgres"
+password = ["POSTGRES_PASSWORD"]
+# without a database of its own it has the one of its user
+database = ["POSTGRES_DB", "POSTGRES_USER"]
+database-else = "postgres"

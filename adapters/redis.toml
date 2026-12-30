@@ -1,0 +1,5 @@
+kind = "image"
+id = "redis"
+name = "Redis"
+images = ["redis", "valkey/valkey", "redis/redis-stack-server", "eqalpha/keydb"]
+port = 6379

@@ -84,7 +84,7 @@ class Catchers(unittest.TestCase):
             package = row["packages"]["any"]
             built = (Path(folder) / "catchers/v1" / f"{package['sha256']}.vsix").read_bytes()
             self.assertEqual(len(built), package["size"])
-            with self.assertRaises(catchers.Wrong):
+            with self.assertRaises(ValueError):
                 catchers.build(registry.read_package, {catchers.OWNER})
 
     def test_two_about_one_program_are_refused(self):

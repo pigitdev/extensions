@@ -245,6 +245,12 @@ the queries of `psql`, the tests of a runner, a request of `curl`. Those of prog
 extension of their own are in `catchers/`. [Catchers](docs/catchers.md) has the format and what
 its review is of.
 
+## Adapters
+
+An entry with `[[adapters]]` says how PiGit reads what others make and change: an engine that runs
+containers, a kind of object that an operator adds to a cluster, or what an image holds. Those
+PiGit has are in `adapters/`. [Adapters](docs/adapters.md) has the format and what its review is of.
+
 ## What review means
 
 Before an entry is merged, someone has looked at the pinned package and

@@ -1,14 +1,10 @@
 """Check catchers: how PiGit reads what an agent runs of one program (docs/catchers.md)."""
-import hashlib
-import json
 from pathlib import Path
 import re
-import tomllib
 
-import run_providers
+import data_package
 
 ROOT = Path(__file__).resolve().parents[1] / "catchers"
-BASE = "https://raw.githubusercontent.com/pigitdev/extensions/index/catchers/v1"
 # The extension that holds those of programs with no extension of their own.
 OWNER = "pigit.catchers"
 
@@ -176,35 +172,9 @@ def read(catchers):
 
 def own():
     """Those of programs with no extension of their own, a file for each."""
-    found = []
-    for path in sorted(ROOT.glob("*.toml")):
-        if path.name == "extension.toml":
-            continue
-        catcher = tomllib.loads(path.read_text(encoding="utf-8"))
-        require(catcher.get("id") == path.stem, f"{path.name} is named after its id")
-        found.append(catcher)
-    return read(found)
+    return data_package.own(ROOT, read)
 
 
 def build(read_package, taken, out=None):
-    """The row of the extension that holds them. Its package holds nothing but its name: what
-    PiGit uses is in the reviewed row, as a server's and a driver's are."""
-    entry = tomllib.loads((ROOT / "extension.toml").read_text(encoding="utf-8"))
-    require(set(entry) == {"version", "displayName", "summary"}, "extension.toml has version, displayName and summary")
-    require(OWNER not in taken, f"{OWNER} is built from catchers/")
-    publisher, name = OWNER.split(".")
-    manifest = {"publisher": publisher, "name": name, "version": entry["version"], "displayName": entry["displayName"],
-                "description": entry["summary"], "license": "SEE LICENSE IN LICENSE"}
-    licence = (run_providers.ROOT / "LICENSE").read_bytes()
-    raw = (json.dumps(manifest, indent=2) + "\n").encode()
-    archive = run_providers.packed({"extension/package.json": raw, "extension/LICENSE": licence})
-    digest = hashlib.sha256(archive).hexdigest()
-    package = {"url": f"{BASE}/{digest}.vsix", "sha256": digest, "size": len(archive)}
-    made = dict(id=OWNER, version=entry["version"], summary=entry["summary"], uses=["catchers", "shell-start"],
-                package={"any": package}, catchers=own())
-    row, _ = read_package(made, archive, "any")
-    if out:
-        folder = out / "catchers/v1"
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / f"{digest}.vsix").write_bytes(archive)
-    return dict(row, packages=made["package"], icon=None)
+    """The row of the extension that holds them."""
+    return data_package.build(OWNER, ROOT, ["catchers", "shell-start"], own(), read_package, taken, out)

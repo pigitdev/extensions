@@ -1,0 +1,12 @@
+kind = "image"
+id = "mysql"
+name = "MySQL"
+images = ["mysql", "mariadb", "percona"]
+port = 3306
+
+[connects]
+driver = "mysql"
+user = ["MYSQL_USER", "MARIADB_USER"]
+user-else = "root"
+password = ["MYSQL_PASSWORD", "MARIADB_PASSWORD", "MYSQL_ROOT_PASSWORD", "MARIADB_ROOT_PASSWORD"]
+database = ["MYSQL_DATABASE", "MARIADB_DATABASE"]

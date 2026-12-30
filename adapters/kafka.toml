@@ -1,0 +1,5 @@
+kind = "image"
+id = "kafka"
+name = "Kafka"
+images = ["apache/kafka", "bitnami/kafka", "confluentinc/cp-kafka", "redpandadata/redpanda"]
+port = 9092

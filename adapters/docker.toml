@@ -1,0 +1,70 @@
+kind = "engine"
+id = "docker"
+name = "Docker"
+program = "docker"
+compose = ["compose", "--ansi", "never"]
+# it says each health check, which is a command that is run in a container
+quiet = ["exec"]
+
+[asks]
+version = ["version", "--format", "{{json .}}"]
+list = ["ps", "--all", "--quiet", "--no-trunc"]
+inspect = ["container", "inspect"]
+events = ["events", "--filter", "type=container", "--format", "{{json .}}"]
+stats = ["stats", "--no-stream", "--format", "{{json .}}"]
+images = ["image", "ls", "--format", "{{.Repository}}:{{.Tag}}\t{{.Size}}\t{{.CreatedSince}}"]
+
+[says]
+server = ["/Server"]
+version = ["/Server/Version"]
+parts = ["/Server/Components"]
+id = ["/Id"]
+name = ["/Name"]
+image = ["/Config/Image"]
+labels = ["/Config/Labels"]
+variables = ["/Config/Env"]
+entrypoint = ["/Config/Entrypoint"]
+command = ["/Config/Cmd"]
+ports = ["/NetworkSettings/Ports"]
+mounts = ["/Mounts"]
+networks = ["/NetworkSettings/Networks"]
+status = ["/State/Status"]
+health = ["/State/Health/Status"]
+checks = ["/State/Health/Log"]
+code = ["/State/ExitCode"]
+error = ["/State/Error"]
+out-of-memory = ["/State/OOMKilled"]
+restarts = ["/RestartCount"]
+policy = ["/HostConfig/RestartPolicy/Name"]
+made = ["/Created"]
+started = ["/State/StartedAt"]
+ended = ["/State/FinishedAt"]
+cpus = ["/HostConfig/NanoCpus"]
+memory = ["/HostConfig/Memory"]
+terminal = ["/Config/Tty"]
+used-by = ["/Name"]
+used-cpu = ["/CPUPerc"]
+used-memory = ["/MemUsage"]
+used-share = ["/MemPerc"]
+used-network = ["/NetIO"]
+used-disk = ["/BlockIO"]
+happened = ["/Action", "/status"]
+happened-labels = ["/Actor/Attributes"]
+happened-code = ["/Actor/Attributes/exitCode"]
+happened-at = ["/timeNano"]
+
+[stands]
+running = "runs"
+restarting = "restarts"
+paused = "paused"
+exited = "ended"
+dead = "ended"
+
+[happens]
+start = "starts"
+die = "ends"
+oom = "starves"
+pause = "pauses"
+unpause = "goes-on"
+"health_status: healthy" = "well"
+"health_status: unhealthy" = "unwell"

@@ -1,0 +1,8 @@
+kind = "resource"
+id = "flux-helm-release"
+object = "HelmRelease"
+group = "helm.toolkit.fluxcd.io"
+plural = "helmreleases"
+title = "Helm releases by Flux"
+conditions = ["Ready"]
+shows = ["/spec/chart/spec/chart"]

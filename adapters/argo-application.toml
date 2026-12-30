@@ -1,0 +1,11 @@
+kind = "resource"
+id = "argo-application"
+object = "Application"
+group = "argoproj.io"
+plural = "applications"
+title = "Argo CD applications"
+phase = ["/status/health/status"]
+well = ["Healthy"]
+coming = ["Progressing", "Suspended"]
+wrong = ["Degraded", "Missing"]
+shows = ["/status/sync/status"]

@@ -1,0 +1,6 @@
+kind = "image"
+id = "elasticsearch"
+name = "Elasticsearch"
+images = ["elasticsearch", "elasticsearch/elasticsearch", "opensearchproject/opensearch"]
+port = 9200
+pages = [9200]

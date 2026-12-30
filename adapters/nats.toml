@@ -1,0 +1,6 @@
+kind = "image"
+id = "nats"
+name = "NATS"
+images = ["nats"]
+port = 4222
+pages = [8222]

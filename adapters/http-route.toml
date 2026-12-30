@@ -1,0 +1,7 @@
+kind = "resource"
+id = "http-route"
+object = "HTTPRoute"
+group = "gateway.networking.k8s.io"
+plural = "httproutes"
+title = "HTTP routes"
+shows = ["/spec/hostnames/0"]

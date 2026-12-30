@@ -1,0 +1,11 @@
+kind = "resource"
+id = "argo-rollout"
+object = "Rollout"
+group = "argoproj.io"
+plural = "rollouts"
+title = "Rollouts"
+pods = "/spec/selector"
+phase = ["/status/phase"]
+coming = ["Progressing", "Paused"]
+wrong = ["Degraded"]
+counts = { ready = "/status/availableReplicas", wanted = "/spec/replicas", new = "/status/updatedReplicas" }

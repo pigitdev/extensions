@@ -1,0 +1,9 @@
+kind = "resource"
+id = "knative-service"
+object = "Service"
+group = "serving.knative.dev"
+plural = "services"
+title = "Knative services"
+pods = "serving.knative.dev/service"
+conditions = ["Ready"]
+shows = ["/status/url"]

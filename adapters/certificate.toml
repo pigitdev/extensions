@@ -1,0 +1,8 @@
+kind = "resource"
+id = "certificate"
+object = "Certificate"
+group = "cert-manager.io"
+plural = "certificates"
+title = "Certificates"
+conditions = ["Ready"]
+shows = ["/spec/dnsNames/0"]

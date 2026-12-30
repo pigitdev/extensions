@@ -1,0 +1,8 @@
+kind = "resource"
+id = "keda-scaled-object"
+object = "ScaledObject"
+group = "keda.sh"
+plural = "scaledobjects"
+title = "Scaled objects"
+conditions = ["Ready"]
+shows = ["/spec/scaleTargetRef/name"]

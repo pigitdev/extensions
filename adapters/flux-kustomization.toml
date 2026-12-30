@@ -1,0 +1,8 @@
+kind = "resource"
+id = "flux-kustomization"
+object = "Kustomization"
+group = "kustomize.toolkit.fluxcd.io"
+plural = "kustomizations"
+title = "Kustomizations by Flux"
+conditions = ["Ready"]
+shows = ["/spec/path"]

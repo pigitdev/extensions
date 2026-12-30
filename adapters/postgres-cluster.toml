@@ -1,0 +1,8 @@
+kind = "resource"
+id = "postgres-cluster"
+object = "Cluster"
+group = "postgresql.cnpg.io"
+plural = "clusters"
+title = "Postgres clusters"
+pods = "cnpg.io/cluster"
+counts = { ready = "/status/readyInstances", wanted = "/spec/instances" }

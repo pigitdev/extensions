@@ -1,0 +1,6 @@
+kind = "image"
+id = "rabbitmq"
+name = "RabbitMQ"
+images = ["rabbitmq"]
+port = 5672
+pages = [15672]

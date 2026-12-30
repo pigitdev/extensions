@@ -1,0 +1,5 @@
+kind = "image"
+id = "mongo"
+name = "MongoDB"
+images = ["mongo", "mongodb/mongodb-community-server"]
+port = 27017

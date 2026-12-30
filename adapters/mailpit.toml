@@ -1,0 +1,6 @@
+kind = "image"
+id = "mailpit"
+name = "Mailpit"
+images = ["axllent/mailpit"]
+port = 1025
+pages = [8025]

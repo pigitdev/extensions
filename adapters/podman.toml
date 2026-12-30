@@ -1,0 +1,36 @@
+kind = "engine"
+id = "podman"
+name = "Podman"
+program = "podman"
+known-by = ["Podman"]
+like = "docker"
+
+[asks]
+stats = ["stats", "--no-stream", "--format", "json"]
+
+[says]
+# it asks no server where it runs containers by itself
+server = ["/Server", "/Client"]
+version = ["/Server/Version", "/Client/Version"]
+# the fourth version called it otherwise
+health = ["/State/Health/Status", "/State/Healthcheck/Status"]
+checks = ["/State/Health/Log", "/State/Healthcheck/Log"]
+used-by = ["/name", "/Name"]
+used-cpu = ["/cpu_percent", "/CPUPerc"]
+used-memory = ["/mem_usage", "/MemUsage"]
+used-share = ["/mem_percent", "/MemPerc"]
+used-network = ["/net_io", "/NetIO"]
+used-disk = ["/block_io", "/BlockIO"]
+happened = ["/HealthStatus", "/Action", "/Status", "/status"]
+happened-labels = ["/Actor/Attributes", "/Attributes"]
+happened-code = ["/Actor/Attributes/exitCode", "/ContainerExitCode"]
+happened-at = ["/timeNano", "/TimeNano"]
+
+[stands]
+stopped = "ended"
+stopping = "runs"
+
+[happens]
+died = "ends"
+healthy = "well"
+unhealthy = "unwell"

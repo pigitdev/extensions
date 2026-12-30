@@ -1,0 +1,8 @@
+kind = "resource"
+id = "gateway"
+object = "Gateway"
+group = "gateway.networking.k8s.io"
+plural = "gateways"
+title = "Gateways"
+conditions = ["Programmed", "Accepted"]
+shows = ["/status/addresses/0/value"]

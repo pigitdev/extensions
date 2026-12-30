@@ -1,0 +1,6 @@
+kind = "image"
+id = "minio"
+name = "MinIO"
+images = ["minio/minio"]
+port = 9001
+pages = [9001]

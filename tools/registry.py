@@ -354,6 +354,18 @@ def fetch(url, size):
     return data
 
 
+def fetch_pinned(package):
+    """A package from its own place, or its copy where that place has it no more."""
+    import mirror
+    try:
+        return fetch(package["url"], package["size"])
+    except Refused as why:
+        try:
+            return fetch(f"{mirror.BASE}/{package['sha256']}.vsix", package["size"])
+        except Refused:
+            raise why from None
+
+
 def inside(named):
     """A path a manifest names, kept only when it stays in its folder."""
     parts = []
@@ -826,7 +838,7 @@ def read_package(entry, data, platform):
         "summary": entry["summary"],
         "licence": licence.strip(),
         "repository": repository if isinstance(repository, str) else None,
-        "uses": listed_uses(entry["uses"]),
+        "uses": entry["uses"],
         **({"needs": entry["needs"]} if entry.get("needs") else {}),
         **({"revision": entry["revision"]} if entry.get("revision") else {}),
         "brings": brings,
@@ -839,7 +851,7 @@ def read_package(entry, data, platform):
 
 
 def listed_uses(uses):
-    """The uses a row says. A PiGit passes over an entry with one it does not know, and one from before
+    """The uses a row of the first index says. A PiGit passes over an entry with one it does not know, and one from before
     there were catchers or adapters is to keep the driver: the row's own keys say those two where there
     is another use."""
     others = set(uses) - {CATCHERS, SHELLS, ADAPTERS}
@@ -867,7 +879,7 @@ def build(out):
         try:
             described = None
             for platform, package in sorted(entry["package"].items()):
-                data = fetch(package["url"], package["size"])
+                data = fetch_pinned(package)
                 one, icon = read_package(entry, data, platform)
                 # every platform's package is the same extension: what the
                 # first says of it stands for all
@@ -888,9 +900,18 @@ def build(out):
     listed.extend(run_providers.build(read_package, {e["id"] for e in found}, out))
     failed = build_data("catchers", found, listed, out) or failed
     failed = build_data("adapters", found, listed, out) or failed
-    index = {"format": 1, "extensions": listed}
+    failed = check_languages(found, out) or failed
+    import index_v2
+    import mirror
+    try:
+        index_v2.build(out, [{**row, "packages": mirror.with_copies(row["licence"], row["packages"])} for row in listed])
+    except (index_v2.Wrong, tomllib.TOMLDecodeError) as why:
+        print(f"v2: {why}", file=sys.stderr)
+        failed = True
+    # the first form, for each PiGit from before the second
+    index = {"format": 1, "extensions": [{**row, "uses": listed_uses(row["uses"])} for row in listed]}
     (out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return failed or check_languages(found, out)
+    return failed
 
 
 def build_data(kind, found, listed=None, out=None):

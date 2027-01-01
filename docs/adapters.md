@@ -115,7 +115,7 @@ database = ["POSTGRES_DB", "POSTGRES_USER"]
 | `port`, `pages` | The port it answers on, and those a browser shows something on. |
 | `connects` | For a database: the driver that connects to it, and the variables that say the user, the password and the database, of which the first that is set counts. `user-else` and `database-else` are what is so where none is. |
 
-A change of a file counts up `revision` in `extension.toml`. `tools/published.py` refuses a change
+A change of a file counts up `revision` in `extension.toml`. `tools/publish.py` refuses a change
 without it.
 
 `tools/registry.py` refuses one that is not as it must be. It and PiGit read the same examples,

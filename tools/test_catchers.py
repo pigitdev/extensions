@@ -71,7 +71,7 @@ class Catchers(unittest.TestCase):
             digest = registry.hashlib.sha256(data).hexdigest()
             read = entry(folder, uses='"database-driver", "catchers"', more=driver, digest=digest)
             row, _ = registry.read_package(read, data, "any")
-            self.assertEqual(row["uses"], ["database-driver"])
+            self.assertEqual(row["uses"], ["database-driver", "catchers"])
             self.assertEqual(row["catchers"][0]["id"], "shop")
 
     def test_those_of_programs_without_an_extension_are_one_extension_and_build_the_same(self):

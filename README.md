@@ -289,10 +289,54 @@ against its entry and writes:
   of it, and the pinned packages;
 - `icons/<id>.png`: the extension's own picture.
 
-On a push to `main` the workflow publishes that folder as the branch
-`index`. PiGit reads `index.json` from there. It fetches a package from the
-url its entry pins and installs it only when the bytes have the pinned size
-and SHA-256, so the host of a package cannot change what is installed.
+- `v2/index.json`: the same rows with all of their `uses`, what is withdrawn, where the copy of a
+  package is, the SHA-256 of the language packs' list, and `serial`, which counts up with each index
+  that differs. Its text and the signatures of that text are in one file.
+
+`index.json` is for a PiGit from before the second form, and keeps to what those read.
+
+On a push to `main` the workflow publishes that folder as the branch `index`, with `tools/publish.py`.
+It refuses an index that goes back: an older version, another package under a version that is out, or
+catchers that changed without their `revision`. A package that is listed no more stays there for twelve
+months, as an index somebody read before still leads to it. PiGit fetches a package from the url its
+entry pins and installs it only when the bytes have the pinned size and SHA-256, so the host of a
+package cannot change what is installed.
+
+Each package of another publisher whose licence lets it be passed on has a copy in the release
+[`packages`](https://github.com/pigitdev/extensions/releases/tag/packages), named by its SHA-256. PiGit
+takes it where the first place does not answer.
+
+## Withdrawing an extension
+
+A version that turns out to be harmful, or broken in a way that loses work, goes into
+[`withdrawn.toml`](withdrawn.toml) with why, in words for the person who has it. Its entry is removed or
+moves to a later version in the same change. An installed copy learns it when PiGit next reads the index:
+it says why, and starts no program, shell file or run of it again. Its colours and icons still show.
+
+A row stays there. Without it a copy that was not opened for a year would start its program again.
+
+## Signing
+
+While `contracts/v1/keys.json` names no key, the second index goes out unsigned and PiGit takes it by
+https alone. With a key there, the workflow only leaves the new index as `v2/staged.json`, and PiGit
+takes no index that none of the keys it knows has signed. So neither this repository nor its workflow can
+change by itself what a PiGit installs.
+
+The key is one person's, in a file sealed with a passphrase, away from GitHub. It is no secret of this
+repository, and nobody sends it to anyone.
+
+- **The first key:** `python3 tools/sign.py --new-key <file>`, and a second one for the day the first is
+  lost, kept in another place. Their public halves go into `contracts/v1/keys.json`, and into PiGit's
+  `crates/pigit-extensions/registry.keys.json` before the release that is to hold an index to them.
+- **Each time an index waits:** `python3 tools/sign.py --key <file>` says what it changes, asks, signs
+  and publishes it. Read the lines: they are what each PiGit will take.
+- **Another key:** add its public half beside the old one in both places and release PiGit. Until that
+  release is what people have, sign with the old key and then with `--again` and the new one: an index
+  carries both, and an older PiGit takes it by the one it knows. Then the old one is taken out.
+- **A lost key:** go on with the second one. Each release that names it takes its signatures at once.
+- **A key somebody else may have:** take it out in both places and release PiGit at once. A PiGit from
+  before still takes what that key signs, which only a newer PiGit ends. It never takes an index with a
+  lower `serial` than the last signed one it read.
 
 ## Adding or updating an extension
 

@@ -272,14 +272,23 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 
 [[package]]
+name = "pigit-driver"
+version = "0.1.0"
+dependencies = [
+ "rustls",
+ "rustls-native-certs",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "pigit-postgres-driver"
 version = "0.1.0"
 dependencies = [
  "bytes",
  "fallible-iterator",
+ "pigit-driver",
  "postgres-protocol",
- "rustls",
- "rustls-native-certs",
  "serde",
  "serde_json",
 ]

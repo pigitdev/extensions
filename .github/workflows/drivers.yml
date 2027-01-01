@@ -52,6 +52,7 @@ jobs:
         run: |
           set -eu
           cargo test --locked
+          cargo test --locked --manifest-path ../shared/Cargo.toml
           cargo build --locked --release --target "$TARGET"
           cp "target/$TARGET/release/$PROGRAM" "$GITHUB_WORKSPACE/built"
           python3 "$GITHUB_WORKSPACE/tools/crate_licences.py" Cargo.toml "$GITHUB_WORKSPACE/notices"
@@ -59,12 +60,9 @@ jobs:
         run: |
           set -eu
           file built
+          python3 "drivers/$NAME/try.py" ./built
           if test "$RUNNER_OS" = Linux; then
-            docker run -d --name throwaway -e POSTGRES_PASSWORD=throwaway -p 127.0.0.1:55439:5432 postgres:18-alpine
-            until docker exec throwaway pg_isready -q -h 127.0.0.1; do sleep 1; done
-            python3 "drivers/$NAME/try.py" ./built postgres://postgres:throwaway@127.0.0.1:55439/postgres
-          else
-            python3 "drivers/$NAME/try.py" ./built
+            python3 drivers/shared/servers.py "drivers/$NAME" ./built
           fi
       - name: Pack it
         env:

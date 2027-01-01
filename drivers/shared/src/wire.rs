@@ -176,7 +176,33 @@ pub struct Failed {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 pub struct Contents {
+    /// The schema a name without one is looked for in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub looks_in: Option<String>,
     pub schemas: Vec<Schema>,
+}
+
+impl Contents {
+    /// Puts `object` in the schema called `schema`, after those that are there.
+    pub fn put(&mut self, schema: &str, object: Object) {
+        match self.schemas.iter_mut().find(|one| one.name == schema) {
+            Some(schema) => schema.objects.push(object),
+            None => self.schemas.push(Schema {
+                name: schema.to_owned(),
+                objects: vec![object],
+            }),
+        }
+    }
+
+    /// Has the schema a name is looked for in first, and each kind of object together.
+    pub fn sort(&mut self) {
+        let first = self.looks_in.clone().unwrap_or_default();
+        let place = |one: &Schema| (one.name != first, one.name.clone());
+        self.schemas.sort_by_key(place);
+        for schema in &mut self.schemas {
+            schema.objects.sort_by_key(|object| object.kind);
+        }
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
@@ -203,6 +229,21 @@ pub struct Object {
     pub keys: Vec<Key>,
     pub references: Vec<Reference>,
     pub indexes: Vec<Index>,
+}
+
+impl Object {
+    /// One with nothing known of it but its name and kind.
+    pub fn named(name: impl Into<String>, kind: Kind) -> Self {
+        Self {
+            name: name.into(),
+            kind,
+            rows: None,
+            columns: Vec::new(),
+            keys: Vec::new(),
+            references: Vec::new(),
+            indexes: Vec::new(),
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

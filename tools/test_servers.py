@@ -34,8 +34,9 @@ class Servers(unittest.TestCase):
             self.assertEqual(entry["server"]["program"], f"server/{manifest['name']}")
 
     def test_a_drivers_package_is_what_its_source_and_its_entry_say(self):
-        for folder in DRIVERS.iterdir():
-            manifest = json.loads((folder / "package.json").read_text())
+        for made in DRIVERS.glob("*/package.json"):
+            folder = made.parent
+            manifest = json.loads(made.read_text())
             self.assertEqual(f"{manifest['publisher']}.{manifest['name']}", folder.name)
             made = tomllib.loads((folder / "Cargo.toml").read_text())
             self.assertEqual(made["package"]["version"], manifest["version"])

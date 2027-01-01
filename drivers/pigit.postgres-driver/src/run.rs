@@ -1,271 +1,152 @@
-//! The statements a person runs.
-//!
-//! What only reads is run in a transaction the server lets nothing be written in,
-//! so it is the server that says what writes, whatever a function does. The words of
-//! a statement are looked at first: a run with one that is known to write asks before
-//! anything of it is done. The others are run once a person said that they may be, in
-//! one transaction, so a run that fails or is stopped changes nothing. A text that
-//! says its own transactions, or has a statement the server runs in none, is run as
-//! it is written.
+//! PostgreSQL as a database that a run goes on: how one statement is done, and what its
+//! words say of it.
 
-use std::collections::HashMap;
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::{Duration, Instant};
+use pigit_driver::text::{byte_of, filled, first_word, place, words};
+use pigit_driver::wire::{self, Cell, Connection, Contents, Holds, Statement};
+use pigit_driver::{Cancel, Database, Error, Means, Result, Rows, Said, run};
 
-use crate::server::{Came, Column, Error, Said, Server};
-use crate::wire::{self, Cell, Cut, Done, Ended, Failed, Holds, Run, Statement, Told};
+use crate::contents;
+use crate::server::{Came, Column, Server};
 
-/// How many rows the server gives at once.
-const BATCH: usize = 500;
-/// About how many bytes of rows one statement gives before it is cut.
-const MOST_BYTES: usize = 64 * 1024 * 1024;
-/// The largest text a cell holds whole, in bytes, and how many letters of a longer
-/// one it holds.
-const MOST_TEXT: usize = 64 * 1024;
-const SHOWN: usize = 1_000;
-
-/// The server's number for "this may not be done in a transaction that only reads".
-const READ_ONLY: &str = "25006";
-/// And for "it was asked to stop".
-const CANCELED: &str = "57014";
-
-const LOST_AT_COMMIT: &str = "The connection was lost as the changes were being kept, so nobody can say whether they were. Look at the database before you run it again.";
-const UNENDED: &str = "It begins a transaction and does not end it, so nothing of that was kept. A run is by itself: select BEGIN, COMMIT and what is between them, and run it together.";
-
-pub fn run(
-    server: &mut Server,
-    ask: &Run,
-    is_read_only: bool,
-    stopped: &AtomicBool,
-    tell: &mut dyn FnMut(Told),
-) -> Ended {
-    let mut runner = Runner {
-        server,
-        ask,
-        stopped,
-        types: HashMap::new(),
-        tell,
-    };
-    if ask.may_write && !is_read_only {
-        return runner.writes();
-    }
-    // a server that lets nothing be written says that itself
-    let writes = ask.statements.iter().enumerate();
-    let writes = writes.filter(|(_, one)| is_a_write(&one.sql));
-    let writes: Vec<usize> = writes.map(|(number, _)| number).collect();
-    if !writes.is_empty() && !is_read_only {
-        return Ended::Writes(writes);
-    }
-    runner.reads(is_read_only)
-}
-
-/// How a statement was not done.
-enum Halt {
-    Said(Said),
-    Lost(String),
-}
-
-impl From<Error> for Halt {
-    fn from(error: Error) -> Self {
-        match error {
-            Error::Said(said) => Self::Said(said),
-            Error::Lost(why) => Self::Lost(why),
-        }
-    }
-}
-
-struct Runner<'a> {
-    server: &'a mut Server,
-    ask: &'a Run,
-    stopped: &'a AtomicBool,
-    /// The names of the types that came.
-    types: HashMap<u32, String>,
-    tell: &'a mut dyn FnMut(Told),
-}
-
-impl Runner<'_> {
-    fn is_stopped(&self) -> bool {
-        self.stopped.load(Ordering::SeqCst)
+impl Database for Server {
+    fn open(to: &Connection) -> Result<Self> {
+        Self::open(to)
     }
 
-    fn reads(&mut self, is_read_only: bool) -> Ended {
-        if let Err(error) = self.server.ask("BEGIN READ ONLY") {
-            return whole(error);
-        }
-        for (number, statement) in self.ask.statements.iter().enumerate() {
-            if self.is_stopped() {
-                return Ended::Stopped { kept: Vec::new() };
-            }
-            // a read is one transaction from its beginning to its end, and nothing
-            // that would end it is let through
-            if is_of_a_transaction(&statement.sql) {
-                (self.tell)(Told::Done(number, nothing()));
-                continue;
-            }
-            let halt = match self.one(number, statement) {
-                Ok(done) => {
-                    (self.tell)(Told::Done(number, done));
-                    continue;
-                }
-                Err(halt) => halt,
-            };
-            if let Halt::Said(said) = &halt
-                && said.code == READ_ONLY
-                && !is_read_only
-            {
-                return Ended::Writes(vec![number]);
-            }
-            return self.halted(number, halt, Vec::new());
-        }
-        Ended::Done
+    fn cancel(&self) -> Cancel {
+        let cancel = self.cancel();
+        Box::new(move || cancel.cancel())
     }
 
-    fn writes(&mut self) -> Ended {
-        let is_one = !self.ask.statements.iter().any(|one| stands_alone(&one.sql));
-        if is_one && let Err(error) = self.server.ask("BEGIN") {
-            return whole(error);
-        }
-        // the statements whose changes are in the database, and those that wait for
-        // the transaction they are in to end
-        let (mut kept, mut open) = (Vec::new(), Vec::new());
-        for (number, statement) in self.ask.statements.iter().enumerate() {
-            if self.is_stopped() {
-                return Ended::Stopped { kept };
-            }
-            let writes = match self.one(number, statement) {
-                Ok(done) => {
-                    (self.tell)(Told::Done(number, done));
-                    done.changed.is_some() || is_a_write(&statement.sql)
-                }
-                Err(halt) => return self.halted(number, halt, kept),
-            };
-            if writes && !is_of_a_transaction(&statement.sql) {
-                open.push(number);
-            }
-            if self.server.is_idle() {
-                if first_word(&statement.sql) == "ROLLBACK" {
-                    open.clear();
-                }
-                kept.append(&mut open);
-            }
-        }
-        if is_one {
-            return match self.server.ask("COMMIT") {
-                Ok(_) => Ended::Done,
-                Err(Error::Lost(_)) => Ended::Unknown(LOST_AT_COMMIT.into()),
-                Err(error) => whole(error),
-            };
-        }
-        if !self.server.is_idle() {
-            return Ended::Failed(Failed {
-                kept,
-                ..failed(None, UNENDED.into())
-            });
-        }
-        Ended::Done
+    fn test(&mut self) -> Result<String> {
+        self.ask("SELECT 1")?;
+        Ok(format!("PostgreSQL {}", self.version()))
     }
 
-    /// How the run ends at the statement of this number.
-    fn halted(&self, number: usize, halt: Halt, kept: Vec<usize>) -> Ended {
-        match halt {
-            Halt::Said(said) if said.code == CANCELED && self.is_stopped() => {
-                Ended::Stopped { kept }
-            }
-            Halt::Said(said) => {
-                let statement = self.ask.statements.get(number);
-                Ended::Failed(Failed {
-                    at: said
-                        .at
-                        .and_then(|at| Some(place(&statement?.sql, &statement?.blanks, at))),
-                    kept,
-                    ..failed(Some(number), said.words)
-                })
-            }
-            // one that ends its own transactions can have ended one just now
-            Halt::Lost(_) if self.ask.may_write && self.server.is_idle() => {
-                Ended::Unknown(LOST_AT_COMMIT.into())
-            }
-            Halt::Lost(why) => Ended::Failed(Failed {
-                kept,
-                ..failed(Some(number), why)
+    fn contents(&mut self) -> Result<Contents> {
+        contents::read(self)
+    }
+
+    fn begin(&mut self, reads: bool) -> Result<()> {
+        let sql = if reads { "BEGIN READ ONLY" } else { "BEGIN" };
+        self.ask(sql).map(drop)
+    }
+
+    fn commit(&mut self) -> Result<()> {
+        self.ask("COMMIT").map(drop)
+    }
+
+    fn is_idle(&mut self) -> bool {
+        Self::is_idle(self)
+    }
+
+    fn one(&mut self, statement: &Statement, rows: &mut Rows<'_>) -> Result<Option<u64>> {
+        let named = |number| format!("${number}");
+        let (sql, values) = filled(&statement.sql, &statement.blanks, named);
+        let done = self.gives(&sql, &values, rows);
+        done.map_err(|error| match error {
+            Error::Said(said) => Error::Said(Said {
+                at: said.at.map(|letter| {
+                    let at = byte_of(&sql, letter);
+                    place(&statement.sql, &statement.blanks, named, at)
+                }),
+                ..said
             }),
+            lost => lost,
+        })
+    }
+
+    fn means(said: &Said) -> Means {
+        match said.code.as_str() {
+            // "this may not be done in a transaction that only reads"
+            "25006" => Means::Writes,
+            "57014" => Means::Stopped,
+            _ => Means::Another,
         }
     }
 
-    /// Runs one statement and tells of its rows.
-    fn one(&mut self, number: usize, statement: &Statement) -> Result<Done, Halt> {
-        let began = Instant::now();
-        let (sql, values) = numbered(&statement.sql, &statement.blanks);
-        let mut columns = self.server.prepare(&sql)?;
+    /// What reads by its first word can still write, which the server says.
+    fn writes(sql: &str) -> bool {
+        const READS: [&str; 14] = [
+            "SELECT", "WITH", "TABLE", "VALUES", "SHOW", "EXPLAIN", "SET", "RESET", "DECLARE",
+            "FETCH", "MOVE", "CLOSE", "DISCARD", "EXECUTE",
+        ];
+        let word = first_word(sql);
+        // one that begins with a parenthesis is a select
+        !word.is_empty() && !READS.contains(&word.as_str()) && !Self::is_of_a_transaction(sql)
+    }
+
+    fn is_of_a_transaction(sql: &str) -> bool {
+        const WORDS: [&str; 9] = [
+            "BEGIN",
+            "START",
+            "COMMIT",
+            "END",
+            "ROLLBACK",
+            "ABORT",
+            "SAVEPOINT",
+            "RELEASE",
+            "PREPARE",
+        ];
+        WORDS.contains(&first_word(sql).as_str())
+    }
+
+    fn stands_alone(sql: &str) -> bool {
+        let words: Vec<String> = words(sql).take(6).collect();
+        let is = |at: usize, of: &[&str]| {
+            words
+                .get(at)
+                .is_some_and(|word| of.contains(&word.as_str()))
+        };
+        is(0, &["VACUUM", "REINDEX", "CLUSTER", "CALL"])
+            || is(1, &["DATABASE", "TABLESPACE", "SYSTEM", "SUBSCRIPTION"])
+            || words.iter().any(|word| word == "CONCURRENTLY")
+    }
+}
+
+impl Server {
+    /// Has the server do `sql` with `values` in its blanks.
+    fn gives(&mut self, sql: &str, values: &[&str], rows: &mut Rows<'_>) -> Result<Option<u64>> {
+        let mut columns = self.prepare(sql)?;
         if self.name_types(columns.as_deref().unwrap_or_default())? {
             // what was prepared is let go as the server is asked something else
-            columns = self.server.prepare(&sql)?;
+            columns = self.prepare(sql)?;
         }
-        self.server.bind(&values)?;
+        self.bind(values)?;
         let Some(columns) = columns else {
-            self.server.execute(0)?;
+            self.execute(0)?;
             let changed = loop {
-                if let Came::Done(changed) = self.server.next()? {
+                if let Came::Done(changed) = self.next()? {
                     break changed;
                 }
             };
-            self.server.sync()?;
-            return Ok(Done {
-                cut: None,
-                changed,
-                took: began.elapsed(),
-            });
+            self.sync()?;
+            return Ok(changed);
         };
+        rows.gives(columns.iter().map(|column| self.column(column)).collect());
         let kinds: Vec<u32> = columns.iter().map(|column| column.of).collect();
-        let (mut gave, mut bytes, mut cut, mut changed) = (0, 0, None, None);
-        let mut told = false;
-        'rows: loop {
-            // one more than is wanted says whether there are more
-            let next = (self.ask.most + 1 - gave).min(BATCH);
-            self.server
-                .execute(i32::try_from(next).unwrap_or(i32::MAX))?;
-            let mut batch = Vec::new();
-            let more = loop {
-                match self.server.next()? {
-                    Came::Row(row) if gave < self.ask.most => {
-                        let row: Vec<Cell> = row
-                            .into_iter()
-                            .zip(&kinds)
-                            .map(|(cell, of)| read(cell, *of))
-                            .collect();
-                        gave += 1;
-                        bytes += row.iter().map(size).sum::<usize>();
-                        batch.push(row);
+        let (mut wants, mut changed) = (true, None);
+        while wants {
+            let next = rows.wants().min(run::BATCH);
+            self.execute(i32::try_from(next).unwrap_or(i32::MAX))?;
+            loop {
+                match self.next()? {
+                    Came::Row(row) => {
+                        let cells = row.into_iter().zip(&kinds);
+                        wants &= rows.take(cells.map(|(cell, of)| read(cell, *of)).collect());
                     }
-                    Came::Row(_) => cut = Some(Cut::Rows),
-                    Came::More => break true,
+                    Came::More => break,
                     Came::Done(rows) => {
                         changed = rows;
-                        break false;
+                        wants = false;
+                        break;
                     }
                 }
-            };
-            if !std::mem::replace(&mut told, true) {
-                let columns = columns.iter().map(|column| self.column(column)).collect();
-                (self.tell)(Told::Gives(number, columns));
             }
-            if !batch.is_empty() {
-                (self.tell)(Told::Rows(number, batch));
-            }
-            if !more || cut.is_some() {
-                break 'rows;
-            }
-            if bytes >= MOST_BYTES {
-                cut = Some(Cut::Bytes);
-                break 'rows;
-            }
+            rows.send();
         }
-        self.server.sync()?;
-        Ok(Done {
-            cut,
-            changed,
-            took: began.elapsed(),
-        })
+        self.sync()?;
+        Ok(changed)
     }
 
     fn column(&self, column: &Column) -> wire::Column {
@@ -279,7 +160,7 @@ impl Runner<'_> {
 
     /// Asks for the names of the types of `columns` this driver does not know:
     /// whether there were any.
-    fn name_types(&mut self, columns: &[Column]) -> Result<bool, Halt> {
+    fn name_types(&mut self, columns: &[Column]) -> Result<bool> {
         let is_new = |of: &u32| name_of(*of).is_none() && !self.types.contains_key(of);
         let new: Vec<String> = columns
             .iter()
@@ -294,7 +175,7 @@ impl Runner<'_> {
             "SELECT oid, upper(format_type(oid, NULL)) FROM pg_catalog.pg_type WHERE oid IN ({})",
             new.join(", ")
         );
-        for row in self.server.ask(&sql)? {
+        for row in self.ask(&sql)? {
             if let [Some(of), Some(name)] = &row[..]
                 && let Ok(of) = of.parse()
             {
@@ -303,122 +184,6 @@ impl Runner<'_> {
         }
         Ok(true)
     }
-}
-
-fn nothing() -> Done {
-    Done {
-        cut: None,
-        changed: None,
-        took: Duration::ZERO,
-    }
-}
-
-fn failed(statement: Option<usize>, said: String) -> Failed {
-    Failed {
-        statement,
-        said,
-        at: None,
-        kept: Vec::new(),
-    }
-}
-
-/// How a run ends that no statement is at fault for.
-pub fn whole(error: Error) -> Ended {
-    Ended::Failed(failed(None, error.to_string()))
-}
-
-/// The first word of a statement, in capitals.
-fn first_word(sql: &str) -> String {
-    let letters = sql.chars().take_while(char::is_ascii_alphabetic);
-    letters.map(|letter| letter.to_ascii_uppercase()).collect()
-}
-
-fn is_of_a_transaction(sql: &str) -> bool {
-    const WORDS: [&str; 9] = [
-        "BEGIN",
-        "START",
-        "COMMIT",
-        "END",
-        "ROLLBACK",
-        "ABORT",
-        "SAVEPOINT",
-        "RELEASE",
-        "PREPARE",
-    ];
-    WORDS.contains(&first_word(sql).as_str())
-}
-
-/// Whether `sql` is known to change the database by its first word. What reads by
-/// its first word can still write, which the server says.
-fn is_a_write(sql: &str) -> bool {
-    const READS: [&str; 14] = [
-        "SELECT", "WITH", "TABLE", "VALUES", "SHOW", "EXPLAIN", "SET", "RESET", "DECLARE", "FETCH",
-        "MOVE", "CLOSE", "DISCARD", "EXECUTE",
-    ];
-    let word = first_word(sql);
-    // one that begins with a parenthesis is a select
-    !word.is_empty() && !READS.contains(&word.as_str()) && !is_of_a_transaction(sql)
-}
-
-/// Whether `sql` says itself what is one transaction, or is run in none.
-fn stands_alone(sql: &str) -> bool {
-    let words: Vec<String> = sql
-        .split(|letter: char| !letter.is_ascii_alphanumeric())
-        .filter(|word| !word.is_empty())
-        .take(6)
-        .map(str::to_ascii_uppercase)
-        .collect();
-    let is = |at: usize, of: &[&str]| {
-        words
-            .get(at)
-            .is_some_and(|word| of.contains(&word.as_str()))
-    };
-    is_of_a_transaction(sql)
-        || is(0, &["VACUUM", "REINDEX", "CLUSTER", "CALL"])
-        || is(1, &["DATABASE", "TABLESPACE", "SYSTEM", "SUBSCRIPTION"])
-        || words.iter().any(|word| word == "CONCURRENTLY")
-}
-
-/// `sql` with its blanks as the server has them, `$1` and so on, and what goes in
-/// each. One that is there twice is two of them, as each can be of its own type.
-fn numbered<'a>(sql: &str, blanks: &'a [wire::Blank]) -> (String, Vec<&'a str>) {
-    let (mut text, mut values, mut from) = (String::with_capacity(sql.len()), Vec::new(), 0);
-    for blank in blanks {
-        let Some(before) = sql.get(from..blank.from) else {
-            continue;
-        };
-        values.push(blank.value.as_str());
-        text.push_str(before);
-        text.push_str(&format!("${}", values.len()));
-        from = blank.to;
-    }
-    text.push_str(sql.get(from..).unwrap_or_default());
-    (text, values)
-}
-
-/// Where in `sql`, in bytes, the letter of this number is of the text the server was
-/// given in its place.
-fn place(sql: &str, blanks: &[wire::Blank], letter: usize) -> usize {
-    let mut left = letter.saturating_sub(1);
-    let mut from = 0;
-    let within = |from: usize, to: usize, left: usize| {
-        let part = sql.get(from..to).unwrap_or_default();
-        let place = part.char_indices().nth(left).map(|(at, _)| from + at);
-        place.ok_or(part.chars().count())
-    };
-    for (number, blank) in blanks.iter().enumerate() {
-        match within(from, blank.from, left) {
-            Ok(place) => return place,
-            Err(letters) => left -= letters,
-        }
-        let name = format!("${}", number + 1).len();
-        if left < name {
-            return blank.from;
-        }
-        left -= name;
-        from = blank.to;
-    }
-    within(from, sql.len(), left).unwrap_or(sql.len())
 }
 
 const BOOL: u32 = 16;
@@ -469,64 +234,18 @@ fn read(text: Option<String>, of: u32) -> Cell {
         return Cell::Null;
     };
     match holds(of) {
-        Holds::Integer => match text.parse() {
-            Ok(number) => Cell::Integer(number),
-            Err(_) => Cell::Number(text),
-        },
+        Holds::Integer => run::integer(text),
         Holds::Real => Cell::Number(text),
         // `\x0102`: two letters for each
         Holds::Bytes => Cell::Bytes(text.len().saturating_sub(2) as u64 / 2),
         Holds::Text if of == BOOL => Cell::Text(if text == "t" { "true" } else { "false" }.into()),
-        Holds::Text if text.len() <= MOST_TEXT => Cell::Text(text),
-        Holds::Text => {
-            let bytes = text.len() as u64;
-            Cell::Start(text.chars().take(SHOWN).collect(), bytes)
-        }
+        Holds::Text => run::text(text),
     }
-}
-
-/// About how many bytes of memory `cell` takes.
-fn size(cell: &Cell) -> usize {
-    let words = match cell {
-        Cell::Number(words) | Cell::Text(words) | Cell::Start(words, _) => words.len(),
-        Cell::Null | Cell::Integer(_) | Cell::Bytes(_) => 0,
-    };
-    size_of::<Cell>() + words
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn blank(sql: &str, name: &str, value: &str) -> wire::Blank {
-        let from = sql.find(name).unwrap();
-        wire::Blank {
-            from,
-            to: from + name.len(),
-            value: value.into(),
-        }
-    }
-
-    #[test]
-    fn blanks_are_numbered_and_a_place_after_them_is_found_again() {
-        let sql = "select 'ü', :a, name from x where b = :from and c";
-        let blanks = [blank(sql, ":a", "1"), blank(sql, ":from", "2")];
-        let (text, values) = numbered(sql, &blanks);
-        assert_eq!(text, "select 'ü', $1, name from x where b = $2 and c");
-        assert_eq!(values, ["1", "2"]);
-        let letter = |word: &str| {
-            text.chars().count()
-                - text.split(word).last().unwrap().chars().count()
-                - word.chars().count()
-                + 1
-        };
-        for word in ["name", "from x", "and c"] {
-            let at = place(sql, &blanks, letter(word));
-            assert!(sql[at..].starts_with(word), "{word} at {at}");
-        }
-        assert_eq!(place(sql, &blanks, letter("$2")), blanks[1].from);
-        assert_eq!(place(sql, &blanks, 900), sql.len());
-    }
 
     #[test]
     fn a_statement_writes_by_its_first_word_or_is_run_alone() {
@@ -535,7 +254,7 @@ mod tests {
             "CREATE TABLE a (b int)",
             "call p()",
         ] {
-            assert!(is_a_write(sql), "{sql}");
+            assert!(Server::writes(sql), "{sql}");
         }
         for sql in [
             "select 1",
@@ -543,17 +262,17 @@ mod tests {
             "with a as (select 1) table a",
             "begin",
         ] {
-            assert!(!is_a_write(sql), "{sql}");
+            assert!(!Server::writes(sql), "{sql}");
         }
         for sql in [
             "vacuum a",
             "create index concurrently i on a (b)",
             "drop database a",
-            "commit",
         ] {
-            assert!(stands_alone(sql), "{sql}");
+            assert!(Server::stands_alone(sql), "{sql}");
         }
-        assert!(!stands_alone("create table a (b int)"));
+        assert!(!Server::stands_alone("create table a (b int)"));
+        assert!(Server::is_of_a_transaction("commit"));
     }
 
     #[test]
@@ -565,10 +284,7 @@ mod tests {
         assert_eq!(read("t", BOOL), Cell::Text("true".into()));
         assert_eq!(read("\\x0102", BYTEA), Cell::Bytes(2));
         assert_eq!(super::read(None, 25), Cell::Null);
-        let long = "é".repeat(MOST_TEXT);
-        assert_eq!(
-            read(&long, 25),
-            Cell::Start("é".repeat(SHOWN), 2 * MOST_TEXT as u64)
-        );
+        let long = "é".repeat(64 * 1024);
+        assert_eq!(read(&long, 25), Cell::Start("é".repeat(1000), 128 * 1024));
     }
 }

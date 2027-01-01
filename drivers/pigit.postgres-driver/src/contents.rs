@@ -136,6 +136,7 @@ pub fn read(server: &mut Server) -> Result<Contents, Error> {
                 references: references
                     .into_iter()
                     .map(|one| Reference {
+                        name: String::new(),
                         columns: one.columns,
                         table: one.table,
                         to: one.to,

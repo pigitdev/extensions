@@ -15,6 +15,54 @@ pub fn words(sql: &str) -> impl Iterator<Item = String> {
         .map(str::to_ascii_uppercase)
 }
 
+/// `sql` without what is in its strings, its comments and its names in quotes, so that what
+/// is left are words of the language and plain names.
+pub fn bare(sql: &str) -> String {
+    let mut text = String::with_capacity(sql.len());
+    let mut rest = sql;
+    while let Some(first) = rest.chars().next() {
+        let (skip, end) = match first {
+            '\'' | '"' | '`' => (first.len_utf8(), first.to_string()),
+            '[' => (1, "]".to_owned()),
+            '-' if rest.starts_with("--") => (2, "\n".to_owned()),
+            '/' if rest.starts_with("/*") => (2, "*/".to_owned()),
+            letter => {
+                text.push(letter);
+                rest = rest.get(letter.len_utf8()..).unwrap_or_default();
+                continue;
+            }
+        };
+        text.push(' ');
+        let inside = rest.get(skip..).unwrap_or_default();
+        // a quote that is doubled ends one and begins another
+        rest = match inside.split_once(end.as_str()) {
+            Some((_, rest)) => rest,
+            None => "",
+        };
+    }
+    text
+}
+
+/// Where the word `name` is in `sql`, from the byte `from` on.
+pub fn word_at(sql: &str, from: usize, name: &str) -> Option<usize> {
+    let is_word = |letter: char| letter.is_alphanumeric() || letter == '_';
+    let rest = sql.get(from..).filter(|_| !name.is_empty())?;
+    let places = rest.match_indices(name).map(|(at, _)| from + at);
+    places.into_iter().find(|at| {
+        let before = sql.get(..*at).and_then(|sql| sql.chars().next_back());
+        let after = sql
+            .get(at + name.len()..)
+            .and_then(|sql| sql.chars().next());
+        !before.is_some_and(is_word) && !after.is_some_and(is_word)
+    })
+}
+
+/// The byte at which the line of this number of `sql` begins, from one.
+pub fn line_at(sql: &str, line: usize) -> usize {
+    let before = sql.split_inclusive('\n').take(line.saturating_sub(1));
+    before.map(str::len).sum()
+}
+
 /// `sql` with each blank as the server has it, `$1` or `?`, which `named` says of its
 /// number from one, and what goes in each. One that is there twice is two of them, as
 /// each can be of its own type.
@@ -96,6 +144,23 @@ mod tests {
             filled(sql, &blanks, |_| "?".into()).0.matches('?').count(),
             2
         );
+    }
+
+    #[test]
+    fn what_is_in_quotes_and_comments_is_no_word_of_the_language() {
+        let sql = "select 'it''s; delete' as [a drop], \"into\" -- update\nfrom a /* merge */ b";
+        let words: Vec<_> = words(&bare(sql)).collect();
+        assert_eq!(words, ["SELECT", "AS", "FROM", "A", "B"]);
+        assert_eq!(bare("select 'unended").trim(), "select");
+    }
+
+    #[test]
+    fn a_word_is_found_by_itself_and_from_a_line_on() {
+        let sql = "select renamed\nfrom named, a.named";
+        assert_eq!(word_at(sql, 0, "named"), Some(20));
+        assert_eq!(word_at(sql, 21, "named"), Some(29));
+        assert_eq!(word_at(sql, 0, "other"), None);
+        assert_eq!((line_at(sql, 1), line_at(sql, 2)), (0, 15));
     }
 
     #[test]

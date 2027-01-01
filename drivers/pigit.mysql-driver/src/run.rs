@@ -2,7 +2,7 @@
 //! what its words say of it.
 
 use mysql_common::value::Value;
-use pigit_driver::text::{filled, first_word, place, words};
+use pigit_driver::text::{filled, first_word, line_at, place, word_at, words};
 use pigit_driver::wire::{Connection, Contents, Statement};
 use pigit_driver::{Cancel, Database, Error, Means, Result, Rows, Said};
 
@@ -219,9 +219,7 @@ fn found(sql: &str, said: &Said) -> Option<usize> {
         if near.is_empty() {
             return Some(sql.trim_end().len());
         }
-        let line: usize = line.trim().parse().ok()?;
-        let lines = sql.split_inclusive('\n').take(line.saturating_sub(1));
-        let from = lines.map(str::len).sum();
+        let from = line_at(sql, line.trim().parse().ok()?);
         return Some(from + sql.get(from..)?.find(near)?);
     }
     // a column, a table or a function that is not there
@@ -232,15 +230,7 @@ fn found(sql: &str, said: &Said) -> Option<usize> {
     let quoted = said.words.split('\'').nth(1);
     let name = quoted.or_else(|| said.words.split(' ').nth(1))?;
     let name = name.rsplit('.').next().filter(|name| !name.is_empty())?;
-    let is_word = |letter: char| letter.is_alphanumeric() || letter == '_';
-    let places = sql.match_indices(name);
-    places.map(|(at, _)| at).find(|at| {
-        let before = sql.get(..*at).and_then(|sql| sql.chars().next_back());
-        let after = sql
-            .get(at + name.len()..)
-            .and_then(|sql| sql.chars().next());
-        !before.is_some_and(is_word) && !after.is_some_and(is_word)
-    })
+    word_at(sql, 0, name)
 }
 
 #[cfg(test)]

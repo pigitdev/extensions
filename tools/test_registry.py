@@ -227,6 +227,7 @@ class Entries(unittest.TestCase):
             (self.DRIVING + "port = 0\n", "driver.port"),
             (self.DRIVING + 'schemes = ["mysql://"]\n', "driver.schemes"),
             (self.DRIVING + 'dialect = "other"\n', "driver.dialect"),
+            (self.DRIVING + 'opens = "door"\n', "driver.opens"),
             (self.DRIVING.replace("database-driver", "language-server"), "go together"),
         ]:
             with self.assertRaisesRegex(registry.Refused, why):

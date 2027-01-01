@@ -244,6 +244,53 @@ impl Object {
             indexes: Vec::new(),
         }
     }
+
+    /// It has the key `name`, and `column` is the next of its columns.
+    pub fn keyed(&mut self, name: String, primary: bool, column: String) {
+        match self.keys.last_mut() {
+            Some(key) if key.name.as_ref() == Some(&name) => key.columns.push(column),
+            _ => self.keys.push(Key {
+                name: Some(name),
+                primary,
+                columns: vec![column],
+            }),
+        }
+    }
+
+    /// The same for the index `name`.
+    pub fn indexed(&mut self, name: String, unique: bool, column: String) {
+        match self.indexes.last_mut() {
+            Some(index) if index.name == name => index.columns.push(column),
+            _ => self.indexes.push(Index {
+                name,
+                unique,
+                columns: vec![column],
+            }),
+        }
+    }
+
+    /// The same for the reference `name`, whose `column` is the column `other` of the table
+    /// `to`.
+    pub fn refers(&mut self, name: String, column: String, to: String, other: String) {
+        match self.references.last_mut() {
+            Some(reference) if reference.name == name => {
+                reference.columns.push(column);
+                reference.to.push(other);
+            }
+            _ => self.references.push(Reference {
+                name,
+                columns: vec![column],
+                table: to,
+                to: vec![other],
+            }),
+        }
+    }
+}
+
+/// The words of a row of a database's own catalogue, where it has as many as are wanted.
+pub fn words<const N: usize>(row: Vec<Option<String>>) -> Option<[String; N]> {
+    let words: Option<Vec<String>> = row.into_iter().collect();
+    words?.try_into().ok()
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -261,6 +308,9 @@ pub struct Key {
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Reference {
+    /// What the database calls it, by which its columns are put together.
+    #[serde(skip)]
+    pub name: String,
     pub columns: Vec<String>,
     pub table: String,
     pub to: Vec<String>,

@@ -58,7 +58,7 @@ MAX_WORDS = 32
 DRIVER = "database-driver"
 DRIVER_KEYS = {"id", "name", "program", "format"}
 # What it may say besides of the kind of database it is for.
-DRIVER_SAYS = {"port", "schemes", "dialect"}
+DRIVER_SAYS = {"port", "schemes", "dialect", "opens"}
 # The ways of writing SQL that PiGit reads, by name. Most databases have the one that is said
 # by leaving it out.
 DIALECTS = {"mysql"}
@@ -293,6 +293,8 @@ def read_driver(driver):
         raise Refused("driver.schemes is how an address of it begins, without `://`")
     if says.get("dialect", "mysql") not in DIALECTS:
         raise Refused(f"driver.dialect is one of {sorted(DIALECTS)}, or is left out")
+    if says.get("opens", "file") != "file":
+        raise Refused("driver.opens is `file`, or is left out for a server")
     return {"id": driver["id"], "name": name.strip(), "program": program, "format": driver["format"], **says}
 
 

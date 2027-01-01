@@ -34,8 +34,9 @@ format = 1
 | `port` | Where its servers answer, which the form has until a person says another. |
 | `schemes` | How a whole address of one begins: `["mysql", "mariadb"]` for `mysql://` and `mariadb://`. |
 | `dialect` | How its SQL is written, where that is not as SQLite and PostgreSQL have it: `mysql`. |
+| `opens` | `file` for a database that is a file and no server. Its connection has no address and nobody signs in: `database` is the path, from the folder the driver is started in, or is empty. |
 
-The last three are optional. `dialect` is how PiGit takes a text apart before a driver sees it
+The last four are optional. `dialect` is how PiGit takes a text apart before a driver sees it
 and how it writes the question for a table's first rows: `mysql` has comments after `#`, a quote
 after `\`, names between backticks and the `DELIMITER` of other programs.
 
@@ -128,7 +129,8 @@ driver is that library's `Database` for one kind of server.
 `drivers/<id>/` has the source, its `package.json`, `LICENSE`, `Cargo.lock` and `try.py`,
 which speaks to the built driver as PiGit does, against a server it can write in.
 `servers.toml` lists the versions of the server that is done with, and
-`drivers/shared/servers.py drivers/<id> <program>` does it with Docker. A tag
+`drivers/shared/servers.py drivers/<id> <program>` does it with Docker. A driver without a
+server, as DuckDB's is, has no such list. A tag
 `driver-<id>-<version>` starts `.github/workflows/drivers.yml`: it builds the driver on
 each platform, tries it, packs it with the licences of all that is in it, and makes a
 release. The entry pins those packages by their hashes.

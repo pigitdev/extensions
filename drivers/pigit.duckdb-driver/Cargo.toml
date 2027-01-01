@@ -1,0 +1,24 @@
+[package]
+name = "pigit-duckdb-driver"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "DuckDB for PiGit: runs SQL on a database file or on a project's CSV and Parquet files, asked over a pipe."
+repository = "https://github.com/pigitdev/extensions"
+publish = false
+
+[[bin]]
+name = "duckdb-driver"
+path = "src/main.rs"
+
+[dependencies]
+# a time of a place is written by the name of its zone
+arrow = { version = "60", default-features = false, features = ["chrono-tz"] }
+# the whole of DuckDB is in the driver
+duckdb = { version = "1.20001", features = ["bundled", "bundled-icu", "json", "parquet"] }
+pigit-driver = { path = "../shared" }
+
+[profile.release]
+strip = true
+lto = "thin"
+panic = "unwind"

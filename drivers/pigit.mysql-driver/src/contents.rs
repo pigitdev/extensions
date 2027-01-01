@@ -5,7 +5,7 @@
 use std::collections::BTreeMap;
 
 use pigit_driver::Result;
-use pigit_driver::wire::{Contents, Field, Index, Key, Kind, Object, Reference};
+use pigit_driver::wire::{Contents, Field, Kind, Object, words};
 
 use crate::server::Server;
 
@@ -37,14 +37,6 @@ SELECT r.ROUTINE_SCHEMA, CONCAT(r.ROUTINE_NAME, '(', COALESCE((
     WHERE p.SPECIFIC_SCHEMA = r.ROUTINE_SCHEMA AND p.SPECIFIC_NAME = r.SPECIFIC_NAME
       AND p.ORDINAL_POSITION > 0), ''), ')')
 FROM information_schema.ROUTINES r WHERE r.ROUTINE_SCHEMA";
-
-type Row = Vec<Option<String>>;
-
-/// The words of a row, where it has as many as are wanted.
-fn words<const N: usize>(row: Row) -> Option<[String; N]> {
-    let words: Option<Vec<String>> = row.into_iter().collect();
-    words?.try_into().ok()
-}
 
 pub fn read(server: &mut Server) -> Result<Contents> {
     let looks_in = server.ask("SELECT DATABASE()")?;
@@ -83,34 +75,19 @@ pub fn read(server: &mut Server) -> Result<Contents> {
         {
             // what may not repeat is a key to the server, by whichever way it was made
             if repeats == "0" {
-                key(table, name, column);
+                let primary = name == "PRIMARY";
+                table.keyed(name, primary, column);
             } else {
-                index(table, name, column);
+                table.indexed(name, false, column);
             }
         }
     }
-    let mut last = None;
     for row in own(REFERENCES, "1, 2, 3, ORDINAL_POSITION")? {
-        let Some([schema, name, constraint, column, to, other]) = words(row) else {
-            continue;
-        };
-        let of = (schema, name);
-        let Some(table) = tables.get_mut(&of) else {
-            continue;
-        };
-        let this = Some((of, constraint));
-        match table.references.last_mut() {
-            Some(reference) if last == this => {
-                reference.columns.push(column);
-                reference.to.push(other);
-            }
-            _ => table.references.push(Reference {
-                columns: vec![column],
-                table: to,
-                to: vec![other],
-            }),
+        if let Some([schema, table, name, column, to, other]) = words(row)
+            && let Some(table) = tables.get_mut(&(schema, table))
+        {
+            table.refers(name, column, to, other);
         }
-        last = this;
     }
     let routines = own(ROUTINES, "1, 2")?;
 
@@ -128,26 +105,4 @@ pub fn read(server: &mut Server) -> Result<Contents> {
     }
     contents.sort();
     Ok(contents)
-}
-
-fn key(table: &mut Object, name: String, column: String) {
-    match table.keys.last_mut() {
-        Some(key) if key.name.as_ref() == Some(&name) => key.columns.push(column),
-        _ => table.keys.push(Key {
-            primary: name == "PRIMARY",
-            name: Some(name),
-            columns: vec![column],
-        }),
-    }
-}
-
-fn index(table: &mut Object, name: String, column: String) {
-    match table.indexes.last_mut() {
-        Some(index) if index.name == name => index.columns.push(column),
-        _ => table.indexes.push(Index {
-            name,
-            unique: false,
-            columns: vec![column],
-        }),
-    }
 }

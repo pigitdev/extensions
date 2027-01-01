@@ -176,7 +176,33 @@ pub struct Failed {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 pub struct Contents {
+    /// The schema a name without one is looked for in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub looks_in: Option<String>,
     pub schemas: Vec<Schema>,
+}
+
+impl Contents {
+    /// Puts `object` in the schema called `schema`, after those that are there.
+    pub fn put(&mut self, schema: &str, object: Object) {
+        match self.schemas.iter_mut().find(|one| one.name == schema) {
+            Some(schema) => schema.objects.push(object),
+            None => self.schemas.push(Schema {
+                name: schema.to_owned(),
+                objects: vec![object],
+            }),
+        }
+    }
+
+    /// Has the schema a name is looked for in first, and each kind of object together.
+    pub fn sort(&mut self) {
+        let first = self.looks_in.clone().unwrap_or_default();
+        let place = |one: &Schema| (one.name != first, one.name.clone());
+        self.schemas.sort_by_key(place);
+        for schema in &mut self.schemas {
+            schema.objects.sort_by_key(|object| object.kind);
+        }
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
@@ -205,6 +231,68 @@ pub struct Object {
     pub indexes: Vec<Index>,
 }
 
+impl Object {
+    /// One with nothing known of it but its name and kind.
+    pub fn named(name: impl Into<String>, kind: Kind) -> Self {
+        Self {
+            name: name.into(),
+            kind,
+            rows: None,
+            columns: Vec::new(),
+            keys: Vec::new(),
+            references: Vec::new(),
+            indexes: Vec::new(),
+        }
+    }
+
+    /// It has the key `name`, and `column` is the next of its columns.
+    pub fn keyed(&mut self, name: String, primary: bool, column: String) {
+        match self.keys.last_mut() {
+            Some(key) if key.name.as_ref() == Some(&name) => key.columns.push(column),
+            _ => self.keys.push(Key {
+                name: Some(name),
+                primary,
+                columns: vec![column],
+            }),
+        }
+    }
+
+    /// The same for the index `name`.
+    pub fn indexed(&mut self, name: String, unique: bool, column: String) {
+        match self.indexes.last_mut() {
+            Some(index) if index.name == name => index.columns.push(column),
+            _ => self.indexes.push(Index {
+                name,
+                unique,
+                columns: vec![column],
+            }),
+        }
+    }
+
+    /// The same for the reference `name`, whose `column` is the column `other` of the table
+    /// `to`.
+    pub fn refers(&mut self, name: String, column: String, to: String, other: String) {
+        match self.references.last_mut() {
+            Some(reference) if reference.name == name => {
+                reference.columns.push(column);
+                reference.to.push(other);
+            }
+            _ => self.references.push(Reference {
+                name,
+                columns: vec![column],
+                table: to,
+                to: vec![other],
+            }),
+        }
+    }
+}
+
+/// The words of a row of a database's own catalogue, where it has as many as are wanted.
+pub fn words<const N: usize>(row: Vec<Option<String>>) -> Option<[String; N]> {
+    let words: Option<Vec<String>> = row.into_iter().collect();
+    words?.try_into().ok()
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Field {
     pub name: String,
@@ -220,6 +308,9 @@ pub struct Key {
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Reference {
+    /// What the database calls it, by which its columns are put together.
+    #[serde(skip)]
+    pub name: String,
     pub columns: Vec<String>,
     pub table: String,
     pub to: Vec<String>,

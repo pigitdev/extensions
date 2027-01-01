@@ -2,178 +2,37 @@
 //! messages both sides send (protocol 3.0). What it gives comes as text, as the
 //! server writes it, so a type nobody thought of is shown as well.
 
-use std::fmt;
+use std::collections::HashMap;
 use std::io::{self, Read, Write};
-use std::net::{TcpStream, ToSocketAddrs};
-use std::sync::Arc;
-use std::time::Duration;
 
 use bytes::BytesMut;
 use fallible_iterator::FallibleIterator;
+use pigit_driver::error::{Result, lost};
+use pigit_driver::line::{Line, TAKES_NO_TLS, is_here};
+use pigit_driver::wire::{self, Tls};
+use pigit_driver::{Error, Said};
 use postgres_protocol::authentication::{md5_hash, sasl};
 use postgres_protocol::message::backend::{self, ErrorFields, Message};
 use postgres_protocol::message::frontend;
-use rustls::pki_types::ServerName;
 
-use crate::tls;
-use crate::wire::{self, Tls};
-
-/// How long a server is waited for to take the line.
-const PATIENCE: Duration = Duration::from_secs(10);
-
-/// Why something was not done.
-#[derive(Debug)]
-pub enum Error {
-    /// The server said so, and the connection goes on.
-    Said(Said),
-    /// There is no connection, or no more of it.
-    Lost(String),
-}
-
-/// What a server says against a statement.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Said {
-    /// Its number in PostgreSQL's list of errors (`42P01`).
-    pub code: String,
-    pub words: String,
-    /// The letter of the statement it is about, from one.
-    pub at: Option<usize>,
-}
-
-impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Said(said) => f.write_str(&said.words),
-            Self::Lost(why) => f.write_str(why),
-        }
+/// The line to the server a connection says, encrypted where it is to be.
+fn line(to: &wire::Connection) -> Result<Line> {
+    if to.host.starts_with('/') {
+        return Line::socket(&format!("{}/.s.PGSQL.{}", to.host, to.port));
     }
-}
-
-impl From<io::Error> for Error {
-    fn from(error: io::Error) -> Self {
-        use io::ErrorKind;
-        Self::Lost(match error.kind() {
-            ErrorKind::UnexpectedEof | ErrorKind::ConnectionReset | ErrorKind::BrokenPipe => {
-                "The connection to the server was lost.".into()
-            }
-            _ => format!("The connection to the server failed: {error}"),
-        })
+    let mut line = Line::open(&to.host, to.port)?;
+    if to.tls == Tls::Off {
+        return Ok(line);
     }
-}
-
-type Result<T> = std::result::Result<T, Error>;
-
-fn lost<T>(why: impl Into<String>) -> Result<T> {
-    Err(Error::Lost(why.into()))
-}
-
-/// The line to a server.
-enum Line {
-    Tcp(TcpStream),
-    Tls(Box<rustls::StreamOwned<rustls::ClientConnection, TcpStream>>),
-    #[cfg(unix)]
-    Socket(std::os::unix::net::UnixStream),
-}
-
-impl Read for Line {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        match self {
-            Self::Tcp(line) => line.read(buf),
-            Self::Tls(line) => line.read(buf),
-            #[cfg(unix)]
-            Self::Socket(line) => line.read(buf),
-        }
+    let mut asked = BytesMut::new();
+    frontend::ssl_request(&mut asked);
+    line.write_all(&asked)?;
+    let mut answer = [0];
+    line.read_exact(&mut answer)?;
+    if answer != *b"S" {
+        return lost(TAKES_NO_TLS);
     }
-}
-
-impl Write for Line {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        match self {
-            Self::Tcp(line) => line.write(buf),
-            Self::Tls(line) => line.write(buf),
-            #[cfg(unix)]
-            Self::Socket(line) => line.write(buf),
-        }
-    }
-
-    fn flush(&mut self) -> io::Result<()> {
-        match self {
-            Self::Tcp(line) => line.flush(),
-            Self::Tls(line) => line.flush(),
-            #[cfg(unix)]
-            Self::Socket(line) => line.flush(),
-        }
-    }
-}
-
-impl Line {
-    fn open(to: &wire::Connection) -> Result<Self> {
-        let at = format!("{}:{}", to.host, to.port);
-        #[cfg(unix)]
-        if to.host.starts_with('/') {
-            let path = format!("{}/.s.PGSQL.{}", to.host, to.port);
-            return match std::os::unix::net::UnixStream::connect(&path) {
-                Ok(line) => Ok(Self::Socket(line)),
-                Err(error) => lost(format!("No server answers at {path}: {error}")),
-            };
-        }
-        let places = (to.host.as_str(), to.port).to_socket_addrs();
-        let places = match places {
-            Ok(places) => places,
-            Err(_) => return lost(format!("There is no server called {}.", to.host)),
-        };
-        let mut why = None;
-        for place in places {
-            match TcpStream::connect_timeout(&place, PATIENCE) {
-                Ok(line) => {
-                    line.set_nodelay(true)?;
-                    if to.tls == Tls::Off {
-                        return Ok(Self::Tcp(line));
-                    }
-                    return Self::encrypted(line, to);
-                }
-                Err(error) => why = Some(error),
-            }
-        }
-        match why {
-            Some(error) if error.kind() == io::ErrorKind::ConnectionRefused => {
-                lost(format!("No server answers at {at}."))
-            }
-            Some(error) if error.kind() == io::ErrorKind::TimedOut => {
-                lost(format!("The server at {at} does not answer."))
-            }
-            Some(error) => lost(format!("The server at {at} cannot be reached: {error}")),
-            None => lost(format!("There is no server called {}.", to.host)),
-        }
-    }
-
-    fn encrypted(mut line: TcpStream, to: &wire::Connection) -> Result<Self> {
-        let mut asked = BytesMut::new();
-        frontend::ssl_request(&mut asked);
-        line.write_all(&asked)?;
-        let mut answer = [0];
-        line.read_exact(&mut answer)?;
-        if answer != *b"S" {
-            return lost(
-                "The server takes no encrypted connection. Set TLS to Off if you trust the network between.",
-            );
-        }
-        let name = match ServerName::try_from(to.host.clone()) {
-            Ok(name) => name,
-            Err(_) => return lost(format!("{} is no name a certificate can have.", to.host)),
-        };
-        let config = tls::config(to.tls == Tls::Verify).map_err(Error::Lost)?;
-        let session = rustls::ClientConnection::new(Arc::new(config), name)
-            .map_err(|error| Error::Lost(error.to_string()))?;
-        let mut line = rustls::StreamOwned::new(session, line);
-        // the handshake is made here, so that what is wrong with it is said as such
-        while line.conn.is_handshaking() {
-            if let Err(error) = line.conn.complete_io(&mut line.sock) {
-                return lost(tls::why(&error));
-            }
-        }
-        Ok(Self::Tls(Box::new(line)))
-    }
+    line.encrypted(&to.host, to.tls == Tls::Verify)
 }
 
 /// Ends what a connection does, from another thread.
@@ -187,7 +46,7 @@ pub struct Cancel {
 impl Cancel {
     /// Asks the server to end it. Where that cannot be asked it goes on.
     pub fn cancel(&self) {
-        let Ok(mut line) = Line::open(&self.to) else {
+        let Ok(mut line) = line(&self.to) else {
             return;
         };
         let mut asked = BytesMut::new();
@@ -224,11 +83,13 @@ pub struct Server {
     version: String,
     /// The server is in a transaction, or in one that failed.
     state: u8,
+    /// The names of the types that came and this driver does not know.
+    pub types: HashMap<u32, String>,
 }
 
 impl Server {
     pub fn open(to: &wire::Connection) -> Result<Self> {
-        let line = Line::open(to)?;
+        let line = line(to)?;
         let mut server = Self {
             line,
             received: BytesMut::new(),
@@ -240,6 +101,7 @@ impl Server {
             },
             version: String::new(),
             state: b'I',
+            types: HashMap::new(),
         };
         let about = [
             ("user", to.user.as_str()),
@@ -289,7 +151,7 @@ impl Server {
             match self.receive()? {
                 Message::AuthenticationOk => return Ok(()),
                 Message::AuthenticationCleartextPassword => {
-                    if !matches!(self.line, Line::Tls(_)) && !is_here(&to.host) {
+                    if !self.line.is_encrypted() && !is_here(&to.host) {
                         return lost(
                             "The server asks for the password in the open. Turn TLS on to send it.",
                         );
@@ -513,11 +375,6 @@ impl Server {
     }
 }
 
-/// Whether `host` is this computer.
-fn is_here(host: &str) -> bool {
-    host.starts_with('/') || matches!(host, "localhost" | "127.0.0.1" | "::1")
-}
-
 fn cells(row: &backend::DataRowBody) -> Result<Vec<Option<String>>> {
     let bytes = row.buffer();
     let cell = |range: Option<std::ops::Range<usize>>| {
@@ -547,6 +404,7 @@ fn said(fields: ErrorFields<'_>) -> Result<Said> {
         match field.type_() {
             b'C' => said.code = value,
             b'M' => said.words = value,
+            // the number of a letter, from one
             b'P' => said.at = value.parse().ok(),
             b'D' | b'H' => more.push(value),
             _ => {}

@@ -1,0 +1,24 @@
+[package]
+name = "pigit-mysql-driver"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "MySQL and MariaDB for PiGit: runs SQL and reads what is in a database, asked over a pipe."
+repository = "https://github.com/pigitdev/extensions"
+publish = false
+
+[[bin]]
+name = "mysql-driver"
+path = "src/main.rs"
+
+[dependencies]
+bytes = "1"
+# the library has a compressor, which it is not built without
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+mysql_common = { version = "0.38", default-features = false, features = ["client_ed25519"] }
+pigit-driver = { path = "../shared" }
+
+[profile.release]
+strip = true
+lto = "thin"
+panic = "unwind"

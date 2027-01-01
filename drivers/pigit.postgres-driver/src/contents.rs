@@ -5,8 +5,10 @@
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
-use crate::server::{Error, Server};
-use crate::wire::{Contents, Field, Index, Key, Kind, Object, Reference, Schema};
+use pigit_driver::Error;
+use pigit_driver::wire::{Contents, Field, Index, Key, Kind, Object, Reference};
+
+use crate::server::Server;
 
 const TABLES: &str = "
 SELECT n.nspname, c.relname, c.relkind, c.reltuples::bigint,
@@ -87,7 +89,11 @@ fn list<T: DeserializeOwned>(json: Option<String>) -> Vec<T> {
 }
 
 pub fn read(server: &mut Server) -> Result<Contents, Error> {
-    let mut contents = Contents::default();
+    let mut contents = Contents {
+        // what a person makes without saying where is there
+        looks_in: Some("public".into()),
+        ..Contents::default()
+    };
     // the two are of one moment
     server.ask("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")?;
     for row in server.ask(TABLES)? {
@@ -108,9 +114,8 @@ pub fn read(server: &mut Server) -> Result<Contents, Error> {
         let references = list::<ReadReference>(next());
         let indexes = list::<ReadIndex>(next());
         let is_table = kind == Kind::Table;
-        put(
-            &mut contents,
-            schema,
+        contents.put(
+            &schema,
             Object {
                 name,
                 kind,
@@ -131,6 +136,7 @@ pub fn read(server: &mut Server) -> Result<Contents, Error> {
                 references: references
                     .into_iter()
                     .map(|one| Reference {
+                        name: String::new(),
                         columns: one.columns,
                         table: one.table,
                         to: one.to,
@@ -149,36 +155,10 @@ pub fn read(server: &mut Server) -> Result<Contents, Error> {
     }
     for row in server.ask(FUNCTIONS)? {
         if let [Some(schema), Some(name)] = &row[..] {
-            let function = Object {
-                name: name.clone(),
-                kind: Kind::Function,
-                rows: None,
-                columns: Vec::new(),
-                keys: Vec::new(),
-                references: Vec::new(),
-                indexes: Vec::new(),
-            };
-            put(&mut contents, schema.clone(), function);
+            contents.put(schema, Object::named(name.clone(), Kind::Function));
         }
     }
     server.ask("COMMIT")?;
-    contents.schemas.sort_by(|one, other| {
-        // what a person makes without saying where is first
-        (one.name != "public", &one.name).cmp(&(other.name != "public", &other.name))
-    });
-    for schema in &mut contents.schemas {
-        schema.objects.sort_by_key(|object| object.kind);
-    }
+    contents.sort();
     Ok(contents)
-}
-
-fn put(contents: &mut Contents, schema: String, object: Object) {
-    let place = contents.schemas.iter().position(|one| one.name == schema);
-    match place.and_then(|at| contents.schemas.get_mut(at)) {
-        Some(schema) => schema.objects.push(object),
-        None => contents.schemas.push(Schema {
-            name: schema,
-            objects: vec![object],
-        }),
-    }
 }

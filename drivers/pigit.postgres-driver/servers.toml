@@ -1,0 +1,12 @@
+# The servers the driver is tried against, oldest first (drivers/shared/servers.py).
+[[server]]
+image = "postgres:14-alpine"
+port = 5432
+env = { POSTGRES_PASSWORD = "throwaway" }
+url = "postgres://postgres:throwaway@127.0.0.1:{port}/postgres"
+
+[[server]]
+image = "postgres:18-alpine"
+port = 5432
+env = { POSTGRES_PASSWORD = "throwaway" }
+url = "postgres://postgres:throwaway@127.0.0.1:{port}/postgres"

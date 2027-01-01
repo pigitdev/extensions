@@ -1,0 +1,15 @@
+# The entry as it is once the driver is released: its packages are pinned then, and it goes to
+# extensions/pigit.duckdb-driver.toml. All that PiGit knows of DuckDB is in it.
+id = "pigit.duckdb-driver"
+version = "0.1.0"
+summary = "DuckDB: run SQL on a database file, or on the CSV and Parquet files of a project."
+uses = ["database-driver"]
+
+[driver]
+id = "duckdb"
+name = "DuckDB"
+program = "driver/duckdb-driver"
+format = 1
+opens = "file"
+without-file = "the project's CSV and Parquet files"
+icon = "driver/icon.svg"

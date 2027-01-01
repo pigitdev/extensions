@@ -8,6 +8,17 @@ id = "postgres"
 name = "PostgreSQL"
 program = "driver/postgres-driver"
 format = 1
+port = 5432
+schemes = ["postgres", "postgresql"]
+file-type = "pgsql"
+
+[driver.tls]
+"sslmode=disable" = "off"
+"sslmode=allow" = "encrypt"
+"sslmode=prefer" = "encrypt"
+"sslmode=require" = "encrypt"
+"sslmode=verify-ca" = "verify"
+"sslmode=verify-full" = "verify"
 
 # How PiGit reads what an agent asks by the database's own program (docs/catchers.md).
 [[catchers]]

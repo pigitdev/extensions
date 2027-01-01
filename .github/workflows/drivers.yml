@@ -16,7 +16,7 @@ jobs:
   build:
     strategy:
       matrix:
-        name: [pigit.postgres-driver]
+        name: [pigit.postgres-driver, pigit.mysql-driver, pigit.duckdb-driver]
         of:
           - { platform: linux-x64, runner: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
           - { platform: linux-arm64, runner: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
@@ -51,7 +51,9 @@ jobs:
         working-directory: drivers/${{ matrix.name }}
         run: |
           set -eu
-          cargo test --locked
+          # in the one build there is, as DuckDB's takes long
+          cargo test --locked --release --target "$TARGET"
+          cargo test --locked --manifest-path ../shared/Cargo.toml
           cargo build --locked --release --target "$TARGET"
           cp "target/$TARGET/release/$PROGRAM" "$GITHUB_WORKSPACE/built"
           python3 "$GITHUB_WORKSPACE/tools/crate_licences.py" Cargo.toml "$GITHUB_WORKSPACE/notices"
@@ -59,12 +61,9 @@ jobs:
         run: |
           set -eu
           file built
-          if test "$RUNNER_OS" = Linux; then
-            docker run -d --name throwaway -e POSTGRES_PASSWORD=throwaway -p 127.0.0.1:55439:5432 postgres:18-alpine
-            until docker exec throwaway pg_isready -q -h 127.0.0.1; do sleep 1; done
-            python3 "drivers/$NAME/try.py" ./built postgres://postgres:throwaway@127.0.0.1:55439/postgres
-          else
-            python3 "drivers/$NAME/try.py" ./built
+          python3 "drivers/$NAME/try.py" ./built
+          if test "$RUNNER_OS" = Linux && test -f "drivers/$NAME/servers.toml"; then
+            python3 drivers/shared/servers.py "drivers/$NAME" ./built
           fi
       - name: Pack it
         env:

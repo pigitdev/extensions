@@ -57,6 +57,11 @@ MAX_WORDS = 32
 # place, over its standard streams, in the format of docs/database-drivers.md.
 DRIVER = "database-driver"
 DRIVER_KEYS = {"id", "name", "program", "format"}
+# What it may say besides of the kind of database it is for.
+DRIVER_SAYS = {"port", "schemes", "dialect"}
+# The ways of writing SQL that PiGit reads, by name. Most databases have the one that is said
+# by leaving it out.
+DIALECTS = {"mysql"}
 # How PiGit reads what an agent runs of a program, as the entry's own `[[catchers]]` say it
 # (docs/catchers.md), and the leave for one of a shell to bring its start files.
 CATCHERS = "catchers"
@@ -265,8 +270,8 @@ def read_server(server):
 
 def read_driver(driver):
     """An entry's `[driver]`, checked and with its program's path made plain."""
-    if not isinstance(driver, dict) or set(driver) != DRIVER_KEYS:
-        raise Refused(f"`[driver]` holds exactly {sorted(DRIVER_KEYS)}")
+    if not isinstance(driver, dict) or not DRIVER_KEYS <= set(driver) <= DRIVER_KEYS | DRIVER_SAYS:
+        raise Refused(f"`[driver]` holds {sorted(DRIVER_KEYS)}, and may hold {sorted(DRIVER_SAYS)}")
     if not plain(driver["id"]) or driver["id"] != driver["id"].lower():
         raise Refused("driver.id is the kind of database, in lower case, as a folder could be named")
     name = driver["name"]
@@ -277,7 +282,18 @@ def read_driver(driver):
     program = inside(driver["program"]) if isinstance(driver["program"], str) else None
     if program is None:
         raise Refused("driver.program is a path inside the package")
-    return {"id": driver["id"], "name": name.strip(), "program": program, "format": driver["format"]}
+    says = {key: driver[key] for key in sorted(DRIVER_SAYS & set(driver))}
+    port = says.get("port", 1)
+    if not isinstance(port, int) or isinstance(port, bool) or not 0 < port < 65536:
+        raise Refused("driver.port is the port its servers answer at")
+    schemes = says.get("schemes", ["a"])
+    if not isinstance(schemes, list) or not 0 < len(schemes) <= 8 or not all(
+        plain(scheme) and scheme == scheme.lower() for scheme in schemes
+    ):
+        raise Refused("driver.schemes is how an address of it begins, without `://`")
+    if says.get("dialect", "mysql") not in DIALECTS:
+        raise Refused(f"driver.dialect is one of {sorted(DIALECTS)}, or is left out")
+    return {"id": driver["id"], "name": name.strip(), "program": program, "format": driver["format"], **says}
 
 
 class HttpsOnly(urllib.request.HTTPRedirectHandler):

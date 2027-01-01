@@ -209,6 +209,9 @@ class Entries(unittest.TestCase):
         entry = registry.read_entry(self.write("someone.night.toml", self.DRIVING))
         driver = {"id": "postgres", "name": "PostgreSQL", "program": "driver/postgres", "format": 1}
         self.assertEqual(entry["driver"], driver)
+        says = self.DRIVING + 'port = 3306\nschemes = ["mysql", "mariadb"]\ndialect = "mysql"\n'
+        said = registry.read_entry(self.write("someone.night.toml", says))["driver"]
+        self.assertEqual(said, {**driver, "port": 3306, "schemes": ["mysql", "mariadb"], "dialect": "mysql"})
         pin, data = package(extra=[("extension/driver/postgres", b"driver")])
         drives = {"uses": ["database-driver"], "driver": driver}
         self.assertEqual(registry.read_package(dict(pin, **drives), data, "any")[0]["driver"], driver)
@@ -220,7 +223,10 @@ class Entries(unittest.TestCase):
             (self.DRIVING.replace('id = "postgres"', 'id = "../x"'), "driver.id"),
             (self.DRIVING.replace('"PostgreSQL"', '" "'), "driver.name"),
             (self.DRIVING.replace("format = 1", 'format = "1"'), "driver.format"),
-            (self.DRIVING + 'args = ["-x"]\n', "holds exactly"),
+            (self.DRIVING + 'args = ["-x"]\n', "may hold"),
+            (self.DRIVING + "port = 0\n", "driver.port"),
+            (self.DRIVING + 'schemes = ["mysql://"]\n', "driver.schemes"),
+            (self.DRIVING + 'dialect = "other"\n', "driver.dialect"),
             (self.DRIVING.replace("database-driver", "language-server"), "go together"),
         ]:
             with self.assertRaisesRegex(registry.Refused, why):

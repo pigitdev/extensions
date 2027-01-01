@@ -1,0 +1,24 @@
+# The servers the driver is tried against (drivers/shared/servers.py).
+[[server]]
+image = "mysql:8.4"
+port = 3306
+env = { MYSQL_ROOT_PASSWORD = "throwaway", MYSQL_DATABASE = "app" }
+url = "mysql://root:throwaway@127.0.0.1:{port}/app"
+
+[[server]]
+image = "mysql:9"
+port = 3306
+env = { MYSQL_ROOT_PASSWORD = "throwaway", MYSQL_DATABASE = "app" }
+url = "mysql://root:throwaway@127.0.0.1:{port}/app"
+
+[[server]]
+image = "mariadb:10.6"
+port = 3306
+env = { MARIADB_ROOT_PASSWORD = "throwaway", MARIADB_DATABASE = "app" }
+url = "mysql://root:throwaway@127.0.0.1:{port}/app"
+
+[[server]]
+image = "mariadb:11.8"
+port = 3306
+env = { MARIADB_ROOT_PASSWORD = "throwaway", MARIADB_DATABASE = "app" }
+url = "mysql://root:throwaway@127.0.0.1:{port}/app"

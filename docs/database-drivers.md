@@ -31,6 +31,13 @@ format = 1
 | `name` | The database as a person names it. |
 | `program` | The driver, as a path inside the package. It is the one file PiGit makes runnable and starts. |
 | `format` | The version of the format it speaks. |
+| `port` | Where its servers answer, which the form has until a person says another. |
+| `schemes` | How a whole address of one begins: `["mysql", "mariadb"]` for `mysql://` and `mariadb://`. |
+| `dialect` | How its SQL is written, where that is not as SQLite and PostgreSQL have it: `mysql`. |
+
+The last three are optional. `dialect` is how PiGit takes a text apart before a driver sees it
+and how it writes the question for a table's first rows: `mysql` has comments after `#`, a quote
+after `\`, names between backticks and the `DELIMITER` of other programs.
 
 An entry pins one package per platform, as one of a language server does.
 
@@ -94,7 +101,10 @@ A column is `{"name": "total", "declared": "NUMERIC", "holds": "Real"}`, where `
 `{"Number": "12.50"}`, `{"Text": "…"}`, `{"Start": ["the first letters", 90000]}` of a text
 of that many bytes, or `{"Bytes": 12}`.
 
-`src/wire.rs` of `drivers/pigit.postgres-driver` has all of it.
+The contents may say `"looks_in": "shop"`: the schema a name without one is looked for in, which
+PiGit then leaves out of the questions it writes.
+
+`drivers/shared/src/wire.rs` has all of it.
 
 ## The rules of a run
 
@@ -103,15 +113,22 @@ of that many bytes, or `{"Bytes": 12}`.
   writes where it can.
 - **One run is one transaction.** Where a statement fails or the run is stopped, nothing
   of it stays, but for a text that has `BEGIN`, `COMMIT` or a statement the database runs in
-  no transaction. That is run as it is written.
+  no transaction. That is run as it is written. A database that ends the transaction itself, as
+  MySQL does at a `CREATE`, has kept what came before that, and `kept` says so.
 - **At most `most` rows** of a statement are given, and about 64 MB. `cut` says why there
   are more: `Rows` or `Bytes`.
 - **Values are as the database writes them.** A type the driver does not know is a text.
 
 ## One that is built here
 
+`drivers/shared` is what every driver does the same: the lines it is asked in, TLS, and how a
+run goes (`src/run.rs`), which asks first, keeps to one transaction and says what stayed. A
+driver is that library's `Database` for one kind of server.
+
 `drivers/<id>/` has the source, its `package.json`, `LICENSE`, `Cargo.lock` and `try.py`,
-which speaks to the built driver as PiGit does, against a server it can write in. A tag
+which speaks to the built driver as PiGit does, against a server it can write in.
+`servers.toml` lists the versions of the server that is done with, and
+`drivers/shared/servers.py drivers/<id> <program>` does it with Docker. A tag
 `driver-<id>-<version>` starts `.github/workflows/drivers.yml`: it builds the driver on
 each platform, tries it, packs it with the licences of all that is in it, and makes a
 release. The entry pins those packages by their hashes.

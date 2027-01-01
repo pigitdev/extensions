@@ -1,0 +1,15 @@
+{
+  "publisher": "pigit",
+  "name": "mysql-driver",
+  "displayName": "MySQL and MariaDB driver",
+  "version": "0.1.0",
+  "description": "MySQL and MariaDB databases in PiGit: run SQL and look through databases and tables.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pigitdev/extensions"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  }
+}

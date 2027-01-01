@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """What the branch `index` holds next: `publish.py <published> <built> <next>`.
 
-`published` is a copy of the branch as it is. The next one holds what was built, and each package that
-was published before and is listed no more, for twelve months: an index somebody read yesterday still
+`published` is a copy of the branch as it is. The next one holds what was built, and each package and
+list that was published before and is listed no more, for twelve months: an index somebody read yesterday still
 leads to its packages. What was built is refused where it goes back from what is published.
 
 While `contracts/v1/keys.json` has no key, the second index goes out as it was built. With one in it,
@@ -43,7 +43,7 @@ def keep(old, out, today):
     """Takes along the packages that are published and were not built again."""
     since = read(old / KEPT) if (old / KEPT).is_file() else {}
     kept = {}
-    for path in sorted(old.rglob("*.vsix")):
+    for path in sorted([*old.rglob("*.vsix"), *old.glob("v2/files/*.json")]):
         name = path.relative_to(old).as_posix()
         if (out / name).exists() or name.startswith(".git/"):
             continue

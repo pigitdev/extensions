@@ -58,13 +58,13 @@ class Publish(unittest.TestCase):
         return path, {sign.name_of(public): public}
 
     def test_an_index_counts_up_and_a_package_stays_for_twelve_months(self):
-        one, _ = self.next(self.at / "none", self.built([row()], ["runs/v1/a.vsix", "index/a.txt"]))
+        one, _ = self.next(self.at / "none", self.built([row()], ["runs/v1/a.vsix", "index/a.txt", "v2/files/a.json"]))
         self.assertEqual(publish.live(one)["serial"], 1)
         same, _ = self.next(one, self.built([row()], ["runs/v1/a.vsix"]))
         self.assertEqual(publish.live(same)["serial"], 1)
         two, _ = self.next(same, self.built([row("1.1.0", "b")], ["runs/v1/b.vsix"]))
         self.assertEqual(publish.live(two)["serial"], 2)
-        self.assertEqual(json.loads((two / "kept.json").read_text()), {"runs/v1/a.vsix": "2027-01-01"})
+        self.assertEqual(json.loads((two / "kept.json").read_text()), {"runs/v1/a.vsix": "2027-01-01", "v2/files/a.json": "2027-01-01"})
         self.assertTrue((two / "runs/v1/a.vsix").is_file())
         later = self.built([row("1.1.0", "b")], ["runs/v1/b.vsix"])
         year, _ = self.next(two, later, datetime.date(2028, 1, 1))

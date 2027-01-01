@@ -19,7 +19,8 @@ KEYS = ROOT / "contracts/v1/keys.json"
 PLACE = "v2/index.json"
 # what was built and waits for its signature
 STAGED = "v2/staged.json"
-# the other lists PiGit fetches
+# the other lists PiGit fetches: each stands in `v2/files` under its SHA-256, so that the one an index
+# names is there whatever is built after it
 FILES = ["languages/v1/index.json"]
 
 
@@ -67,9 +68,13 @@ def opened(raw):
 
 def build(out, listed, path=ROOT / "withdrawn.toml"):
     """Writes it with no serial yet: `publish.py` knows the one that is published."""
-    files = {name: hashlib.sha256((out / name).read_bytes()).hexdigest() for name in FILES if (out / name).is_file()}
+    files = {}
+    (out / "v2/files").mkdir(parents=True, exist_ok=True)
+    for name in FILES:
+        data = (out / name).read_bytes()
+        files[name] = hashlib.sha256(data).hexdigest()
+        (out / "v2/files" / f"{files[name]}.json").write_bytes(data)
     index = {"format": 2, "serial": 0, "extensions": listed, "withdrawn": withdrawn(path, listed), "files": files}
-    (out / "v2").mkdir(parents=True, exist_ok=True)
     (out / PLACE).write_text(envelope(index), encoding="utf-8")
 
 

@@ -293,7 +293,8 @@ against its entry and writes:
   package is, the SHA-256 of the language packs' list, which is in `v2/files`, and `serial`, which counts up with each index
   that differs. Its text and the signatures of that text are in one file.
 
-`index.json` is for a PiGit from before the second form, and keeps to what those read.
+`index.json` is for PiGit 0.3.0-eap.7 and the ones before it. It lists the themes, icons and language
+servers they can read and nothing that came later, which they would count as entries they cannot read.
 
 On a push to `main` the workflow publishes that folder as the branch `index`, with `tools/publish.py`.
 It refuses an index that goes back: an older version, another package under a version that is out, or

@@ -41,6 +41,12 @@ class Published(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "other entries"):
                 data_package.bundle(catchers.OWNER, catchers.ROOT, [shared], out)
 
+    def test_the_first_index_holds_what_the_last_release_that_reads_it_knows(self):
+        rows = [{"id": "a", "uses": ["icon-themes"], "brings": {}}, {"id": "b", "uses": ["language-server"], "server": {}},
+                {"id": "c", "uses": ["icon-themes", "tool-icons"]}, {"id": "d", "uses": ["catchers"], "revision": 1}]
+        self.assertEqual(registry.first(rows), rows[:2])
+        self.assertLessEqual(registry.FIRST, set(registry.GRANTS))
+
     def test_nothing_published_goes_back_or_changes_unsaid(self):
         def after(**more):
             return published.compare({"extensions": [row()]}, {"extensions": [row(**more)]})

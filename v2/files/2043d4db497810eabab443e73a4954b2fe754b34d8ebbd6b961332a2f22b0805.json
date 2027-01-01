@@ -1,0 +1,2976 @@
+{
+ "extensions": [
+  {
+   "id": "pigit.bash",
+   "package": {
+    "any": {
+     "sha256": "8092ed1b025da9dcf2b51d91f97a48e50d3ab0b70659f166d7dfddf57bf80357",
+     "size": 180032,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/8092ed1b025da9dcf2b51d91f97a48e50d3ab0b70659f166d7dfddf57bf80357.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "Bash.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.bun",
+   "package": {
+    "any": {
+     "sha256": "fbbb2e42c4895a3d52168a1ffa2a060ce7299e95d17a0c7390f08cc3378e2e01",
+     "size": 2262,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/fbbb2e42c4895a3d52168a1ffa2a060ce7299e95d17a0c7390f08cc3378e2e01.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "bun",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "bun",
+     "languages": [
+      "javascript",
+      "typescript",
+      "tsx"
+     ],
+     "recognize": [
+      [
+       "bun",
+       "test"
+      ]
+     ],
+     "report": "junit",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--reporter"
+      },
+      {
+       "literal": "junit"
+      },
+      {
+       "literal": "--reporter-outfile"
+      },
+      {
+       "slot": "report-file"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "scripts": [
+      "bun"
+     ],
+     "source": {
+      "kind": "path",
+      "program": "bun"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Bun tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.c",
+   "package": {
+    "any": {
+     "sha256": "9414fcf48f8a819db5f4bcd15844cf506390a836e23a084a278cf83d1d24b7b1",
+     "size": 76806,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/9414fcf48f8a819db5f4bcd15844cf506390a836e23a084a278cf83d1d24b7b1.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, hover and completion",
+     "args": [],
+     "effects": [
+      "project-code"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "clangd",
+     "label": "C and C++",
+     "language_id": "c",
+     "language_ids": {
+      "c": "c",
+      "cpp": "cpp"
+     },
+     "languages": [
+      "c",
+      "cpp"
+     ],
+     "runs": "Compilation flags supplied by the project may load compiler plugins.",
+     "source": {
+      "kind": "path",
+      "program": "clangd"
+     },
+     "version": [
+      "--version"
+     ],
+     "zed": "clangd"
+    }
+   ],
+   "summary": "C.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.cpp",
+   "package": {
+    "any": {
+     "sha256": "744e30629f6af2d62e501148bd7b0f09bbb818488031e4df89b021b4e950724a",
+     "size": 278667,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/744e30629f6af2d62e501148bd7b0f09bbb818488031e4df89b021b4e950724a.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "C++.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.csharp",
+   "package": {
+    "any": {
+     "sha256": "0f670dea6ee82b6953e6c010a86fca93020f121b4a716bf1001a46152d6739ff",
+     "size": 318918,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/0f670dea6ee82b6953e6c010a86fca93020f121b4a716bf1001a46152d6739ff.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, navigation and completion",
+     "args": [
+      "server",
+      "--stdio"
+     ],
+     "effects": [
+      "project-code",
+      "build",
+      "restore",
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "csharp-ls",
+     "label": "C#",
+     "language_id": "csharp",
+     "languages": [
+      "csharp"
+     ],
+     "runs": "May run project targets and restore NuGet packages through MSBuild.",
+     "source": {
+      "kind": "path",
+      "program": "csharp-ls"
+     }
+    }
+   ],
+   "summary": "C#.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.css",
+   "package": {
+    "any": {
+     "sha256": "5fd88009520d891f142ad2fa00857b648c39a8e5043f36057b492a104397dda4",
+     "size": 24592,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/5fd88009520d891f142ad2fa00857b648c39a8e5043f36057b492a104397dda4.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "CSS.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.ctest",
+   "package": {
+    "any": {
+     "sha256": "9df188b062719edab1b8f5f931da1a581a00778acb46031417ffa577486dab89",
+     "size": 1370,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/9df188b062719edab1b8f5f931da1a581a00778acb46031417ffa577486dab89.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "ctest",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "ctest",
+     "languages": [
+      "c",
+      "cpp"
+     ],
+     "list": [
+      {
+       "literal": "-N"
+      }
+     ],
+     "recognize": [
+      [
+       "ctest"
+      ]
+     ],
+     "report": "ctest",
+     "run": [
+      {
+       "literal": "--output-junit"
+      },
+      {
+       "slot": "report-file"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "ctest"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "CTest.",
+   "uses": [
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.dart",
+   "package": {
+    "any": {
+     "sha256": "a41a396d720eaa343308e5bc9302c4657c9ec8c8af8dc7b742fa4afd98fb4ea1",
+     "size": 120553,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/a41a396d720eaa343308e5bc9302c4657c9ec8c8af8dc7b742fa4afd98fb4ea1.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, navigation and completion",
+     "args": [
+      "language-server",
+      "--protocol=lsp"
+     ],
+     "effects": [
+      "project-code",
+      "restore",
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "dart-analysis",
+     "label": "Dart",
+     "language_id": "dart",
+     "languages": [
+      "dart"
+     ],
+     "runs": "Analysis may load plugins and fetch packages.",
+     "source": {
+      "kind": "path",
+      "program": "dart"
+     }
+    }
+   ],
+   "summary": "Dart.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.dart-tests",
+   "package": {
+    "any": {
+     "sha256": "68c9ec0f9297ecb1231bb03eebb292c3ade557b7a7692c68c2a8081131c4b551",
+     "size": 1691,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/68c9ec0f9297ecb1231bb03eebb292c3ade557b7a7692c68c2a8081131c4b551.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "dart",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "dart-tests",
+     "languages": [
+      "dart"
+     ],
+     "recognize": [
+      [
+       "dart",
+       "test"
+      ]
+     ],
+     "report": "dart",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--reporter"
+      },
+      {
+       "literal": "json"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "dart"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Dart tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.dbt",
+   "package": {
+    "any": {
+     "sha256": "59780d6b02958c50d8b45a32916d8ba898f32bd1f36437afdf1617888e9f36b6",
+     "size": 1386,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/59780d6b02958c50d8b45a32916d8ba898f32bd1f36437afdf1617888e9f36b6.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "dbt",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes",
+      "database"
+     ],
+     "id": "dbt",
+     "languages": [
+      "sql"
+     ],
+     "recognize": [
+      [
+       "dbt",
+       "test"
+      ],
+      [
+       "dbt",
+       "build"
+      ]
+     ],
+     "report": "dbt",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--log-format"
+      },
+      {
+       "literal": "json"
+      }
+     ],
+     "runs": "Runs project code and SQL against the configured database. This may change data.",
+     "source": {
+      "kind": "path",
+      "program": "dbt"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "dbt tests and Jinja in SQL.",
+   "uses": [
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.deno",
+   "package": {
+    "any": {
+     "sha256": "1be351bdbb7e4ebe816f2908ca5b79bba560dab2803328c94f0c388051ceaa43",
+     "size": 2262,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/1be351bdbb7e4ebe816f2908ca5b79bba560dab2803328c94f0c388051ceaa43.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "deno",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "deno",
+     "languages": [
+      "javascript",
+      "typescript",
+      "tsx"
+     ],
+     "recognize": [
+      [
+       "deno",
+       "test"
+      ]
+     ],
+     "report": "tap",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--reporter=tap"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "scripts": [
+      "deno"
+     ],
+     "source": {
+      "kind": "path",
+      "program": "deno"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Deno tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.dotnet",
+   "package": {
+    "any": {
+     "sha256": "58655332f306ff3ca34e097df09f53d9ed8b9a2f9be6d94fc733bfca827d944e",
+     "size": 1709,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/58655332f306ff3ca34e097df09f53d9ed8b9a2f9be6d94fc733bfca827d944e.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "dotnet",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "dotnet",
+     "languages": [
+      "csharp"
+     ],
+     "list": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--list-tests"
+      }
+     ],
+     "recognize": [
+      [
+       "dotnet",
+       "test"
+      ]
+     ],
+     "report": "trx",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--logger"
+      },
+      {
+       "literal": "trx"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "dotnet"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": ".NET tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.elixir",
+   "package": {
+    "any": {
+     "sha256": "0824c85467d26f1ce99861bcd8bb8b3eb440669eed32c6b0451252234a551f3c",
+     "size": 152088,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/0824c85467d26f1ce99861bcd8bb8b3eb440669eed32c6b0451252234a551f3c.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, navigation and completion",
+     "args": [
+      "--stdio"
+     ],
+     "effects": [
+      "project-code",
+      "build",
+      "restore",
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "expert",
+     "label": "Elixir",
+     "language_id": "elixir",
+     "languages": [
+      "elixir"
+     ],
+     "runs": "Mix may fetch dependencies and compile the project.",
+     "source": {
+      "kind": "path",
+      "program": "expert"
+     }
+    }
+   ],
+   "summary": "Elixir.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.flutter",
+   "package": {
+    "any": {
+     "sha256": "54b9641b17b50fb47a0bb4d4a27e4e6d140fbdbe7e7ac855d5a3508b345ee950",
+     "size": 1695,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/54b9641b17b50fb47a0bb4d4a27e4e6d140fbdbe7e7ac855d5a3508b345ee950.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "flutter",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "flutter",
+     "languages": [
+      "dart"
+     ],
+     "recognize": [
+      [
+       "flutter",
+       "test"
+      ]
+     ],
+     "report": "dart",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--reporter"
+      },
+      {
+       "literal": "json"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "flutter"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Flutter tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "formatters": [
+    {
+     "args": [],
+     "effects": [],
+     "id": "gofmt",
+     "input": "stdin",
+     "languages": [
+      "go"
+     ],
+     "output": "stdout",
+     "source": {
+      "kind": "path",
+      "program": "gofmt"
+     }
+    }
+   ],
+   "id": "pigit.go",
+   "package": {
+    "any": {
+     "sha256": "a83e792a925d246ac58c52588ce7e5cfcc550c18919ae9df67b9143a9743778d",
+     "size": 41967,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/a83e792a925d246ac58c52588ce7e5cfcc550c18919ae9df67b9143a9743778d.vsix"
+    }
+   },
+   "presets": [
+    {
+     "args": [
+      {
+       "literal": "run"
+      },
+      {
+       "literal": "."
+      }
+     ],
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "go-run",
+     "label": "Go run",
+     "languages": [
+      "go"
+     ],
+     "roots": [
+      "go.mod",
+      "main.go"
+     ],
+     "runs": "Builds and runs this package. Go may download dependencies.",
+     "source": {
+      "kind": "path",
+      "program": "go"
+     }
+    }
+   ],
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "type hints, problems and completion",
+     "args": [],
+     "effects": [
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "gopls",
+     "initialization_options": {
+      "hints": {
+       "assignVariableTypes": true,
+       "compositeLiteralFields": true,
+       "compositeLiteralTypes": true,
+       "constantValues": true,
+       "functionTypeParameters": true,
+       "parameterNames": true,
+       "rangeVariableTypes": true
+      }
+     },
+     "label": "Go",
+     "language_id": "go",
+     "languages": [
+      "go"
+     ],
+     "runs": "Go may fetch dependencies and write its module cache.",
+     "source": {
+      "kind": "path",
+      "program": "gopls"
+     },
+     "version": [
+      "version"
+     ],
+     "zed": "gopls"
+    }
+   ],
+   "summary": "Go.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile",
+    "run-preset",
+    "formatter"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.go-tests",
+   "package": {
+    "any": {
+     "sha256": "eef9e2e3481a340be4e331a61eaf40945056bbd615c5c6368970ba884ebc48f2",
+     "size": 1680,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/eef9e2e3481a340be4e331a61eaf40945056bbd615c5c6368970ba884ebc48f2.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "go",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "go-tests",
+     "languages": [
+      "go"
+     ],
+     "list": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "-list"
+      },
+      {
+       "literal": "."
+      },
+      {
+       "literal": "."
+      }
+     ],
+     "recognize": [
+      [
+       "go",
+       "test"
+      ]
+     ],
+     "report": "go-json",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "-json"
+      },
+      {
+       "literal": "-fullpath"
+      },
+      {
+       "literal": "."
+      }
+     ],
+     "run_case": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "-json"
+      },
+      {
+       "literal": "-fullpath"
+      },
+      {
+       "literal": "-run"
+      },
+      {
+       "slot": "go-subtest"
+      },
+      {
+       "literal": "."
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "go"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Go tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.gradle",
+   "package": {
+    "any": {
+     "sha256": "06e3303e9db67b2ceac110d6bd91df6eeafdb028a2de8f91902ccfe93b715fe9",
+     "size": 1965,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/06e3303e9db67b2ceac110d6bd91df6eeafdb028a2de8f91902ccfe93b715fe9.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "gradle",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "gradle",
+     "languages": [
+      "java",
+      "kotlin"
+     ],
+     "recognize": [
+      [
+       "gradle",
+       "test"
+      ],
+      [
+       "gradlew",
+       "test"
+      ]
+     ],
+     "report": "junit",
+     "run": [
+      {
+       "literal": "test"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "gradle"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Gradle tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.haskell",
+   "package": {
+    "any": {
+     "sha256": "901392b76d37f1b8faff07c491ef3c2d50e5a9176143ecae432f7d6754d0a834",
+     "size": 289705,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/901392b76d37f1b8faff07c491ef3c2d50e5a9176143ecae432f7d6754d0a834.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "Haskell.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.hcl",
+   "package": {
+    "any": {
+     "sha256": "20a4c42d50f45327d993da6cd8dbb970a806e39917cc9b784115e38a145ae18d",
+     "size": 26117,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/20a4c42d50f45327d993da6cd8dbb970a806e39917cc9b784115e38a145ae18d.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "HCL.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.html",
+   "package": {
+    "any": {
+     "sha256": "2c22b817646b6a13b46b90d9122f9088b40cbe4afc457aac0df85f8e6a7857f8",
+     "size": 9639,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/2c22b817646b6a13b46b90d9122f9088b40cbe4afc457aac0df85f8e6a7857f8.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "HTML.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.java",
+   "package": {
+    "any": {
+     "sha256": "b7c779b6eedb09cd29e32d6a9a7357049740c4e6a1674f4181cf7d33faf8d088",
+     "size": 54824,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/b7c779b6eedb09cd29e32d6a9a7357049740c4e6a1674f4181cf7d33faf8d088.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, hover and completion",
+     "args": [],
+     "data_flag": "-data",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "jdtls",
+     "label": "Java",
+     "language_id": "java",
+     "languages": [
+      "java"
+     ],
+     "runs": "It runs the project's Maven or Gradle build to read it.",
+     "source": {
+      "kind": "path",
+      "program": "jdtls"
+     },
+     "version": [],
+     "vscode": {
+      "prefix": "redhat.java-",
+      "program": "server/bin/jdtls"
+     }
+    }
+   ],
+   "summary": "Java.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.javascript",
+   "package": {
+    "any": {
+     "sha256": "6b0d99e0a5ed94edfe9fb467130dca6b94f0cdf5c000225b5c79445f870dbacc",
+     "size": 54476,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/6b0d99e0a5ed94edfe9fb467130dca6b94f0cdf5c000225b5c79445f870dbacc.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "JavaScript.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.jest",
+   "package": {
+    "any": {
+     "sha256": "ded49130853d9415bdca00030f351545c64b95adb60c9762f022fca659ed0109",
+     "size": 2256,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/ded49130853d9415bdca00030f351545c64b95adb60c9762f022fca659ed0109.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "jest",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "jest",
+     "languages": [
+      "javascript",
+      "typescript",
+      "tsx"
+     ],
+     "recognize": [
+      [
+       "jest"
+      ]
+     ],
+     "report": "jest",
+     "run": [
+      {
+       "literal": "--json"
+      },
+      {
+       "literal": "--outputFile"
+      },
+      {
+       "slot": "report-file"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "scripts": [
+      "jest"
+     ],
+     "source": {
+      "kind": "path",
+      "program": "jest"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Jest.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.jinja",
+   "package": {
+    "any": {
+     "sha256": "4fc884ec979b9b73966c845b6f3f5ebae069c565a14a5a04d7e5d41004bf6344",
+     "size": 29748,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4fc884ec979b9b73966c845b6f3f5ebae069c565a14a5a04d7e5d41004bf6344.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "Jinja.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.json",
+   "package": {
+    "any": {
+     "sha256": "99c30ec2e3285117206eb3bb328925b50449a1094689bf9504c131e66c518eaa",
+     "size": 5084,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/99c30ec2e3285117206eb3bb328925b50449a1094689bf9504c131e66c518eaa.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "JSON.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.kotlin",
+   "package": {
+    "any": {
+     "sha256": "1a571347ea4c104355da75c7ae4805ed7de73044184a37468007c2f9c03a7dbb",
+     "size": 396767,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/1a571347ea4c104355da75c7ae4805ed7de73044184a37468007c2f9c03a7dbb.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, navigation and completion",
+     "args": [
+      "--stdio"
+     ],
+     "effects": [
+      "project-code",
+      "build",
+      "restore",
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "intellij-server",
+     "label": "Kotlin",
+     "language_id": "kotlin",
+     "languages": [
+      "kotlin"
+     ],
+     "runs": "Imports the project and may run Gradle, fetch dependencies and write caches.",
+     "source": {
+      "kind": "path",
+      "program": "intellij-server"
+     }
+    }
+   ],
+   "summary": "Kotlin.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.libtest",
+   "package": {
+    "any": {
+     "sha256": "cc7e7f8af503649cb4393dfb21d4131b0fe816c31948084d77bef5c318764567",
+     "size": 1672,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/cc7e7f8af503649cb4393dfb21d4131b0fe816c31948084d77bef5c318764567.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "libtest",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "libtest",
+     "languages": [
+      "rust"
+     ],
+     "list": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--"
+      },
+      {
+       "literal": "--list"
+      }
+     ],
+     "recognize": [
+      [
+       "cargo",
+       "test"
+      ],
+      [
+       "cargo",
+       "t"
+      ]
+     ],
+     "report": "libtest",
+     "run": [
+      {
+       "literal": "test"
+      }
+     ],
+     "run_case": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--"
+      },
+      {
+       "literal": "--exact"
+      },
+      {
+       "slot": "case"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "cargo"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Rust tests with libtest.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.lua",
+   "package": {
+    "any": {
+     "sha256": "92fab1f361fb54299bbaf3ddb684c4474e3d167053d6a7f5a435b065ae05764a",
+     "size": 16776,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/92fab1f361fb54299bbaf3ddb684c4474e3d167053d6a7f5a435b065ae05764a.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "Lua.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.markdown",
+   "package": {
+    "any": {
+     "sha256": "161ba346b1df98ec13bc1b5c7cdd56a566a4dfc70ad525986ceac715315996b9",
+     "size": 64225,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/161ba346b1df98ec13bc1b5c7cdd56a566a4dfc70ad525986ceac715315996b9.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "Markdown.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.maven",
+   "package": {
+    "any": {
+     "sha256": "e0eb315d57a9a7f49d7596099ba45069fbdf101cfa8d5594d7de68d3b78f77c8",
+     "size": 1964,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/e0eb315d57a9a7f49d7596099ba45069fbdf101cfa8d5594d7de68d3b78f77c8.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "maven",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "maven",
+     "languages": [
+      "java",
+      "kotlin"
+     ],
+     "recognize": [
+      [
+       "mvn",
+       "test"
+      ],
+      [
+       "mvnw",
+       "test"
+      ]
+     ],
+     "report": "junit",
+     "run": [
+      {
+       "literal": "test"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "mvn"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Maven tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.minitest",
+   "package": {
+    "any": {
+     "sha256": "dbe3b44150c5e520492b406612f11426bb36c8ca729e3f7bad21a917e43e1b08",
+     "size": 1712,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/dbe3b44150c5e520492b406612f11426bb36c8ca729e3f7bad21a917e43e1b08.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "minitest",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "minitest",
+     "languages": [
+      "ruby"
+     ],
+     "recognize": [
+      [
+       "rake",
+       "test"
+      ]
+     ],
+     "report": "minitest",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "TESTOPTS=-v"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "rake"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Minitest.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.mix",
+   "package": {
+    "any": {
+     "sha256": "7733995dfa7825fa6b567f35ddba46316119538dc0b04beb2f9fb1480270311f",
+     "size": 1673,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/7733995dfa7825fa6b567f35ddba46316119538dc0b04beb2f9fb1480270311f.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "mix",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "mix",
+     "languages": [
+      "elixir"
+     ],
+     "recognize": [
+      [
+       "mix",
+       "test"
+      ]
+     ],
+     "report": "mix",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--trace"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "mix"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Mix tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.mocha",
+   "package": {
+    "any": {
+     "sha256": "57a624c41e21979e33e61b40f34e3b0db8b85a30ef1e8f501b4305cb8f9753b6",
+     "size": 2258,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/57a624c41e21979e33e61b40f34e3b0db8b85a30ef1e8f501b4305cb8f9753b6.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "mocha",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "mocha",
+     "languages": [
+      "javascript",
+      "typescript",
+      "tsx"
+     ],
+     "list": [
+      {
+       "literal": "--dry-run"
+      },
+      {
+       "literal": "--reporter"
+      },
+      {
+       "literal": "json"
+      }
+     ],
+     "recognize": [
+      [
+       "mocha"
+      ]
+     ],
+     "report": "mocha",
+     "run": [
+      {
+       "literal": "--reporter"
+      },
+      {
+       "literal": "json-stream"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "scripts": [
+      "mocha"
+     ],
+     "source": {
+      "kind": "path",
+      "program": "mocha"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Mocha.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.nextest",
+   "package": {
+    "any": {
+     "sha256": "b74edc670c382481a91e3e4c4d9860ae8e639260a97900c57e7d61d564ddd675",
+     "size": 1671,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/b74edc670c382481a91e3e4c4d9860ae8e639260a97900c57e7d61d564ddd675.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "nextest",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "nextest",
+     "languages": [
+      "rust"
+     ],
+     "list": [
+      {
+       "literal": "nextest"
+      },
+      {
+       "literal": "list"
+      },
+      {
+       "literal": "--message-format"
+      },
+      {
+       "literal": "json"
+      }
+     ],
+     "recognize": [
+      [
+       "cargo",
+       "nextest",
+       "run"
+      ],
+      [
+       "cargo",
+       "nextest",
+       "r"
+      ]
+     ],
+     "report": "nextest",
+     "run": [
+      {
+       "literal": "nextest"
+      },
+      {
+       "literal": "run"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "cargo"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Rust tests with nextest.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.nix",
+   "package": {
+    "any": {
+     "sha256": "2d09ea32119030ee59cfadc0061269c81b583d0505f4daabf3e188afa3139092",
+     "size": 19692,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/2d09ea32119030ee59cfadc0061269c81b583d0505f4daabf3e188afa3139092.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "Nix.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.node",
+   "package": {
+    "any": {
+     "sha256": "c11e0bd6594b69f92f61e5e7e249dc988b601d0bea296f508b18be152060dc63",
+     "size": 2264,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/c11e0bd6594b69f92f61e5e7e249dc988b601d0bea296f508b18be152060dc63.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "node",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "node",
+     "languages": [
+      "javascript",
+      "typescript",
+      "tsx"
+     ],
+     "recognize": [
+      [
+       "node",
+       "--test"
+      ]
+     ],
+     "report": "tap",
+     "run": [
+      {
+       "literal": "--test"
+      },
+      {
+       "literal": "--test-reporter=tap"
+      }
+     ],
+     "run_case": [
+      {
+       "literal": "--test"
+      },
+      {
+       "literal": "--test-reporter=tap"
+      },
+      {
+       "literal": "--test-name-pattern"
+      },
+      {
+       "slot": "exact-regex"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "scripts": [
+      "node"
+     ],
+     "source": {
+      "kind": "path",
+      "program": "node"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Node.js tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.pgtap",
+   "package": {
+    "any": {
+     "sha256": "f57536bc549c143e7b7a56156ed6c8d0cbc956be4594fa5178ab0acb74d01435",
+     "size": 1747,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/f57536bc549c143e7b7a56156ed6c8d0cbc956be4594fa5178ab0acb74d01435.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "pg-prove",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes",
+      "database"
+     ],
+     "id": "pgtap",
+     "languages": [
+      "sql"
+     ],
+     "recognize": [
+      [
+       "pg_prove"
+      ]
+     ],
+     "report": "tap",
+     "run": [
+      {
+       "literal": "-v"
+      }
+     ],
+     "run_file": [
+      {
+       "literal": "-v"
+      },
+      {
+       "slot": "absolute-file"
+      }
+     ],
+     "runs": "Runs project code and SQL against the configured database. This may change data.",
+     "source": {
+      "kind": "path",
+      "program": "pg_prove"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "pgTAP tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.pgxs",
+   "package": {
+    "any": {
+     "sha256": "5ae07336ea9de9aabad3db8f36844044bbfd26cdd59d56728b98c1c048b63e90",
+     "size": 1379,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/5ae07336ea9de9aabad3db8f36844044bbfd26cdd59d56728b98c1c048b63e90.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "pg-regress",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes",
+      "database"
+     ],
+     "id": "pgxs",
+     "languages": [
+      "sql"
+     ],
+     "recognize": [
+      [
+       "make",
+       "installcheck"
+      ]
+     ],
+     "report": "pg-regress",
+     "run": [
+      {
+       "literal": "installcheck"
+      }
+     ],
+     "runs": "Runs project code and SQL against the configured database. This may change data.",
+     "source": {
+      "kind": "path",
+      "program": "make"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "PostgreSQL regression tests.",
+   "uses": [
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.php",
+   "package": {
+    "any": {
+     "sha256": "cb0e21e211f8dab0622f8243de55c6ddb55b28b97a858215bdb69c6969048ad6",
+     "size": 109574,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/cb0e21e211f8dab0622f8243de55c6ddb55b28b97a858215bdb69c6969048ad6.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, navigation and completion",
+     "args": [
+      "language-server"
+     ],
+     "effects": [
+      "project-code",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "phpactor",
+     "label": "PHP",
+     "language_id": "php",
+     "languages": [
+      "php"
+     ],
+     "runs": "May load Composer autoload files and project plugins.",
+     "source": {
+      "kind": "path",
+      "program": "phpactor"
+     }
+    }
+   ],
+   "summary": "PHP.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.phpunit",
+   "package": {
+    "any": {
+     "sha256": "998dd9f3d81dfe9e5f63fca4fe68118622d38aa885e3988251b768da19cb4d76",
+     "size": 1637,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/998dd9f3d81dfe9e5f63fca4fe68118622d38aa885e3988251b768da19cb4d76.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "phpunit",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "phpunit",
+     "languages": [
+      "php"
+     ],
+     "list": [
+      {
+       "literal": "--list-tests"
+      }
+     ],
+     "recognize": [
+      [
+       "phpunit"
+      ]
+     ],
+     "report": "teamcity",
+     "run": [
+      {
+       "literal": "--teamcity"
+      },
+      {
+       "literal": "--log-junit"
+      },
+      {
+       "slot": "report-file"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "phpunit"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "PHPUnit.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.plpgsql",
+   "package": {
+    "any": {
+     "sha256": "b0903617d26ba157e5da05437c2ff15a09f23ac3590089a351f0fda1059ae6cb",
+     "size": 29124,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/b0903617d26ba157e5da05437c2ff15a09f23ac3590089a351f0fda1059ae6cb.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "PL/pgSQL.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.poco",
+   "package": {
+    "any": {
+     "sha256": "ce49a7cb4f8c478aed8a8d70dfba654a468fe2ca89705051a7574149679e38b1",
+     "size": 1415,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/ce49a7cb4f8c478aed8a8d70dfba654a468fe2ca89705051a7574149679e38b1.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "Poco.",
+   "uses": [
+    "language"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.postgres",
+   "package": {
+    "any": {
+     "sha256": "107a24f9655d49b65351a59fea4d417bcbe90c96cc4934aa97eb61fe580c7bbb",
+     "size": 738037,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/107a24f9655d49b65351a59fea4d417bcbe90c96cc4934aa97eb61fe580c7bbb.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, navigation and completion",
+     "args": [
+      "lsp-proxy"
+     ],
+     "effects": [
+      "database",
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "postgres-language-server",
+     "label": "PostgreSQL",
+     "language_id": "sql",
+     "language_ids": {
+      "plpgsql": "sql",
+      "postgres": "sql",
+      "sql": "sql"
+     },
+     "languages": [
+      "postgres",
+      "plpgsql",
+      "sql"
+     ],
+     "runs": "Can connect to PostgreSQL and read the database schema using project settings.",
+     "source": {
+      "kind": "path",
+      "program": "postgres-language-server"
+     }
+    }
+   ],
+   "summary": "PostgreSQL.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.pytest",
+   "package": {
+    "any": {
+     "sha256": "278fbb4a80d10fc428bb7312cb9db91f68f29513a0a15ad3388c17b11febeb09",
+     "size": 1646,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/278fbb4a80d10fc428bb7312cb9db91f68f29513a0a15ad3388c17b11febeb09.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "pytest",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "pytest",
+     "languages": [
+      "python"
+     ],
+     "list": [
+      {
+       "literal": "--collect-only"
+      },
+      {
+       "literal": "-q"
+      }
+     ],
+     "recognize": [
+      [
+       "pytest"
+      ],
+      [
+       "python",
+       "-m",
+       "pytest"
+      ],
+      [
+       "python3",
+       "-m",
+       "pytest"
+      ]
+     ],
+     "report": "junit",
+     "run": [
+      {
+       "literal": "-v"
+      },
+      {
+       "literal": "--color=no"
+      },
+      {
+       "literal": "--junitxml"
+      },
+      {
+       "slot": "report-file"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "pytest"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "pytest.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.python",
+   "package": {
+    "any": {
+     "sha256": "f31ed5ec7e83dd4cc34fddc58cc6262d26644f0817e18098911c48c84656be39",
+     "size": 68380,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/f31ed5ec7e83dd4cc34fddc58cc6262d26644f0817e18098911c48c84656be39.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "types, problems and completion",
+     "args": [
+      "--stdio"
+     ],
+     "effects": [],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "pyright",
+     "label": "Python",
+     "language_id": "python",
+     "languages": [
+      "python"
+     ],
+     "source": {
+      "kind": "path",
+      "program": "pyright-langserver"
+     },
+     "teller": "pyright",
+     "version": [
+      "--version"
+     ]
+    }
+   ],
+   "summary": "Python.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.rspec",
+   "package": {
+    "any": {
+     "sha256": "4067849dd3f0c56a5b8e83294d8f88ef09321bc4b305b8665e77e33722c4a409",
+     "size": 1712,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4067849dd3f0c56a5b8e83294d8f88ef09321bc4b305b8665e77e33722c4a409.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "rspec",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "rspec",
+     "languages": [
+      "ruby"
+     ],
+     "list": [
+      {
+       "literal": "--dry-run"
+      },
+      {
+       "literal": "--format"
+      },
+      {
+       "literal": "json"
+      }
+     ],
+     "recognize": [
+      [
+       "rspec"
+      ]
+     ],
+     "report": "rspec",
+     "run": [
+      {
+       "literal": "--format"
+      },
+      {
+       "literal": "json"
+      },
+      {
+       "literal": "--out"
+      },
+      {
+       "slot": "report-file"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "rspec"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "RSpec.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.ruby",
+   "package": {
+    "any": {
+     "sha256": "b2083552efc731f6188889b495a96d0e3a72f620706cf1da907ba2a794a2bd47",
+     "size": 165679,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/b2083552efc731f6188889b495a96d0e3a72f620706cf1da907ba2a794a2bd47.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, navigation and completion",
+     "args": [],
+     "effects": [
+      "project-code",
+      "restore",
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "ruby-lsp",
+     "label": "Ruby",
+     "language_id": "ruby",
+     "languages": [
+      "ruby"
+     ],
+     "runs": "May run Bundler, install gems and load project code.",
+     "source": {
+      "kind": "path",
+      "program": "ruby-lsp"
+     }
+    }
+   ],
+   "summary": "Ruby.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.rust",
+   "package": {
+    "any": {
+     "sha256": "d4dd19655473a6c9e5fb7c54f988d2197406d36a2b0a671024720d735c14b967",
+     "size": 118513,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/d4dd19655473a6c9e5fb7c54f988d2197406d36a2b0a671024720d735c14b967.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "type hints, problems and completion",
+     "args": [],
+     "effects": [
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "rust-analyzer",
+     "initialization_options": {
+      "cargo": {
+       "buildScripts": {
+        "enable": false
+       }
+      },
+      "checkOnSave": false,
+      "files": {
+       "watcher": "server"
+      },
+      "procMacro": {
+       "enable": false
+      }
+     },
+     "label": "Rust",
+     "language_id": "rust",
+     "languages": [
+      "rust"
+     ],
+     "runs": "Cargo metadata may fetch dependencies and update the lockfile. Build scripts and proc macros stay off.",
+     "source": {
+      "kind": "path",
+      "program": "rust-analyzer"
+     },
+     "version": [
+      "--version"
+     ],
+     "vscode": {
+      "prefix": "rust-lang.rust-analyzer-",
+      "program": "server/rust-analyzer"
+     },
+     "zed": "rust-analyzer"
+    }
+   ],
+   "summary": "Rust.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.scala",
+   "package": {
+    "any": {
+     "sha256": "4487d8333d4e91bb1b383963e3bf5f799ffc215fee71cda395394adc7643cac6",
+     "size": 499852,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/4487d8333d4e91bb1b383963e3bf5f799ffc215fee71cda395394adc7643cac6.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "Scala.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.solidity",
+   "package": {
+    "any": {
+     "sha256": "d0a8ff8c37560e1d2c3a09806a3992be5571f08346b410076af1fc7b6fae9f8d",
+     "size": 50888,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/d0a8ff8c37560e1d2c3a09806a3992be5571f08346b410076af1fc7b6fae9f8d.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "Solidity.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.sql",
+   "package": {
+    "any": {
+     "sha256": "6da95c210d7ba564061c333fa1032b99288e03ae8451a2add8bccbe60ab64a0d",
+     "size": 923856,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/6da95c210d7ba564061c333fa1032b99288e03ae8451a2add8bccbe60ab64a0d.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, navigation and completion",
+     "args": [],
+     "effects": [
+      "database",
+      "network"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "sqls",
+     "label": "SQL",
+     "language_id": "sql",
+     "languages": [
+      "sql"
+     ],
+     "runs": "Can connect to databases from configuration and read their schemas.",
+     "source": {
+      "kind": "path",
+      "program": "sqls"
+     }
+    }
+   ],
+   "summary": "SQL.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.swift",
+   "package": {
+    "any": {
+     "sha256": "213d3f0cad8e118a76296117c99b7e5ce672cc7e5af0080d9f5ab616a0250ed1",
+     "size": 356895,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/213d3f0cad8e118a76296117c99b7e5ce672cc7e5af0080d9f5ab616a0250ed1.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, navigation and completion",
+     "args": [],
+     "effects": [
+      "project-code",
+      "build",
+      "restore",
+      "network",
+      "writes"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "sourcekit-lsp",
+     "label": "Swift",
+     "language_id": "swift",
+     "languages": [
+      "swift"
+     ],
+     "runs": "SwiftPM may evaluate the manifest, resolve packages and build code.",
+     "source": {
+      "kind": "path",
+      "program": "sourcekit-lsp"
+     }
+    }
+   ],
+   "summary": "Swift.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.swift-tests",
+   "package": {
+    "any": {
+     "sha256": "847b276327a00beb99b6b25460ef74a27870f2b3b06e2c7a3d77d9627a891ac3",
+     "size": 1661,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/847b276327a00beb99b6b25460ef74a27870f2b3b06e2c7a3d77d9627a891ac3.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "swift",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "swift-tests",
+     "languages": [
+      "swift"
+     ],
+     "list": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "list"
+      }
+     ],
+     "recognize": [
+      [
+       "swift",
+       "test"
+      ]
+     ],
+     "report": "swift",
+     "run": [
+      {
+       "literal": "test"
+      },
+      {
+       "literal": "--xunit-output"
+      },
+      {
+       "slot": "report-file"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "swift"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Swift tests.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.toml",
+   "package": {
+    "any": {
+     "sha256": "0658b0165bfbaf61ede45f16b6bf071ef530b64899544b899d0fdc5372d80dfc",
+     "size": 10670,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/0658b0165bfbaf61ede45f16b6bf071ef530b64899544b899d0fdc5372d80dfc.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems and completion from a file's schema",
+     "args": [
+      "lsp",
+      "stdio"
+     ],
+     "effects": [
+      "network"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "taplo",
+     "label": "TOML",
+     "language_id": "toml",
+     "languages": [
+      "toml"
+     ],
+     "runs": "May fetch schemas from the network.",
+     "source": {
+      "kind": "path",
+      "program": "taplo"
+     },
+     "version": [
+      "--version"
+     ],
+     "zed": "taplo"
+    }
+   ],
+   "summary": "TOML.",
+   "uses": [
+    "language",
+    "grammar",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.tsx",
+   "package": {
+    "any": {
+     "sha256": "ea154a1a222a5be54c2c0d7eea16ead39770d9c1e53103fa5e496620395b6749",
+     "size": 141664,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/ea154a1a222a5be54c2c0d7eea16ead39770d9c1e53103fa5e496620395b6749.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "TSX.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.typescript",
+   "package": {
+    "any": {
+     "sha256": "ce48c224c92ca9f8700bdede1a000d8ad19c1fba4e41e3e01919e99ea298378c",
+     "size": 139335,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/ce48c224c92ca9f8700bdede1a000d8ad19c1fba4e41e3e01919e99ea298378c.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "TypeScript.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.typst",
+   "package": {
+    "any": {
+     "sha256": "db1a797d3c022207855edca974081ee7d09bf8c209efa7e12d4ee4a9a7494b89",
+     "size": 1709,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/db1a797d3c022207855edca974081ee7d09bf8c209efa7e12d4ee4a9a7494b89.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "problems, hover and completion",
+     "args": [],
+     "effects": [],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "tinymist",
+     "label": "Typst",
+     "language_id": "typst",
+     "languages": [
+      "typst"
+     ],
+     "source": {
+      "kind": "path",
+      "program": "tinymist"
+     },
+     "version": [
+      "--version"
+     ],
+     "vscode": {
+      "prefix": "myriad-dreamin.tinymist-",
+      "program": "out/tinymist"
+     },
+     "zed": "tinymist"
+    }
+   ],
+   "summary": "Typst.",
+   "uses": [
+    "language",
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.unittest",
+   "package": {
+    "any": {
+     "sha256": "bebbb89aaa61469541429ba9cd35555ba95e00343d4350c868fb86ee45975959",
+     "size": 1657,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/bebbb89aaa61469541429ba9cd35555ba95e00343d4350c868fb86ee45975959.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "unittest",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "unittest",
+     "languages": [
+      "python"
+     ],
+     "recognize": [
+      [
+       "python",
+       "-m",
+       "unittest"
+      ],
+      [
+       "python3",
+       "-m",
+       "unittest"
+      ]
+     ],
+     "report": "python",
+     "run": [
+      {
+       "literal": "-m"
+      },
+      {
+       "literal": "unittest"
+      },
+      {
+       "literal": "-v"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "source": {
+      "kind": "path",
+      "program": "python"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Python unittest.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.vitest",
+   "package": {
+    "any": {
+     "sha256": "774045304bbbf172703d7bcab8842f722a9bf2086bd314ae0ee8320107ca86a1",
+     "size": 2259,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/774045304bbbf172703d7bcab8842f722a9bf2086bd314ae0ee8320107ca86a1.vsix"
+    }
+   },
+   "runners": [
+    {
+     "adapter": "vitest",
+     "effects": [
+      "project-code",
+      "build",
+      "network",
+      "writes"
+     ],
+     "id": "vitest",
+     "languages": [
+      "javascript",
+      "typescript",
+      "tsx"
+     ],
+     "list": [
+      {
+       "literal": "list"
+      },
+      {
+       "literal": "--json"
+      }
+     ],
+     "recognize": [
+      [
+       "vitest",
+       "run"
+      ]
+     ],
+     "report": "junit",
+     "run": [
+      {
+       "literal": "run"
+      },
+      {
+       "literal": "--reporter"
+      },
+      {
+       "literal": "junit"
+      },
+      {
+       "literal": "--outputFile"
+      },
+      {
+       "slot": "report-file"
+      }
+     ],
+     "runs": "Runs project tests and may build code, fetch dependencies and write reports.",
+     "scripts": [
+      "vitest"
+     ],
+     "source": {
+      "kind": "path",
+      "program": "vitest"
+     }
+    }
+   ],
+   "schema": 1,
+   "summary": "Vitest.",
+   "uses": [
+    "test-query",
+    "test-runner"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.web-servers",
+   "package": {
+    "any": {
+     "sha256": "6dffba165f8048d450d829fc57b190ce382bb3945e7a8809b797c4b7bf900a3d",
+     "size": 1418,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/6dffba165f8048d450d829fc57b190ce382bb3945e7a8809b797c4b7bf900a3d.vsix"
+    }
+   },
+   "schema": 1,
+   "servers": [
+    {
+     "adds": "type hints, problems and completion",
+     "args": [
+      "--stdio"
+     ],
+     "effects": [
+      "project-code"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "vtsls",
+     "initialization_options": {
+      "javascript": {
+       "inlayHints": {
+        "enumMemberValues": {
+         "enabled": true
+        },
+        "functionLikeReturnTypes": {
+         "enabled": true
+        },
+        "parameterNames": {
+         "enabled": "all",
+         "suppressWhenArgumentMatchesName": true
+        },
+        "parameterTypes": {
+         "enabled": true
+        },
+        "propertyDeclarationTypes": {
+         "enabled": true
+        },
+        "variableTypes": {
+         "enabled": true,
+         "suppressWhenTypeMatchesName": true
+        }
+       }
+      },
+      "typescript": {
+       "inlayHints": {
+        "enumMemberValues": {
+         "enabled": true
+        },
+        "functionLikeReturnTypes": {
+         "enabled": true
+        },
+        "parameterNames": {
+         "enabled": "all",
+         "suppressWhenArgumentMatchesName": true
+        },
+        "parameterTypes": {
+         "enabled": true
+        },
+        "propertyDeclarationTypes": {
+         "enabled": true
+        },
+        "variableTypes": {
+         "enabled": true,
+         "suppressWhenTypeMatchesName": true
+        }
+       }
+      }
+     },
+     "label": "TypeScript and JavaScript",
+     "language_id": "typescript",
+     "language_ids": {
+      "javascript": "javascript",
+      "jsx": "javascriptreact",
+      "tsx": "typescriptreact",
+      "typescript": "typescript"
+     },
+     "languages": [
+      "typescript",
+      "tsx",
+      "javascript"
+     ],
+     "runs": "TypeScript may load plugins from this project.",
+     "source": {
+      "kind": "path",
+      "program": "vtsls"
+     },
+     "version": [
+      "--version"
+     ],
+     "zed": "vtsls/node_modules/.bin"
+    },
+    {
+     "adds": "type hints, problems and completion",
+     "args": [
+      "--stdio"
+     ],
+     "effects": [
+      "project-code"
+     ],
+     "features": [
+      "hover",
+      "completion",
+      "definition",
+      "references",
+      "diagnostics",
+      "inlay-hints",
+      "code-actions"
+     ],
+     "id": "typescript-language-server",
+     "initialization_options": {
+      "preferences": {
+       "includeInlayEnumMemberValueHints": true,
+       "includeInlayFunctionLikeReturnTypeHints": true,
+       "includeInlayFunctionParameterTypeHints": true,
+       "includeInlayParameterNameHints": "all",
+       "includeInlayParameterNameHintsWhenArgumentMatchesName": false,
+       "includeInlayPropertyDeclarationTypeHints": true,
+       "includeInlayVariableTypeHints": true,
+       "includeInlayVariableTypeHintsWhenTypeMatchesName": false
+      }
+     },
+     "label": "TypeScript and JavaScript",
+     "language_id": "typescript",
+     "language_ids": {
+      "javascript": "javascript",
+      "jsx": "javascriptreact",
+      "tsx": "typescriptreact",
+      "typescript": "typescript"
+     },
+     "languages": [
+      "typescript",
+      "tsx",
+      "javascript"
+     ],
+     "runs": "May load this project’s TypeScript and plugins.",
+     "source": {
+      "kind": "path",
+      "program": "typescript-language-server"
+     },
+     "version": [
+      "--version"
+     ]
+    }
+   ],
+   "summary": "TypeScript and JavaScript language server.",
+   "uses": [
+    "server-profile"
+   ],
+   "version": "1.0.0"
+  },
+  {
+   "id": "pigit.yaml",
+   "package": {
+    "any": {
+     "sha256": "8d554db3bde482da48e9bc75d5dc31862a658be5cd462d2158c62e592fab25f5",
+     "size": 37360,
+     "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/languages/v1/packages/8d554db3bde482da48e9bc75d5dc31862a658be5cd462d2158c62e592fab25f5.vsix"
+    }
+   },
+   "schema": 1,
+   "summary": "YAML.",
+   "uses": [
+    "language",
+    "grammar"
+   ],
+   "version": "1.0.0"
+  }
+ ],
+ "format": 1
+}

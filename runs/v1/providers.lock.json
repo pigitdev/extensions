@@ -1,0 +1,92 @@
+[
+  {
+    "id": "pigit.run-cargo",
+    "version": "1.0.0",
+    "sha256": "7c74b5eb19d4cd6801a32a4a4638e24181f4f110c12382a91804fd946c12fa98"
+  },
+  {
+    "id": "pigit.run-node",
+    "version": "1.0.0",
+    "sha256": "e31b71345c15182ba6269f9b65792f2c8a85e18ddf645172e901d2275fa2189d"
+  },
+  {
+    "id": "pigit.run-python",
+    "version": "1.0.0",
+    "sha256": "3bd32fcbdfbdb6d36300ff37ed120b2801308e1248f5b094f385288dca73db24"
+  },
+  {
+    "id": "pigit.run-just",
+    "version": "1.0.0",
+    "sha256": "12cdc09cc35cc6bf4e3bd9437d5ce13937600f73272850156471ff452ab5a559"
+  },
+  {
+    "id": "pigit.run-make",
+    "version": "1.0.0",
+    "sha256": "5ebbe173dae0118fc083ce379aaca92be7eddbc5f4bd38c38830cd11bba98b6e"
+  },
+  {
+    "id": "pigit.run-go",
+    "version": "1.0.0",
+    "sha256": "bece12d6931abd2a3e3c5f4ccfc6e2e4c633c45808bd57f61098225a40b32411"
+  },
+  {
+    "id": "pigit.run-deno",
+    "version": "1.0.0",
+    "sha256": "32002935e269462c124f2a9040f1062a1f57d690206f9312eaeebce89d142a63"
+  },
+  {
+    "id": "pigit.run-task",
+    "version": "1.0.0",
+    "sha256": "8c2182790e8151c54b92be34e69b91b66696c8ce7f17d3a81e7f37f0f2ba314b"
+  },
+  {
+    "id": "pigit.run-jvm",
+    "version": "1.0.0",
+    "sha256": "e074206cfe87be91fca439a2609a6244b1ddb95ff891f1791746c040642626d6"
+  },
+  {
+    "id": "pigit.run-composer",
+    "version": "1.0.0",
+    "sha256": "3d43c4247212394b14a24154fe2a8df6f80953220bff1ace648eef372b048609"
+  },
+  {
+    "id": "pigit.run-dotnet",
+    "version": "1.0.0",
+    "sha256": "689d73cc07164d28dfd63e4e466f61700abf4a3e4c2d7d9c48c7ebbad085bfb9"
+  },
+  {
+    "id": "pigit.run-ctest",
+    "version": "1.0.0",
+    "sha256": "fce4bfd43f4fc98b2d2760da1dd3e0328feefcaa2fc83386e59363efcc2a646e"
+  },
+  {
+    "id": "pigit.run-phpunit",
+    "version": "1.0.0",
+    "sha256": "0f052809ad08ca07f7fe395e7dc0bc516ad1485d717473c6b76b40077c4d41c7"
+  },
+  {
+    "id": "pigit.run-ruby",
+    "version": "1.0.0",
+    "sha256": "95e581f1eca5388d13a17b4f4bc7141bf8f973aa8f43c08f8cc4789b6225929d"
+  },
+  {
+    "id": "pigit.run-swift",
+    "version": "1.0.0",
+    "sha256": "9eeb88a4b5bf53fc4f1b242184aa3f522f67af32c923baae59b770fb1d4a6bf4"
+  },
+  {
+    "id": "pigit.run-dart",
+    "version": "1.0.0",
+    "sha256": "34e73d5af88185f7c5dbbe370c1af4126a569595f2d3a9a12dac037e448ea7d6"
+  },
+  {
+    "id": "pigit.run-sql",
+    "version": "1.0.0",
+    "sha256": "8caba873b0e0b9e918fef5b74913b4a16041432c0a5a3a6b1a885422bbef5fda"
+  },
+  {
+    "id": "pigit.run-mix",
+    "version": "1.0.0",
+    "sha256": "21d858447d39d10c052760c84da3a414636727bdc337329691db58d25df2ea00"
+  }
+]

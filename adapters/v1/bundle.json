@@ -1,0 +1,633 @@
+{
+ "format": 1,
+ "sets": [
+  {
+   "id": "pigit.adapters",
+   "version": "1.0.0",
+   "revision": 1,
+   "adapters": [
+    {
+     "kind": "resource",
+     "id": "argo-application",
+     "object": "Application",
+     "group": "argoproj.io",
+     "plural": "applications",
+     "title": "Argo CD applications",
+     "phase": [
+      "/status/health/status"
+     ],
+     "well": [
+      "Healthy"
+     ],
+     "coming": [
+      "Progressing",
+      "Suspended"
+     ],
+     "wrong": [
+      "Degraded",
+      "Missing"
+     ],
+     "shows": [
+      "/status/sync/status"
+     ]
+    },
+    {
+     "kind": "resource",
+     "id": "argo-rollout",
+     "object": "Rollout",
+     "group": "argoproj.io",
+     "plural": "rollouts",
+     "title": "Rollouts",
+     "pods": "/spec/selector",
+     "phase": [
+      "/status/phase"
+     ],
+     "coming": [
+      "Progressing",
+      "Paused"
+     ],
+     "wrong": [
+      "Degraded"
+     ],
+     "counts": {
+      "ready": "/status/availableReplicas",
+      "wanted": "/spec/replicas",
+      "new": "/status/updatedReplicas"
+     }
+    },
+    {
+     "kind": "resource",
+     "id": "certificate",
+     "object": "Certificate",
+     "group": "cert-manager.io",
+     "plural": "certificates",
+     "title": "Certificates",
+     "conditions": [
+      "Ready"
+     ],
+     "shows": [
+      "/spec/dnsNames/0"
+     ]
+    },
+    {
+     "kind": "image",
+     "id": "clickhouse",
+     "name": "ClickHouse",
+     "images": [
+      "clickhouse",
+      "clickhouse/clickhouse-server"
+     ],
+     "port": 8123,
+     "pages": [
+      8123
+     ]
+    },
+    {
+     "kind": "engine",
+     "id": "docker",
+     "name": "Docker",
+     "program": "docker",
+     "compose": [
+      "compose",
+      "--ansi",
+      "never"
+     ],
+     "quiet": [
+      "exec"
+     ],
+     "asks": {
+      "version": [
+       "version",
+       "--format",
+       "{{json .}}"
+      ],
+      "list": [
+       "ps",
+       "--all",
+       "--quiet",
+       "--no-trunc"
+      ],
+      "inspect": [
+       "container",
+       "inspect"
+      ],
+      "events": [
+       "events",
+       "--filter",
+       "type=container",
+       "--format",
+       "{{json .}}"
+      ],
+      "stats": [
+       "stats",
+       "--no-stream",
+       "--format",
+       "{{json .}}"
+      ],
+      "images": [
+       "image",
+       "ls",
+       "--format",
+       "{{.Repository}}:{{.Tag}}\t{{.Size}}\t{{.CreatedSince}}"
+      ]
+     },
+     "says": {
+      "server": [
+       "/Server"
+      ],
+      "version": [
+       "/Server/Version"
+      ],
+      "parts": [
+       "/Server/Components"
+      ],
+      "id": [
+       "/Id"
+      ],
+      "name": [
+       "/Name"
+      ],
+      "image": [
+       "/Config/Image"
+      ],
+      "labels": [
+       "/Config/Labels"
+      ],
+      "variables": [
+       "/Config/Env"
+      ],
+      "entrypoint": [
+       "/Config/Entrypoint"
+      ],
+      "command": [
+       "/Config/Cmd"
+      ],
+      "ports": [
+       "/NetworkSettings/Ports"
+      ],
+      "mounts": [
+       "/Mounts"
+      ],
+      "networks": [
+       "/NetworkSettings/Networks"
+      ],
+      "status": [
+       "/State/Status"
+      ],
+      "health": [
+       "/State/Health/Status"
+      ],
+      "checks": [
+       "/State/Health/Log"
+      ],
+      "code": [
+       "/State/ExitCode"
+      ],
+      "error": [
+       "/State/Error"
+      ],
+      "out-of-memory": [
+       "/State/OOMKilled"
+      ],
+      "restarts": [
+       "/RestartCount"
+      ],
+      "policy": [
+       "/HostConfig/RestartPolicy/Name"
+      ],
+      "made": [
+       "/Created"
+      ],
+      "started": [
+       "/State/StartedAt"
+      ],
+      "ended": [
+       "/State/FinishedAt"
+      ],
+      "cpus": [
+       "/HostConfig/NanoCpus"
+      ],
+      "memory": [
+       "/HostConfig/Memory"
+      ],
+      "terminal": [
+       "/Config/Tty"
+      ],
+      "used-by": [
+       "/Name"
+      ],
+      "used-cpu": [
+       "/CPUPerc"
+      ],
+      "used-memory": [
+       "/MemUsage"
+      ],
+      "used-share": [
+       "/MemPerc"
+      ],
+      "used-network": [
+       "/NetIO"
+      ],
+      "used-disk": [
+       "/BlockIO"
+      ],
+      "happened": [
+       "/Action",
+       "/status"
+      ],
+      "happened-labels": [
+       "/Actor/Attributes"
+      ],
+      "happened-code": [
+       "/Actor/Attributes/exitCode"
+      ],
+      "happened-at": [
+       "/timeNano"
+      ]
+     },
+     "stands": {
+      "running": "runs",
+      "restarting": "restarts",
+      "paused": "paused",
+      "exited": "ended",
+      "dead": "ended"
+     },
+     "happens": {
+      "start": "starts",
+      "die": "ends",
+      "oom": "starves",
+      "pause": "pauses",
+      "unpause": "goes-on",
+      "health_status: healthy": "well",
+      "health_status: unhealthy": "unwell"
+     }
+    },
+    {
+     "kind": "image",
+     "id": "elasticsearch",
+     "name": "Elasticsearch",
+     "images": [
+      "elasticsearch",
+      "elasticsearch/elasticsearch",
+      "opensearchproject/opensearch"
+     ],
+     "port": 9200,
+     "pages": [
+      9200
+     ]
+    },
+    {
+     "kind": "resource",
+     "id": "external-secret",
+     "object": "ExternalSecret",
+     "group": "external-secrets.io",
+     "plural": "externalsecrets",
+     "title": "External secrets",
+     "conditions": [
+      "Ready"
+     ]
+    },
+    {
+     "kind": "resource",
+     "id": "flux-helm-release",
+     "object": "HelmRelease",
+     "group": "helm.toolkit.fluxcd.io",
+     "plural": "helmreleases",
+     "title": "Helm releases by Flux",
+     "conditions": [
+      "Ready"
+     ],
+     "shows": [
+      "/spec/chart/spec/chart"
+     ]
+    },
+    {
+     "kind": "resource",
+     "id": "flux-kustomization",
+     "object": "Kustomization",
+     "group": "kustomize.toolkit.fluxcd.io",
+     "plural": "kustomizations",
+     "title": "Kustomizations by Flux",
+     "conditions": [
+      "Ready"
+     ],
+     "shows": [
+      "/spec/path"
+     ]
+    },
+    {
+     "kind": "resource",
+     "id": "gateway",
+     "object": "Gateway",
+     "group": "gateway.networking.k8s.io",
+     "plural": "gateways",
+     "title": "Gateways",
+     "conditions": [
+      "Programmed",
+      "Accepted"
+     ],
+     "shows": [
+      "/status/addresses/0/value"
+     ]
+    },
+    {
+     "kind": "resource",
+     "id": "http-route",
+     "object": "HTTPRoute",
+     "group": "gateway.networking.k8s.io",
+     "plural": "httproutes",
+     "title": "HTTP routes",
+     "shows": [
+      "/spec/hostnames/0"
+     ]
+    },
+    {
+     "kind": "image",
+     "id": "kafka",
+     "name": "Kafka",
+     "images": [
+      "apache/kafka",
+      "bitnami/kafka",
+      "confluentinc/cp-kafka",
+      "redpandadata/redpanda"
+     ],
+     "port": 9092
+    },
+    {
+     "kind": "resource",
+     "id": "keda-scaled-object",
+     "object": "ScaledObject",
+     "group": "keda.sh",
+     "plural": "scaledobjects",
+     "title": "Scaled objects",
+     "conditions": [
+      "Ready"
+     ],
+     "shows": [
+      "/spec/scaleTargetRef/name"
+     ]
+    },
+    {
+     "kind": "resource",
+     "id": "knative-service",
+     "object": "Service",
+     "group": "serving.knative.dev",
+     "plural": "services",
+     "title": "Knative services",
+     "pods": "serving.knative.dev/service",
+     "conditions": [
+      "Ready"
+     ],
+     "shows": [
+      "/status/url"
+     ]
+    },
+    {
+     "kind": "image",
+     "id": "mailpit",
+     "name": "Mailpit",
+     "images": [
+      "axllent/mailpit"
+     ],
+     "port": 1025,
+     "pages": [
+      8025
+     ]
+    },
+    {
+     "kind": "image",
+     "id": "memcached",
+     "name": "Memcached",
+     "images": [
+      "memcached"
+     ],
+     "port": 11211
+    },
+    {
+     "kind": "image",
+     "id": "minio",
+     "name": "MinIO",
+     "images": [
+      "minio/minio"
+     ],
+     "port": 9001,
+     "pages": [
+      9001
+     ]
+    },
+    {
+     "kind": "image",
+     "id": "mongo",
+     "name": "MongoDB",
+     "images": [
+      "mongo",
+      "mongodb/mongodb-community-server"
+     ],
+     "port": 27017
+    },
+    {
+     "kind": "image",
+     "id": "mssql",
+     "name": "SQL Server",
+     "images": [
+      "mssql/server"
+     ],
+     "port": 1433
+    },
+    {
+     "kind": "image",
+     "id": "mysql",
+     "name": "MySQL",
+     "images": [
+      "mysql",
+      "mariadb",
+      "percona"
+     ],
+     "port": 3306,
+     "connects": {
+      "driver": "mysql",
+      "user": [
+       "MYSQL_USER",
+       "MARIADB_USER"
+      ],
+      "user-else": "root",
+      "password": [
+       "MYSQL_PASSWORD",
+       "MARIADB_PASSWORD",
+       "MYSQL_ROOT_PASSWORD",
+       "MARIADB_ROOT_PASSWORD"
+      ],
+      "database": [
+       "MYSQL_DATABASE",
+       "MARIADB_DATABASE"
+      ]
+     }
+    },
+    {
+     "kind": "image",
+     "id": "nats",
+     "name": "NATS",
+     "images": [
+      "nats"
+     ],
+     "port": 4222,
+     "pages": [
+      8222
+     ]
+    },
+    {
+     "kind": "engine",
+     "id": "podman",
+     "name": "Podman",
+     "program": "podman",
+     "known-by": [
+      "Podman"
+     ],
+     "like": "docker",
+     "asks": {
+      "stats": [
+       "stats",
+       "--no-stream",
+       "--format",
+       "json"
+      ]
+     },
+     "says": {
+      "server": [
+       "/Server",
+       "/Client"
+      ],
+      "version": [
+       "/Server/Version",
+       "/Client/Version"
+      ],
+      "health": [
+       "/State/Health/Status",
+       "/State/Healthcheck/Status"
+      ],
+      "checks": [
+       "/State/Health/Log",
+       "/State/Healthcheck/Log"
+      ],
+      "used-by": [
+       "/name",
+       "/Name"
+      ],
+      "used-cpu": [
+       "/cpu_percent",
+       "/CPUPerc"
+      ],
+      "used-memory": [
+       "/mem_usage",
+       "/MemUsage"
+      ],
+      "used-share": [
+       "/mem_percent",
+       "/MemPerc"
+      ],
+      "used-network": [
+       "/net_io",
+       "/NetIO"
+      ],
+      "used-disk": [
+       "/block_io",
+       "/BlockIO"
+      ],
+      "happened": [
+       "/HealthStatus",
+       "/Action",
+       "/Status",
+       "/status"
+      ],
+      "happened-labels": [
+       "/Actor/Attributes",
+       "/Attributes"
+      ],
+      "happened-code": [
+       "/Actor/Attributes/exitCode",
+       "/ContainerExitCode"
+      ],
+      "happened-at": [
+       "/timeNano",
+       "/TimeNano"
+      ]
+     },
+     "stands": {
+      "stopped": "ended",
+      "stopping": "runs"
+     },
+     "happens": {
+      "died": "ends",
+      "healthy": "well",
+      "unhealthy": "unwell"
+     }
+    },
+    {
+     "kind": "resource",
+     "id": "postgres-cluster",
+     "object": "Cluster",
+     "group": "postgresql.cnpg.io",
+     "plural": "clusters",
+     "title": "Postgres clusters",
+     "pods": "cnpg.io/cluster",
+     "counts": {
+      "ready": "/status/readyInstances",
+      "wanted": "/spec/instances"
+     }
+    },
+    {
+     "kind": "image",
+     "id": "postgres",
+     "name": "PostgreSQL",
+     "images": [
+      "postgres",
+      "pgvector/pgvector",
+      "postgis/postgis",
+      "timescale/timescaledb",
+      "supabase/postgres"
+     ],
+     "port": 5432,
+     "connects": {
+      "driver": "postgres",
+      "user": [
+       "POSTGRES_USER"
+      ],
+      "user-else": "postgres",
+      "password": [
+       "POSTGRES_PASSWORD"
+      ],
+      "database": [
+       "POSTGRES_DB",
+       "POSTGRES_USER"
+      ],
+      "database-else": "postgres"
+     }
+    },
+    {
+     "kind": "image",
+     "id": "rabbitmq",
+     "name": "RabbitMQ",
+     "images": [
+      "rabbitmq"
+     ],
+     "port": 5672,
+     "pages": [
+      15672
+     ]
+    },
+    {
+     "kind": "image",
+     "id": "redis",
+     "name": "Redis",
+     "images": [
+      "redis",
+      "valkey/valkey",
+      "redis/redis-stack-server",
+      "eqalpha/keydb"
+     ],
+     "port": 6379
+    }
+   ]
+  }
+ ]
+}

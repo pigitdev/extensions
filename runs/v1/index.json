@@ -1,0 +1,880 @@
+{
+  "format": 1,
+  "extensions": [
+    {
+      "id": "pigit.run-cargo",
+      "publisher": "pigit",
+      "name": "run-cargo",
+      "version": "1.0.0",
+      "displayName": "Cargo Run provider",
+      "summary": "Discover Cargo project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "cargo",
+            "label": "Cargo",
+            "runs": "Runs Cargo project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/7c74b5eb19d4cd6801a32a4a4638e24181f4f110c12382a91804fd946c12fa98.vsix",
+          "sha256": "7c74b5eb19d4cd6801a32a4a4638e24181f4f110c12382a91804fd946c12fa98",
+          "size": 2935
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-composer",
+      "publisher": "pigit",
+      "name": "run-composer",
+      "version": "1.0.0",
+      "displayName": "Composer Run provider",
+      "summary": "Discover Composer project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "composer",
+            "label": "Composer",
+            "runs": "Runs Composer project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/3d43c4247212394b14a24154fe2a8df6f80953220bff1ace648eef372b048609.vsix",
+          "sha256": "3d43c4247212394b14a24154fe2a8df6f80953220bff1ace648eef372b048609",
+          "size": 2959
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-ctest",
+      "publisher": "pigit",
+      "name": "run-ctest",
+      "version": "1.0.0",
+      "displayName": "CTest Run provider",
+      "summary": "Discover CTest project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "ctest",
+            "label": "CTest",
+            "runs": "Runs CTest project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/fce4bfd43f4fc98b2d2760da1dd3e0328feefcaa2fc83386e59363efcc2a646e.vsix",
+          "sha256": "fce4bfd43f4fc98b2d2760da1dd3e0328feefcaa2fc83386e59363efcc2a646e",
+          "size": 2939
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-dart",
+      "publisher": "pigit",
+      "name": "run-dart",
+      "version": "1.0.0",
+      "displayName": "Dart Run provider",
+      "summary": "Discover Dart project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "dart",
+            "label": "Dart",
+            "runs": "Runs Dart project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/34e73d5af88185f7c5dbbe370c1af4126a569595f2d3a9a12dac037e448ea7d6.vsix",
+          "sha256": "34e73d5af88185f7c5dbbe370c1af4126a569595f2d3a9a12dac037e448ea7d6",
+          "size": 2930
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-deno",
+      "publisher": "pigit",
+      "name": "run-deno",
+      "version": "1.0.0",
+      "displayName": "Deno Run provider",
+      "summary": "Discover Deno project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "deno",
+            "label": "Deno",
+            "runs": "Runs Deno project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/32002935e269462c124f2a9040f1062a1f57d690206f9312eaeebce89d142a63.vsix",
+          "sha256": "32002935e269462c124f2a9040f1062a1f57d690206f9312eaeebce89d142a63",
+          "size": 3000
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-dotnet",
+      "publisher": "pigit",
+      "name": "run-dotnet",
+      "version": "1.0.0",
+      "displayName": ".NET Run provider",
+      "summary": "Discover .NET project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "dotnet",
+            "label": ".NET",
+            "runs": "Runs .NET project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/689d73cc07164d28dfd63e4e466f61700abf4a3e4c2d7d9c48c7ebbad085bfb9.vsix",
+          "sha256": "689d73cc07164d28dfd63e4e466f61700abf4a3e4c2d7d9c48c7ebbad085bfb9",
+          "size": 2858
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-go",
+      "publisher": "pigit",
+      "name": "run-go",
+      "version": "1.0.0",
+      "displayName": "Go Run provider",
+      "summary": "Discover Go project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "go",
+            "label": "Go",
+            "runs": "Runs Go project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/bece12d6931abd2a3e3c5f4ccfc6e2e4c633c45808bd57f61098225a40b32411.vsix",
+          "sha256": "bece12d6931abd2a3e3c5f4ccfc6e2e4c633c45808bd57f61098225a40b32411",
+          "size": 2910
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-just",
+      "publisher": "pigit",
+      "name": "run-just",
+      "version": "1.0.0",
+      "displayName": "Just Run provider",
+      "summary": "Discover Just project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "just",
+            "label": "Just",
+            "runs": "Runs Just project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/12cdc09cc35cc6bf4e3bd9437d5ce13937600f73272850156471ff452ab5a559.vsix",
+          "sha256": "12cdc09cc35cc6bf4e3bd9437d5ce13937600f73272850156471ff452ab5a559",
+          "size": 2979
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-jvm",
+      "publisher": "pigit",
+      "name": "run-jvm",
+      "version": "1.0.0",
+      "displayName": "Gradle and Maven Run provider",
+      "summary": "Discover Gradle and Maven project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "jvm",
+            "label": "Gradle and Maven",
+            "runs": "Runs Gradle and Maven project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes",
+              "project-executable"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/e074206cfe87be91fca439a2609a6244b1ddb95ff891f1791746c040642626d6.vsix",
+          "sha256": "e074206cfe87be91fca439a2609a6244b1ddb95ff891f1791746c040642626d6",
+          "size": 3229
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-make",
+      "publisher": "pigit",
+      "name": "run-make",
+      "version": "1.0.0",
+      "displayName": "Make Run provider",
+      "summary": "Discover Make project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "make",
+            "label": "Make",
+            "runs": "Runs Make project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/5ebbe173dae0118fc083ce379aaca92be7eddbc5f4bd38c38830cd11bba98b6e.vsix",
+          "sha256": "5ebbe173dae0118fc083ce379aaca92be7eddbc5f4bd38c38830cd11bba98b6e",
+          "size": 2981
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-mise",
+      "publisher": "pigit",
+      "name": "run-mise",
+      "version": "1.0.0",
+      "displayName": "Mise Run provider",
+      "summary": "Discover Mise project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "mise-tasks",
+            "label": "Mise",
+            "runs": "Runs Mise project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/0c7849533d54316e0b5a16ee6c293f32d5c806e59c7773d48fce547c784eafba.vsix",
+          "sha256": "0c7849533d54316e0b5a16ee6c293f32d5c806e59c7773d48fce547c784eafba",
+          "size": 3137
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-mix",
+      "publisher": "pigit",
+      "name": "run-mix",
+      "version": "1.0.0",
+      "displayName": "Mix Run provider",
+      "summary": "Discover Mix project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "test",
+            "label": "Mix",
+            "runs": "Runs Mix project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          },
+          {
+            "id": "compile",
+            "label": "Mix",
+            "runs": "Runs Mix project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/21d858447d39d10c052760c84da3a414636727bdc337329691db58d25df2ea00.vsix",
+          "sha256": "21d858447d39d10c052760c84da3a414636727bdc337329691db58d25df2ea00",
+          "size": 3498
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-node",
+      "publisher": "pigit",
+      "name": "run-node",
+      "version": "1.0.0",
+      "displayName": "Node Run provider",
+      "summary": "Discover Node project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "node",
+            "label": "Node",
+            "runs": "Runs Node project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes",
+              "project-executable"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/e31b71345c15182ba6269f9b65792f2c8a85e18ddf645172e901d2275fa2189d.vsix",
+          "sha256": "e31b71345c15182ba6269f9b65792f2c8a85e18ddf645172e901d2275fa2189d",
+          "size": 2962
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-phpunit",
+      "publisher": "pigit",
+      "name": "run-phpunit",
+      "version": "1.0.0",
+      "displayName": "PHPUnit Run provider",
+      "summary": "Discover PHPUnit project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "phpunit",
+            "label": "PHPUnit",
+            "runs": "Runs PHPUnit project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes",
+              "project-executable"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/0f052809ad08ca07f7fe395e7dc0bc516ad1485d717473c6b76b40077c4d41c7.vsix",
+          "sha256": "0f052809ad08ca07f7fe395e7dc0bc516ad1485d717473c6b76b40077c4d41c7",
+          "size": 3016
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-python",
+      "publisher": "pigit",
+      "name": "run-python",
+      "version": "1.0.0",
+      "displayName": "Python Run provider",
+      "summary": "Discover Python project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "python",
+            "label": "Python",
+            "runs": "Runs Python project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/3bd32fcbdfbdb6d36300ff37ed120b2801308e1248f5b094f385288dca73db24.vsix",
+          "sha256": "3bd32fcbdfbdb6d36300ff37ed120b2801308e1248f5b094f385288dca73db24",
+          "size": 2946
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-ruby",
+      "publisher": "pigit",
+      "name": "run-ruby",
+      "version": "1.0.0",
+      "displayName": "Ruby Run provider",
+      "summary": "Discover Ruby project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "ruby",
+            "label": "Ruby",
+            "runs": "Runs Ruby project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes",
+              "project-executable"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/95e581f1eca5388d13a17b4f4bc7141bf8f973aa8f43c08f8cc4789b6225929d.vsix",
+          "sha256": "95e581f1eca5388d13a17b4f4bc7141bf8f973aa8f43c08f8cc4789b6225929d",
+          "size": 2886
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-sql",
+      "publisher": "pigit",
+      "name": "run-sql",
+      "version": "1.0.0",
+      "displayName": "SQL Run provider",
+      "summary": "Discover SQL project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "sql",
+            "label": "SQL",
+            "runs": "Runs SQL project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/8caba873b0e0b9e918fef5b74913b4a16041432c0a5a3a6b1a885422bbef5fda.vsix",
+          "sha256": "8caba873b0e0b9e918fef5b74913b4a16041432c0a5a3a6b1a885422bbef5fda",
+          "size": 2848
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-swift",
+      "publisher": "pigit",
+      "name": "run-swift",
+      "version": "1.0.0",
+      "displayName": "Swift Run provider",
+      "summary": "Discover Swift project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "test",
+            "label": "Swift",
+            "runs": "Runs Swift project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/9eeb88a4b5bf53fc4f1b242184aa3f522f67af32c923baae59b770fb1d4a6bf4.vsix",
+          "sha256": "9eeb88a4b5bf53fc4f1b242184aa3f522f67af32c923baae59b770fb1d4a6bf4",
+          "size": 3006
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-task",
+      "publisher": "pigit",
+      "name": "run-task",
+      "version": "1.0.0",
+      "displayName": "Task Run provider",
+      "summary": "Discover Task project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "task",
+            "label": "Task",
+            "runs": "Runs Task project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/8c2182790e8151c54b92be34e69b91b66696c8ce7f17d3a81e7f37f0f2ba314b.vsix",
+          "sha256": "8c2182790e8151c54b92be34e69b91b66696c8ce7f17d3a81e7f37f0f2ba314b",
+          "size": 2991
+        }
+      },
+      "icon": null
+    },
+    {
+      "id": "pigit.run-turbo",
+      "publisher": "pigit",
+      "name": "run-turbo",
+      "version": "1.0.0",
+      "displayName": "Turbo Run provider",
+      "summary": "Discover Turbo project tasks in Run.",
+      "licence": "SEE LICENSE IN LICENSE",
+      "repository": null,
+      "uses": [
+        "run-detectors"
+      ],
+      "brings": {
+        "run-detectors": [
+          {
+            "id": "turbo-tasks",
+            "label": "Turbo",
+            "runs": "Runs Turbo project tasks that may write files or use the network.",
+            "effects": [
+              "project-code",
+              "build",
+              "network",
+              "writes"
+            ]
+          }
+        ]
+      },
+      "leftOut": {
+        "script": false,
+        "settings": false,
+        "commands": 0,
+        "grammars": 0,
+        "fontIcons": 0
+      },
+      "packages": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/pigitdev/extensions/index/runs/v1/bbdf7da18bd36b4364c2e2b4e5b90f6c196f3ab95a687de541f4bbc98ac5b551.vsix",
+          "sha256": "bbdf7da18bd36b4364c2e2b4e5b90f6c196f3ab95a687de541f4bbc98ac5b551",
+          "size": 3146
+        }
+      },
+      "icon": null
+    }
+  ]
+}

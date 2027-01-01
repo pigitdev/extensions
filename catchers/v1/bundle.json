@@ -1,0 +1,1445 @@
+{
+ "format": 1,
+ "sets": [
+  {
+   "id": "pigit.catchers",
+   "version": "1.2.0",
+   "revision": 1,
+   "catchers": [
+    {
+     "id": "bash",
+     "kind": "shell",
+     "shell": {
+      "variable": "BASH_ENV",
+      "file": "bash",
+      "files": {
+       "bash": "# PiGit's, for the shells of an agent it started: bash reads it before a command or a script.\nif [ -r \"${PIGIT_BASH_ENV-}\" ]; then . \"$PIGIT_BASH_ENV\"; fi\n. \"${BASH_SOURCE[0]%/*}/first\"\n",
+       "first": "# PiGit's folder first on PATH, once.\n_pigit=\":$PATH:\"\nwhile case $_pigit in *\":$PIGIT_FRONT:\"*) ;; *) false ;; esac; do\n  _pigit=\"${_pigit%%\":$PIGIT_FRONT:\"*}:${_pigit#*\":$PIGIT_FRONT:\"}\"\ndone\n_pigit=${_pigit#:}\nexport PATH=\"$PIGIT_FRONT:${_pigit%:}\"\nunset _pigit\n"
+      }
+     }
+    },
+    {
+     "id": "bun",
+     "kind": "tests",
+     "begins": [
+      [
+       "bun",
+       "test"
+      ]
+     ],
+     "why": "before",
+     "results": [
+      {
+       "says": "passed",
+       "line": "^\\(pass\\) (?<name>.+?)( \\[[0-9.]+m?s\\])?$"
+      },
+      {
+       "says": "failed",
+       "line": "^\\(fail\\) (?<name>.+?)( \\[[0-9.]+m?s\\])?$"
+      },
+      {
+       "says": "skipped",
+       "line": "^\\((skip|todo)\\) .+"
+      },
+      {
+       "says": "counts",
+       "line": "^Ran [0-9]+ tests? across [0-9]+ files?[.] \\[(?<took>[^\\]]+)\\]"
+      }
+     ]
+    },
+    {
+     "id": "ctest",
+     "kind": "tests",
+     "begins": [
+      [
+       "ctest"
+      ]
+     ],
+     "results": [
+      {
+       "says": "passed",
+       "line": "^ *[0-9]+/[0-9]+ Test +#[0-9]+: (?<name>.+?) [.]+ +Passed"
+      },
+      {
+       "says": "failed",
+       "line": "^ *[0-9]+/[0-9]+ Test +#[0-9]+: (?<name>.+?) [.]+[*]{3}(Failed|Timeout|Exception)"
+      },
+      {
+       "says": "skipped",
+       "line": "^ *[0-9]+/[0-9]+ Test +#[0-9]+: .+? [.]+[*]{3}(Not Run|Skipped)"
+      },
+      {
+       "says": "counts",
+       "line": "^Total Test time \\(real\\) = +(?<took>[0-9.]+ sec)"
+      }
+     ]
+    },
+    {
+     "id": "curl",
+     "kind": "request",
+     "begins": [
+      [
+       "curl"
+      ]
+     ],
+     "rest": "address",
+     "heads": "-D",
+     "first": [
+      "-q",
+      "--disable"
+     ],
+     "takes": [
+      "--abstract-unix-socket",
+      "--alt-svc",
+      "--aws-sigv4",
+      "--cacert",
+      "--capath",
+      "-E",
+      "--cert",
+      "--cert-type",
+      "--ciphers",
+      "-K",
+      "--config",
+      "--connect-timeout",
+      "--connect-to",
+      "-C",
+      "--continue-at",
+      "-b",
+      "--cookie",
+      "-c",
+      "--cookie-jar",
+      "--create-file-mode",
+      "--crlfile",
+      "--curves",
+      "-d",
+      "--data",
+      "--data-ascii",
+      "--data-binary",
+      "--data-raw",
+      "--data-urlencode",
+      "--delegation",
+      "--dns-interface",
+      "--dns-ipv4-addr",
+      "--dns-ipv6-addr",
+      "--dns-servers",
+      "--doh-url",
+      "-D",
+      "--dump-header",
+      "--ech",
+      "--egd-file",
+      "--engine",
+      "--etag-compare",
+      "--etag-save",
+      "--expect100-timeout",
+      "-F",
+      "--form",
+      "--form-string",
+      "--ftp-account",
+      "--ftp-alternative-to-user",
+      "--ftp-method",
+      "-P",
+      "--ftp-port",
+      "--ftp-ssl-ccc-mode",
+      "--happy-eyeballs-timeout-ms",
+      "--haproxy-clientip",
+      "-H",
+      "--header",
+      "--hostpubmd5",
+      "--hostpubsha256",
+      "--hsts",
+      "--interface",
+      "--ip-tos",
+      "--ipfs-gateway",
+      "--json",
+      "--keepalive-cnt",
+      "--keepalive-time",
+      "--key",
+      "--key-type",
+      "--krb",
+      "--libcurl",
+      "--limit-rate",
+      "--local-port",
+      "--login-options",
+      "--mail-auth",
+      "--mail-from",
+      "--mail-rcpt",
+      "--max-filesize",
+      "--max-redirs",
+      "-m",
+      "--max-time",
+      "--netrc-file",
+      "--noproxy",
+      "--oauth2-bearer",
+      "-o",
+      "--output",
+      "--output-dir",
+      "--parallel-max",
+      "--pass",
+      "--pinnedpubkey",
+      "--preproxy",
+      "--proto",
+      "--proto-default",
+      "--proto-redir",
+      "-x",
+      "--proxy",
+      "--proxy-cacert",
+      "--proxy-capath",
+      "--proxy-cert",
+      "--proxy-cert-type",
+      "--proxy-ciphers",
+      "--proxy-crlfile",
+      "--proxy-header",
+      "--proxy-key",
+      "--proxy-key-type",
+      "--proxy-pass",
+      "--proxy-pinnedpubkey",
+      "--proxy-service-name",
+      "--proxy-tls13-ciphers",
+      "--proxy-tlsauthtype",
+      "--proxy-tlspassword",
+      "--proxy-tlsuser",
+      "-U",
+      "--proxy-user",
+      "--proxy1.0",
+      "--pubkey",
+      "-Q",
+      "--quote",
+      "--random-file",
+      "-r",
+      "--range",
+      "--rate",
+      "-e",
+      "--referer",
+      "-X",
+      "--request",
+      "--request-target",
+      "--resolve",
+      "--retry",
+      "--retry-delay",
+      "--retry-max-time",
+      "--sasl-authzid",
+      "--service-name",
+      "--sigalgs",
+      "--socks4",
+      "--socks4a",
+      "--socks5",
+      "--socks5-gssapi-service",
+      "--socks5-hostname",
+      "-Y",
+      "--speed-limit",
+      "-y",
+      "--speed-time",
+      "--ssl-sessions",
+      "--stderr",
+      "-t",
+      "--telnet-option",
+      "--tftp-blksize",
+      "-z",
+      "--time-cond",
+      "--tls-max",
+      "--tls13-ciphers",
+      "--tlsauthtype",
+      "--tlspassword",
+      "--tlsuser",
+      "--trace",
+      "--trace-ascii",
+      "--trace-config",
+      "--unix-socket",
+      "-T",
+      "--upload-file",
+      "--upload-flags",
+      "--url",
+      "--url-query",
+      "-u",
+      "--user",
+      "-A",
+      "--user-agent",
+      "--variable",
+      "--vlan-priority",
+      "-w",
+      "--write-out",
+      "--proxy-ssl-sessions",
+      "--knownhosts",
+      "--parallel-max-host"
+     ],
+     "flags": [
+      "--anyauth",
+      "-a",
+      "--append",
+      "--basic",
+      "--ca-native",
+      "--cert-status",
+      "--compressed",
+      "--compressed-ssh",
+      "--create-dirs",
+      "--crlf",
+      "--digest",
+      "-q",
+      "--disable",
+      "--disable-eprt",
+      "--disable-epsv",
+      "--disallow-username-in-url",
+      "--doh-cert-status",
+      "--doh-insecure",
+      "--dump-ca-embed",
+      "-f",
+      "--fail",
+      "--fail-early",
+      "--fail-with-body",
+      "--false-start",
+      "--form-escape",
+      "--ftp-create-dirs",
+      "--ftp-pasv",
+      "--ftp-pret",
+      "--ftp-skip-pasv-ip",
+      "--ftp-ssl-ccc",
+      "--ftp-ssl-control",
+      "-G",
+      "--get",
+      "-g",
+      "--globoff",
+      "--haproxy-protocol",
+      "-I",
+      "--head",
+      "--http0.9",
+      "-0",
+      "--http1.0",
+      "--http1.1",
+      "--http2",
+      "--http2-prior-knowledge",
+      "--http3",
+      "--http3-only",
+      "--ignore-content-length",
+      "-k",
+      "--insecure",
+      "-4",
+      "--ipv4",
+      "-6",
+      "--ipv6",
+      "-j",
+      "--junk-session-cookies",
+      "-l",
+      "--list-only",
+      "-L",
+      "--location",
+      "--location-trusted",
+      "--mail-rcpt-allowfails",
+      "--metalink",
+      "--mptcp",
+      "--negotiate",
+      "-n",
+      "--netrc",
+      "--netrc-optional",
+      "-:",
+      "--next",
+      "--no-alpn",
+      "-N",
+      "--no-buffer",
+      "--no-clobber",
+      "--no-keepalive",
+      "--no-npn",
+      "--no-progress-meter",
+      "--no-sessionid",
+      "--ntlm",
+      "--ntlm-wb",
+      "-Z",
+      "--parallel",
+      "--parallel-immediate",
+      "--path-as-is",
+      "--post301",
+      "--post302",
+      "--post303",
+      "-#",
+      "--progress-bar",
+      "--proxy-anyauth",
+      "--proxy-basic",
+      "--proxy-ca-native",
+      "--proxy-digest",
+      "--proxy-http2",
+      "--proxy-insecure",
+      "--proxy-negotiate",
+      "--proxy-ntlm",
+      "--proxy-ssl-allow-beast",
+      "--proxy-ssl-auto-client-cert",
+      "--proxy-tlsv1",
+      "-p",
+      "--proxytunnel",
+      "--raw",
+      "-J",
+      "--remote-header-name",
+      "-O",
+      "--remote-name",
+      "--remote-name-all",
+      "-R",
+      "--remote-time",
+      "--remove-on-error",
+      "--retry-all-errors",
+      "--retry-connrefused",
+      "--sasl-ir",
+      "-S",
+      "--show-error",
+      "-i",
+      "--show-headers",
+      "-s",
+      "--silent",
+      "--skip-existing",
+      "--socks5-basic",
+      "--socks5-gssapi",
+      "--socks5-gssapi-nec",
+      "--ssl",
+      "--ssl-allow-beast",
+      "--ssl-auto-client-cert",
+      "--ssl-no-revoke",
+      "--ssl-reqd",
+      "--ssl-revoke-best-effort",
+      "-2",
+      "--sslv2",
+      "-3",
+      "--sslv3",
+      "--styled-output",
+      "--suppress-connect-headers",
+      "--tcp-fastopen",
+      "--tcp-nodelay",
+      "--tftp-no-options",
+      "--tls-earlydata",
+      "-1",
+      "--tlsv1",
+      "--tlsv1.0",
+      "--tlsv1.1",
+      "--tlsv1.2",
+      "--tlsv1.3",
+      "--tr-encoding",
+      "--trace-ids",
+      "--trace-time",
+      "-B",
+      "--use-ascii",
+      "-v",
+      "--verbose",
+      "--xattr",
+      "--include",
+      "--follow",
+      "--out-null",
+      "--proxy-http3"
+     ],
+     "skips": [
+      "-h",
+      "--help",
+      "-V",
+      "--version",
+      "-M",
+      "--manual"
+     ],
+     "means": {
+      "--url": "address",
+      "-X": "method",
+      "--request": "method",
+      "-H": "header",
+      "--header": "header",
+      "-d": "body",
+      "--data": "body",
+      "--data-ascii": "body",
+      "--data-binary": "body",
+      "--data-raw": "body",
+      "--data-urlencode": "body",
+      "--json": "json",
+      "-F": "form",
+      "--form": "form",
+      "--form-string": "form",
+      "-T": "upload",
+      "--upload-file": "upload",
+      "-A": "user-agent",
+      "--user-agent": "user-agent",
+      "-e": "referer",
+      "--referer": "referer",
+      "-b": "cookie",
+      "--cookie": "cookie",
+      "-u": "account",
+      "--user": "account",
+      "--oauth2-bearer": "account",
+      "--aws-sigv4": "account",
+      "-o": "answer-file",
+      "--output": "answer-file",
+      "--output-dir": "answer-folder"
+     },
+     "sets": {
+      "-I": "head",
+      "--head": "head",
+      "-G": "in-address",
+      "--get": "in-address",
+      "-O": "answer-named",
+      "--remote-name": "answer-named",
+      "--remote-name-all": "answer-named",
+      "-n": "account",
+      "--netrc": "account"
+     },
+     "exits": {
+      "5": "no such proxy",
+      "6": "no such host",
+      "7": "refused",
+      "28": "timed out",
+      "35": "TLS failed",
+      "47": "too many redirects",
+      "52": "no answer",
+      "56": "broken off",
+      "60": "not trusted"
+     }
+    },
+    {
+     "id": "dart-tests",
+     "kind": "tests",
+     "begins": [
+      [
+       "dart",
+       "test"
+      ]
+     ],
+     "results": [
+      {
+       "says": "begins",
+       "line": "^[0-9:]+ \\+[0-9]+.*?: (?<name>.+)$"
+      },
+      {
+       "says": "failed",
+       "line": "^[0-9:]+ \\+[0-9]+.*?: (?<name>.+) \\[E\\]$"
+      },
+      {
+       "says": "counts",
+       "line": "^(?<took>[0-9:]+) \\+(?<passed>[0-9]+)( ~(?<skipped>[0-9]+))?( -(?<failed>[0-9]+))?: (Some tests failed[.]|All tests passed!)$"
+      }
+     ]
+    },
+    {
+     "id": "deno",
+     "kind": "tests",
+     "begins": [
+      [
+       "deno",
+       "test"
+      ]
+     ],
+     "results": [
+      {
+       "says": "passed",
+       "line": "^(?<name>\\S.*) [.]{3} ok \\("
+      },
+      {
+       "says": "failed",
+       "line": "^(?<name>\\S.*) [.]{3} FAILED \\("
+      },
+      {
+       "says": "skipped",
+       "line": "^\\S.* [.]{3} ignored \\("
+      },
+      {
+       "says": "why",
+       "line": "^(?<name>\\S.*) => \\S+:[0-9]+:[0-9]+$"
+      },
+      {
+       "says": "counts",
+       "line": "^(ok|FAILED) \\| (?<passed>[0-9]+) passed( \\([^)]*\\))? \\| (?<failed>[0-9]+) failed( \\| (?<skipped>[0-9]+) ignored)?.* \\((?<took>[^)]+)\\)$"
+      }
+     ]
+    },
+    {
+     "id": "docker",
+     "kind": "carrier",
+     "begins": [
+      [
+       "docker"
+      ]
+     ],
+     "hears": [
+      "-i",
+      "--interactive",
+      "compose"
+     ]
+    },
+    {
+     "id": "duckdb",
+     "kind": "database",
+     "begins": [
+      [
+       "duckdb"
+      ]
+     ],
+     "rows": "drawn",
+     "always": [
+      "header"
+     ],
+     "style": "words",
+     "words": [
+      "database"
+     ],
+     "rest": "statement",
+     "takes": [
+      "-cmd",
+      "-init",
+      "-newline",
+      "-nullvalue",
+      "-separator",
+      "-storage-version",
+      "-c",
+      "-s",
+      "-f"
+     ],
+     "flags": [
+      "-ascii",
+      "-bail",
+      "-batch",
+      "-box",
+      "-column",
+      "-csv",
+      "-echo",
+      "-header",
+      "-html",
+      "-interactive",
+      "-json",
+      "-jsonlines",
+      "-latex",
+      "-line",
+      "-list",
+      "-markdown",
+      "-no-init",
+      "-no-stdin",
+      "-noheader",
+      "-quote",
+      "-readonly",
+      "-safe",
+      "-table",
+      "-tabs",
+      "-unsigned",
+      "-agent",
+      "-dark-mode",
+      "-light-mode",
+      "-no-agent",
+      "-unredacted"
+     ],
+     "skips": [
+      "-h",
+      "-help",
+      "-version",
+      "-format",
+      "-format-file",
+      "-manual",
+      "-ui",
+      "-connect",
+      "-serve"
+     ],
+     "means": {
+      "-separator": "separator",
+      "-c": "statement",
+      "-s": "statement",
+      "-f": "statement-file"
+     },
+     "sets": {
+      "-csv": "csv",
+      "-json": "json",
+      "-table": "table",
+      "-box": "box",
+      "-markdown": "markdown",
+      "-column": "column",
+      "-header": "header"
+     }
+    },
+    {
+     "id": "go-tests",
+     "kind": "tests",
+     "begins": [
+      [
+       "go",
+       "test"
+      ]
+     ],
+     "takes": [
+      "-C"
+     ],
+     "group": "package",
+     "results": [
+      {
+       "says": "begins",
+       "line": "^=== RUN +(?<name>\\S+)"
+      },
+      {
+       "says": "passed",
+       "line": "^--- PASS: (?<name>\\S+)"
+      },
+      {
+       "says": "failed",
+       "line": "^--- FAIL: (?<name>\\S+)"
+      },
+      {
+       "says": "skipped",
+       "line": "^--- SKIP: \\S+"
+      },
+      {
+       "says": "group-passed",
+       "line": "^ok\\s+\\S+"
+      },
+      {
+       "says": "group-failed",
+       "line": "^FAIL\\s+\\S+"
+      }
+     ]
+    },
+    {
+     "id": "kubectl",
+     "kind": "carrier",
+     "begins": [
+      [
+       "kubectl"
+      ]
+     ],
+     "hears": [
+      "-i",
+      "--stdin"
+     ]
+    },
+    {
+     "id": "libtest",
+     "kind": "tests",
+     "name": "cargo test",
+     "begins": [
+      [
+       "cargo",
+       "test"
+      ],
+      [
+       "cargo",
+       "t"
+      ]
+     ],
+     "takes": [
+      "--config",
+      "--color",
+      "-Z",
+      "-C",
+      "--manifest-path"
+     ]
+    },
+    {
+     "id": "minitest",
+     "kind": "tests",
+     "begins": [
+      [
+       "rake",
+       "test"
+      ],
+      [
+       "rails",
+       "test"
+      ]
+     ],
+     "packaged": true,
+     "results": [
+      {
+       "says": "failed",
+       "line": "^(?<name>[A-Z]\\S*#\\S+?)( \\[.+\\])?:$"
+      },
+      {
+       "says": "counts",
+       "line": "^(?<total>[0-9]+) runs?, [0-9]+ assertions?, (?<failed>[0-9]+) failures?, (?<errors>[0-9]+) errors?, (?<skipped>[0-9]+) skips?"
+      },
+      {
+       "says": "counts",
+       "line": "^Finished in (?<took>[0-9.]+s),"
+      }
+     ]
+    },
+    {
+     "id": "mix",
+     "kind": "tests",
+     "begins": [
+      [
+       "mix",
+       "test"
+      ]
+     ],
+     "results": [
+      {
+       "says": "failed",
+       "line": "^ +[0-9]+\\) (?<name>(test|doctest|property) .+ \\(\\S+\\))$"
+      },
+      {
+       "says": "counts",
+       "line": "^Result: (?<passed>[0-9]+)/[0-9]+ passed(, (?<skipped>[0-9]+) skipped)?"
+      },
+      {
+       "says": "counts",
+       "line": "^Failed: (?<failed>[0-9]+) tests?"
+      },
+      {
+       "says": "counts",
+       "line": "^([0-9]+ \\w+, )*(?<total>[0-9]+) tests?, (?<failed>[0-9]+) failures?(, (?<skipped>[0-9]+) (skipped|excluded))?"
+      },
+      {
+       "says": "counts",
+       "line": "^Finished in (?<took>[0-9.]+ seconds)"
+      }
+     ]
+    },
+    {
+     "id": "mocha",
+     "kind": "tests",
+     "begins": [
+      [
+       "mocha"
+      ]
+     ],
+     "packaged": true,
+     "results": [
+      {
+       "says": "failed",
+       "line": "^ {4,}[0-9]+\\) (?<name>.+)$"
+      },
+      {
+       "says": "why",
+       "line": "^ {7}(?<name>\\S.*):$"
+      },
+      {
+       "says": "counts",
+       "line": "^ +(?<passed>[0-9]+) passing( \\((?<took>[^)]+)\\))?$"
+      },
+      {
+       "says": "counts",
+       "line": "^ +(?<failed>[0-9]+) failing$"
+      },
+      {
+       "says": "counts",
+       "line": "^ +(?<skipped>[0-9]+) pending$"
+      }
+     ]
+    },
+    {
+     "id": "mysql",
+     "kind": "database",
+     "begins": [
+      [
+       "mysql"
+      ],
+      [
+       "mariadb"
+      ]
+     ],
+     "rows": "tabs",
+     "words": [
+      "database"
+     ],
+     "takes": [
+      "-e",
+      "-D",
+      "-h",
+      "-P",
+      "-u",
+      "-S",
+      "--bind-address",
+      "--character-sets-dir",
+      "--compression-algorithms",
+      "--connect-timeout",
+      "--database",
+      "--default-auth",
+      "--default-character-set",
+      "--defaults-extra-file",
+      "--defaults-file",
+      "--defaults-group-suffix",
+      "--delimiter",
+      "--execute",
+      "--histignore",
+      "--host",
+      "--init-command",
+      "--login-path",
+      "--max-allowed-packet",
+      "--max-join-size",
+      "--net-buffer-length",
+      "--plugin-dir",
+      "--port",
+      "--prompt",
+      "--protocol",
+      "--select-limit",
+      "--server-public-key-path",
+      "--socket",
+      "--ssl-ca",
+      "--ssl-capath",
+      "--ssl-cert",
+      "--ssl-cipher",
+      "--ssl-crl",
+      "--ssl-crlpath",
+      "--ssl-key",
+      "--ssl-mode",
+      "--tee",
+      "--tls-ciphersuites",
+      "--tls-version",
+      "--user",
+      "--init-command-add",
+      "--dns-srv-name",
+      "--ssl-fips-mode",
+      "--tls-kex",
+      "--ssl-session-data",
+      "--tls-sni-servername",
+      "--network-namespace",
+      "--zstd-compression-level",
+      "--load-data-local-dir",
+      "--authentication-oci-client-config-profile",
+      "--oci-config-file",
+      "--authentication-openid-connect-client-id-token-file",
+      "--plugin-authentication-webauthn-device",
+      "--register-factor",
+      "--quick-max-column-width",
+      "--script-dir",
+      "--server-arg",
+      "--ssl-fp",
+      "--ssl-fplist"
+     ],
+     "attached": [
+      "-p",
+      "-#"
+     ],
+     "flags": [
+      "-A",
+      "-B",
+      "-C",
+      "-E",
+      "-G",
+      "-H",
+      "-I",
+      "-L",
+      "-N",
+      "-T",
+      "-U",
+      "-W",
+      "-X",
+      "-b",
+      "-c",
+      "-f",
+      "-i",
+      "-j",
+      "-m",
+      "-n",
+      "-o",
+      "-q",
+      "-r",
+      "-s",
+      "-t",
+      "-v",
+      "-w",
+      "--auto-rehash",
+      "--batch",
+      "--binary-mode",
+      "--column-names",
+      "--comments",
+      "--compress",
+      "--force",
+      "--html",
+      "--line-numbers",
+      "--local-infile",
+      "--no-auto-rehash",
+      "--no-beep",
+      "--no-defaults",
+      "--one-database",
+      "--password",
+      "--quick",
+      "--raw",
+      "--safe-updates",
+      "--show-warnings",
+      "--silent",
+      "--skip-column-names",
+      "--skip-comments",
+      "--skip-line-numbers",
+      "--skip-pager",
+      "--skip-reconnect",
+      "--skip-ssl",
+      "--ssl",
+      "--ssl-verify-server-cert",
+      "--skip-ssl-verify-server-cert",
+      "--table",
+      "--unbuffered",
+      "--verbose",
+      "--vertical",
+      "--xml",
+      "--auto-vertical-output",
+      "--binary-as-hex",
+      "--column-type-info",
+      "--commands",
+      "--debug",
+      "--debug-check",
+      "--debug-info",
+      "--enable-cleartext-plugin",
+      "--named-commands",
+      "--ignore-spaces",
+      "--sigint-ignore",
+      "--pager",
+      "--password1",
+      "--password2",
+      "--password3",
+      "--reconnect",
+      "--get-server-public-key",
+      "--force-pqc",
+      "--use-pqc-sign",
+      "--ssl-session-data-continue-on-failed-reuse",
+      "--i-am-a-dummy",
+      "--wait",
+      "--syslog",
+      "--connect-expired-password",
+      "--telemetry-client",
+      "--plugin-authentication-webauthn-client-preserve-privacy",
+      "--system-command",
+      "--print-defaults",
+      "--no-login-paths",
+      "--abort-source-on-error",
+      "--print-query-on-error",
+      "--progress-reports",
+      "--sandbox",
+      "--secure-auth",
+      "--show-query-costs"
+     ],
+     "skips": [
+      "-?",
+      "-V",
+      "--help",
+      "--version"
+     ],
+     "means": {
+      "-e": "statement",
+      "--execute": "statement",
+      "-D": "database",
+      "--database": "database"
+     },
+     "sets": {
+      "-t": "table",
+      "--table": "table",
+      "-N": "tuples-only",
+      "--skip-column-names": "tuples-only"
+     }
+    },
+    {
+     "id": "nextest",
+     "kind": "tests",
+     "name": "cargo nextest",
+     "begins": [
+      [
+       "cargo",
+       "nextest",
+       "run"
+      ],
+      [
+       "cargo",
+       "nextest",
+       "r"
+      ]
+     ],
+     "takes": [
+      "--config",
+      "--color",
+      "-Z",
+      "-C",
+      "--manifest-path",
+      "--profile",
+      "-P",
+      "--config-file"
+     ]
+    },
+    {
+     "id": "package-tests",
+     "kind": "tests",
+     "begins": [
+      [
+       "npm",
+       "test"
+      ],
+      [
+       "pnpm",
+       "test"
+      ],
+      [
+       "yarn",
+       "test"
+      ]
+     ]
+    },
+    {
+     "id": "phpunit",
+     "kind": "tests",
+     "begins": [
+      [
+       "phpunit"
+      ]
+     ],
+     "results": [
+      {
+       "says": "failed",
+       "line": "^[0-9]+\\) (?<name>\\S+::\\S.*)$"
+      },
+      {
+       "says": "counts",
+       "line": "^OK \\((?<passed>[0-9]+) tests?,"
+      },
+      {
+       "says": "counts",
+       "line": "^Tests: (?<total>[0-9]+), Assertions: [0-9]+(, Errors: (?<errors>[0-9]+))?(, Failures: (?<failed>[0-9]+))?(.*, Skipped: (?<skipped>[0-9]+))?"
+      },
+      {
+       "says": "counts",
+       "line": "^Time: (?<took>[0-9:.]+),"
+      }
+     ]
+    },
+    {
+     "id": "playwright",
+     "kind": "tests",
+     "name": "playwright",
+     "begins": [
+      [
+       "playwright",
+       "test"
+      ]
+     ],
+     "packaged": true
+    },
+    {
+     "id": "podman",
+     "kind": "carrier",
+     "begins": [
+      [
+       "podman"
+      ]
+     ],
+     "hears": [
+      "-i",
+      "--interactive",
+      "compose"
+     ]
+    },
+    {
+     "id": "rspec",
+     "kind": "tests",
+     "begins": [
+      [
+       "rspec"
+      ]
+     ],
+     "packaged": true,
+     "results": [
+      {
+       "says": "begins",
+       "line": "^ +[0-9]+\\) (?<name>\\S.*)$"
+      },
+      {
+       "says": "failed",
+       "line": "^ +Failure/Error: "
+      },
+      {
+       "says": "counts",
+       "line": "^(?<total>[0-9]+) examples?, (?<failed>[0-9]+) failures?(, (?<skipped>[0-9]+) pending)?"
+      },
+      {
+       "says": "counts",
+       "line": "^Finished in (?<took>[0-9.]+ seconds)"
+      }
+     ]
+    },
+    {
+     "id": "sqlite3",
+     "kind": "database",
+     "begins": [
+      [
+       "sqlite3"
+      ]
+     ],
+     "rows": "list",
+     "style": "words",
+     "words": [
+      "database"
+     ],
+     "rest": "statement",
+     "takes": [
+      "-cmd",
+      "-cmdline-edit",
+      "-escape",
+      "-heap",
+      "-init",
+      "-maxsize",
+      "-mmap",
+      "-newline",
+      "-nonce",
+      "-nullvalue",
+      "-screenwidth",
+      "-separator",
+      "-vfs"
+     ],
+     "takes-two": [
+      "-lookaside",
+      "-pagecache"
+     ],
+     "flags": [
+      "-append",
+      "-ascii",
+      "-bail",
+      "-batch",
+      "-box",
+      "-column",
+      "-csv",
+      "-deserialize",
+      "-echo",
+      "-header",
+      "-html",
+      "-ifexists",
+      "-interactive",
+      "-json",
+      "-line",
+      "-list",
+      "-markdown",
+      "-memtrace",
+      "-no-rowid-in-view",
+      "-nofollow",
+      "-noheader",
+      "-noinit",
+      "-pcachetrace",
+      "-quote",
+      "-readonly",
+      "-safe",
+      "-stats",
+      "-table",
+      "-tabs",
+      "-unsafe-testing",
+      "-utf8",
+      "-vfstrace",
+      "-zip"
+     ],
+     "skips": [
+      "-help",
+      "-version"
+     ],
+     "means": {
+      "-separator": "separator"
+     },
+     "sets": {
+      "-csv": "csv",
+      "-json": "json",
+      "-table": "table",
+      "-box": "box",
+      "-markdown": "markdown",
+      "-column": "column",
+      "-header": "header"
+     }
+    },
+    {
+     "id": "ssh",
+     "kind": "carrier",
+     "begins": [
+      [
+       "ssh"
+      ]
+     ]
+    },
+    {
+     "id": "starters",
+     "kind": "starter",
+     "begins": [
+      [
+       "npx"
+      ],
+      [
+       "bunx"
+      ],
+      [
+       "pnpm",
+       "exec"
+      ],
+      [
+       "pnpm"
+      ],
+      [
+       "yarn"
+      ],
+      [
+       "npm",
+       "exec"
+      ],
+      [
+       "bundle",
+       "exec"
+      ]
+     ]
+    },
+    {
+     "id": "zig",
+     "kind": "tests",
+     "begins": [
+      [
+       "zig",
+       "test"
+      ],
+      [
+       "zig",
+       "build",
+       "test"
+      ]
+     ],
+     "results": [
+      {
+       "says": "begins",
+       "line": "^[0-9]+/[0-9]+ (?<name>.+?)[.]{3}"
+      },
+      {
+       "says": "failed",
+       "line": "FAIL [(]\\w+[)]$"
+      },
+      {
+       "says": "failed",
+       "line": "^error: '(?<name>.+)' failed"
+      },
+      {
+       "says": "counts",
+       "line": "^(?<passed>[0-9]+) passed; (?<skipped>[0-9]+) skipped; (?<failed>[0-9]+) failed"
+      },
+      {
+       "says": "counts",
+       "line": "^All (?<passed>[0-9]+) tests passed"
+      },
+      {
+       "says": "counts",
+       "line": "^Build Summary: .*; (?<passed>[0-9]+)/[0-9]+ tests passed( [(]((?<skipped>[0-9]+) skipped)?(, )?((?<failed>[0-9]+) failed)?[)])?"
+      }
+     ]
+    },
+    {
+     "id": "zsh",
+     "kind": "shell",
+     "shell": {
+      "variable": "ZDOTDIR",
+      "files": {
+       ".zshenv": "# PiGit's, for the shells of an agent it started. Your own start files are read as zsh\n# would have read them, from where they are; then PiGit's folder is first on PATH again.\nif [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi\nif [[ -r ${ZDOTDIR:-$HOME}/.zshenv ]]; then . \"${ZDOTDIR:-$HOME}/.zshenv\"; fi\n# your own file may say where the others are\nexport PIGIT_ZDOTDIR=${ZDOTDIR-}\nexport ZDOTDIR=$PIGIT_SHELLS/zsh\n. \"$PIGIT_SHELLS/zsh/first\"\n",
+       ".zprofile": "if [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi\nif [[ -r ${ZDOTDIR:-$HOME}/.zprofile ]]; then . \"${ZDOTDIR:-$HOME}/.zprofile\"; fi\nexport ZDOTDIR=$PIGIT_SHELLS/zsh\n. \"$PIGIT_SHELLS/zsh/first\"\n",
+       ".zshrc": "# the system's own file may have put the history beside this one\nif [[ ${HISTFILE-} == $PIGIT_SHELLS/zsh/* ]]; then HISTFILE=${PIGIT_ZDOTDIR:-$HOME}/${HISTFILE##*/}; fi\nif [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi\nif [[ -r ${ZDOTDIR:-$HOME}/.zshrc ]]; then . \"${ZDOTDIR:-$HOME}/.zshrc\"; fi\nexport ZDOTDIR=$PIGIT_SHELLS/zsh\n. \"$PIGIT_SHELLS/zsh/first\"\n",
+       ".zlogin": "if [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi\nif [[ -r ${ZDOTDIR:-$HOME}/.zlogin ]]; then . \"${ZDOTDIR:-$HOME}/.zlogin\"; fi\nexport ZDOTDIR=$PIGIT_SHELLS/zsh\n. \"$PIGIT_SHELLS/zsh/first\"\n",
+       ".zlogout": "if [[ -n ${PIGIT_ZDOTDIR-} ]]; then ZDOTDIR=$PIGIT_ZDOTDIR; else unset ZDOTDIR; fi\nif [[ -r ${ZDOTDIR:-$HOME}/.zlogout ]]; then . \"${ZDOTDIR:-$HOME}/.zlogout\"; fi\nexport ZDOTDIR=$PIGIT_SHELLS/zsh\n. \"$PIGIT_SHELLS/zsh/first\"\n",
+       "first": "# PiGit's folder first on PATH, once.\n_pigit=\":$PATH:\"\nwhile case $_pigit in *\":$PIGIT_FRONT:\"*) ;; *) false ;; esac; do\n  _pigit=\"${_pigit%%\":$PIGIT_FRONT:\"*}:${_pigit#*\":$PIGIT_FRONT:\"}\"\ndone\n_pigit=${_pigit#:}\nexport PATH=\"$PIGIT_FRONT:${_pigit%:}\"\nunset _pigit\n"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pigit.postgres-driver",
+   "version": "0.1.0",
+   "revision": 0,
+   "catchers": [
+    {
+     "id": "psql",
+     "kind": "database",
+     "begins": [
+      [
+       "psql"
+      ]
+     ],
+     "rows": "psql",
+     "words": [
+      "connection"
+     ],
+     "takes": [
+      "-c",
+      "-d",
+      "-f",
+      "-F",
+      "-h",
+      "-L",
+      "-p",
+      "-P",
+      "-R",
+      "-T",
+      "-U",
+      "-v",
+      "--command",
+      "--dbname",
+      "--file",
+      "--host",
+      "--port",
+      "--username",
+      "--variable",
+      "--set",
+      "--field-separator",
+      "--record-separator",
+      "--table-attr",
+      "--pset",
+      "--log-file"
+     ],
+     "flags": [
+      "-0",
+      "-1",
+      "-A",
+      "-E",
+      "-H",
+      "-S",
+      "-W",
+      "-X",
+      "-a",
+      "-b",
+      "-e",
+      "-l",
+      "-n",
+      "-q",
+      "-s",
+      "-t",
+      "-w",
+      "-x",
+      "-z",
+      "--list",
+      "--no-psqlrc",
+      "--single-transaction",
+      "--echo-all",
+      "--echo-errors",
+      "--echo-queries",
+      "--echo-hidden",
+      "--no-readline",
+      "--quiet",
+      "--single-step",
+      "--single-line",
+      "--no-align",
+      "--csv",
+      "--html",
+      "--tuples-only",
+      "--expanded",
+      "--field-separator-zero",
+      "--record-separator-zero",
+      "--no-password",
+      "--password"
+     ],
+     "skips": [
+      "-o",
+      "--output",
+      "-?",
+      "-V",
+      "--help",
+      "--version"
+     ],
+     "means": {
+      "-c": "statement",
+      "--command": "statement",
+      "-d": "connection",
+      "--dbname": "connection",
+      "-f": "statement-file",
+      "--file": "statement-file",
+      "-F": "separator",
+      "--field-separator": "separator",
+      "-P": "print",
+      "--pset": "print"
+     },
+     "sets": {
+      "-t": "tuples-only",
+      "--tuples-only": "tuples-only",
+      "-A": "no-align",
+      "--no-align": "no-align",
+      "-x": "expanded",
+      "--expanded": "expanded",
+      "--csv": "csv",
+      "-H": "html",
+      "--html": "html"
+     },
+     "asks": {
+      "-l": "\\l",
+      "--list": "\\l"
+     }
+    }
+   ]
+  }
+ ]
+}

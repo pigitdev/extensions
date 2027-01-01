@@ -11,6 +11,7 @@ import unittest
 import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import drivers  # noqa: E402
 import pack_server  # noqa: E402
 import registry  # noqa: E402
 
@@ -49,6 +50,19 @@ class Servers(unittest.TestCase):
             self.assertEqual(driver["program"], f"driver/{manifest['name']}")
             self.assertEqual((folder / "icon.svg").is_file(), driver.get("icon") == "driver/icon.svg")
             self.assertFalse(path.exists() and (folder / "entry.toml").exists(), "it is said once")
+
+    def test_a_tag_is_of_one_driver_and_a_change_of_those_it_touches(self):
+        there = {"pigit.a-driver": "0.1.0", "pigit.b-driver": "0.2.0"}
+        self.assertEqual(drivers.tagged("refs/tags/driver-pigit.b-driver-0.2.0", there), ["pigit.b-driver"])
+        for other in ("driver-pigit.b-driver-0.1.0", "driver-pigit.c-driver-0.1.0", "driver-pigit.b-driver"):
+            with self.assertRaises(SystemExit, msg=other):
+                drivers.tagged(f"refs/tags/{other}", there)
+        self.assertEqual(drivers.changed(["drivers/pigit.a-driver/src/run.rs", "README.md"], there), ["pigit.a-driver"])
+        self.assertEqual(drivers.changed(["drivers/shared/src/run.rs"], there), list(there))
+        self.assertEqual(drivers.changed(["docs/database-drivers.md"], there), [])
+        # each of those that are here can be released as it is
+        for name, version in drivers.versions().items():
+            self.assertEqual(drivers.tagged(f"refs/tags/driver-{name}-{version}", drivers.versions()), [name])
 
     def test_the_same_files_give_the_same_package(self):
         with tempfile.TemporaryDirectory() as folder:

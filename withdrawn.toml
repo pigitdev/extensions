@@ -1,0 +1,9 @@
+# What was reviewed and is taken back. PiGit says why, and starts no program of such a copy.
+# An installed copy learns it when it next reads the index, so a row here is never removed while
+# somebody may still have that version.
+#
+# [[withdrawn]]
+# id = "someone.night"
+# versions = ["1.2.0"]        # without this line, each version
+# why = "Its program sends the names of files to a server."
+# since = 2027-01-01

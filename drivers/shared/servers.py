@@ -7,6 +7,7 @@ after that.
 """
 
 import pathlib
+import platform
 import subprocess
 import sys
 import time
@@ -37,6 +38,10 @@ def main(driver, program):
     driver = pathlib.Path(driver)
     servers = tomllib.loads((driver / "servers.toml").read_text())["server"]
     for server in servers:
+        # some images are made for one kind of computer alone
+        if server.get("machine", platform.machine()) != platform.machine():
+            print(f"{server['image']}: not made for {platform.machine()}", flush=True)
+            continue
         env = [word for name, value in server["env"].items() for word in ("-e", f"{name}={value}")]
         running = docker("run", "-d", "--rm", *env, "-p", f"127.0.0.1::{server['port']}", server["image"])
         try:

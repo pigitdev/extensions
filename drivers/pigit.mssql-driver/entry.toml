@@ -1,0 +1,26 @@
+# The entry as it is once the driver is released: its packages are pinned then, and it goes to
+# extensions/pigit.mssql-driver.toml. All that PiGit knows of SQL Server is in it.
+id = "pigit.mssql-driver"
+version = "0.1.0"
+summary = "SQL Server databases: run SQL and look through schemas and tables."
+uses = ["database-driver"]
+
+[driver]
+id = "mssql"
+name = "SQL Server"
+program = "driver/mssql-driver"
+format = 1
+port = 1433
+schemes = ["sqlserver", "mssql"]
+icon = "driver/icon.svg"
+
+[driver.tls]
+"encrypt=false" = "off"
+"encrypt=true" = "verify"
+"encrypt=strict" = "verify"
+"trustservercertificate=true" = "encrypt"
+
+[driver.dialect]
+names = "[]"
+first-rows = "SELECT TOP {rows} * FROM {table};"
+batch = "GO"

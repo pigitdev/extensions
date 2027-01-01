@@ -1,0 +1,15 @@
+# The servers the driver is tried against (drivers/shared/servers.py). Microsoft makes the
+# images for x86_64 alone, and they begin only where its terms are accepted.
+[[server]]
+image = "mcr.microsoft.com/mssql/server:2019-latest"
+port = 1433
+machine = "x86_64"
+env = { ACCEPT_EULA = "Y", MSSQL_SA_PASSWORD = "Throw-away-26" }
+url = "sqlserver://sa:Throw-away-26@127.0.0.1:{port}/master"
+
+[[server]]
+image = "mcr.microsoft.com/mssql/server:2022-latest"
+port = 1433
+machine = "x86_64"
+env = { ACCEPT_EULA = "Y", MSSQL_SA_PASSWORD = "Throw-away-26" }
+url = "sqlserver://sa:Throw-away-26@127.0.0.1:{port}/master"

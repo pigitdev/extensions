@@ -1,0 +1,26 @@
+[package]
+name = "pigit-mssql-driver"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "SQL Server for PiGit: runs SQL and reads what is in a database, asked over a pipe."
+repository = "https://github.com/pigitdev/extensions"
+publish = false
+
+[[bin]]
+name = "mssql-driver"
+path = "src/main.rs"
+
+[dependencies]
+mssql-tds = { version = "0.5", default-features = false }
+pigit-driver = { path = "../shared" }
+tokio = { version = "1", features = ["rt", "net", "time"] }
+
+# its own OpenSSL is in the driver: the one of a computer is of any version, or is none
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+openssl = { version = "0.10", features = ["vendored"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+panic = "unwind"

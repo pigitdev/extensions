@@ -1,0 +1,15 @@
+# Versions and their order, for PiGit's reader and the registry's tool: the older one, < or =, the other.
+1.9.0 < 1.10.0
+1.9 < 1.10
+1.10 = 1.10.0
+1.0.0 < 1.0.1
+0.3.3113 < 0.4.0
+0.3.99 < 0.3.100
+1.0.0-beta.2 < 1.0.0-beta.10
+1.0.0-beta < 1.0.0
+0.2.48-pigit.3 < 0.2.48-pigit.4
+0.2.48-pigit.3 < 0.2.49
+1.2.3+one = 1.2.3+two
+1.2.3.4 < 1.2.3.10
+v1.2.0 = 1.2.0
+nightly < 0.0.1

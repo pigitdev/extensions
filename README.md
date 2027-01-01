@@ -38,7 +38,9 @@ size = 1946592
 | `id` | `publisher.name` as the package's own `package.json` has them, in lower case. The file is named after it. |
 | `version` | The package's version. An update is a change of this line and of the package below it. |
 | `summary` | One line, written here, at most 200 characters. |
-| `uses` | What PiGit may use from the package: `colour-themes`, `icon-themes`, `interface-icons`, `tool-icons`, `tools`, `forges`, `harnesses`, `languages`, `language-server`, `database-driver`. What a package brings beyond this is ignored. |
+| `uses` | What PiGit may use from the package, by the names in [`grants.json`](contracts/v1/grants.json). That is PiGit's own table, copied from its `docs/language-extensions/v1`. What a package brings beyond this is ignored. |
+| `needs` | The form of a use, where it is not the first: `needs = { catchers = 2 }`. A PiGit that reads no such form passes over that use and keeps the rest of the entry. |
+| `revision` | Of an entry with catchers or adapters: counts up with each change of them at one version. |
 | `[package.any]` | The one package for every platform: where it is fetched from (https), its SHA-256 and its size in bytes. A package that differs by platform has `[package.linux-x64]`, `[package.darwin-arm64]` and so on in its place. |
 
 The name a person reads, the licence, the repository, the themes by name and

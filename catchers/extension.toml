@@ -1,3 +1,4 @@
 version = "1.2.0"
+revision = 1
 displayName = "Catchers"
 summary = "How PiGit reads the tests, queries and requests an agent runs in its shell: sqlite3, curl, docker, zsh and more."

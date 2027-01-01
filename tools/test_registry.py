@@ -95,6 +95,16 @@ class Entries(unittest.TestCase):
         with self.assertRaisesRegex(registry.Refused, "go together"):
             registry.read_entry(self.write("someone.night.toml", entry + '[server]\nid = "x"\n'))
 
+    def test_the_form_of_a_use_and_the_count_of_its_changes_are_held_to_the_table(self):
+        two = {**registry.GRANTS, "colour-themes": {"name": "colour-themes", "version": 2}}
+        with mock.patch.object(registry, "GRANTS", two):
+            read = registry.read_entry(self.write("someone.night.toml", "needs = { colour-themes = 2 }\n" + self.GOOD))
+            self.assertEqual(read["needs"], {"colour-themes": 2})
+        for line in ["needs = { colour-themes = 2 }", "needs = { colour-themes = 1 }", "needs = { tools = 2 }", "needs = 2",
+                     "revision = 1", "revision = -1"]:
+            with self.subTest(line), self.assertRaises(registry.Refused):
+                registry.read_entry(self.write("someone.night.toml", line + "\n" + self.GOOD))
+
     def test_an_entry_that_is_whole_is_read(self):
         entry = registry.read_entry(self.write("someone.night.toml", self.GOOD))
         self.assertEqual(entry["uses"], ["colour-themes"])

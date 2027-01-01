@@ -28,23 +28,16 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ENTRIES = ROOT / "extensions"
 
-# What PiGit may use from an extension, as an entry's `uses` names it, and
-# the key of package.json each is declared under.
-USES = {
-    "colour-themes": ("contributes", "themes"),
-    "icon-themes": ("contributes", "iconThemes"),
-    "interface-icons": ("pigit", "interfaceIcons"),
-    "tool-icons": ("pigit", "toolIcons"),
-    "tools": ("pigit", "tools"),
-    "forges": ("pigit", "forges"),
-    "harnesses": ("pigit", "harnesses"),
-    "languages": ("contributes", "languages"),
-    "run-detectors": ("pigit", "runDetectors"),
-}
+# What PiGit may use from an extension, as an entry's `uses` names it: PiGit's own table
+# (`grants.rs` there), with the newest form of each that a PiGit reads.
+GRANTS = {grant["name"]: grant for grant in json.loads((ROOT / "contracts/v1/grants.json").read_bytes())["grants"]}
+# The key of package.json that each is declared under. The others are of the entry itself.
+USES = {name: tuple(grant["declared"]) for name, grant in GRANTS.items() if grant["declared"]}
 # The one use package.json declares nothing for: the program the entry's
 # own `[server]` names, which PiGit starts in the place of the extension's
 # script.
@@ -113,7 +106,8 @@ def read_entry(path):
     """One entry, checked as far as its own text goes."""
     with open(path, "rb") as file:
         entry = tomllib.load(file)
-    unknown = set(entry) - {"id", "version", "summary", "uses", "package", "server", "driver", "catchers", "adapters"}
+    unknown = set(entry) - {"id", "version", "summary", "uses", "package", "server", "driver", "catchers", "adapters",
+                            "needs", "revision"}
     if unknown:
         raise Refused(f"it has keys the registry does not read: {sorted(unknown)}")
     ident = entry.get("id")
@@ -132,9 +126,16 @@ def read_entry(path):
     uses = entry.get("uses")
     if not isinstance(uses, list) or not uses or len(set(uses)) != len(uses):
         raise Refused("`uses` lists what PiGit may use, each once")
-    known = set(USES) | {SERVER, DRIVER, CATCHERS, SHELLS, ADAPTERS}
-    if not set(uses) <= known:
-        raise Refused(f"`uses` may hold {sorted(known)}")
+    if not set(uses) <= set(GRANTS):
+        raise Refused(f"`uses` may hold {sorted(GRANTS)}")
+    needs = entry.get("needs", {})
+    if not isinstance(needs, dict) or not set(needs) <= set(uses) or not all(
+        type(form) is int and 1 < form <= GRANTS[use]["version"] for use, form in needs.items()
+    ):
+        raise Refused("`needs` says, by what is in `uses`, the form it is written in where that is not the first")
+    revision = entry.get("revision", 0)
+    if type(revision) is not int or not 0 <= revision < 2**53 or (revision and not {CATCHERS, ADAPTERS} & set(uses)):
+        raise Refused("`revision` counts the changes of an entry's catchers and adapters")
     if "run-detectors" in uses and (publisher == "personal" or ident.startswith("pigit.run-")):
         raise Refused("Reserved Run identity. PiGit packages belong in runs/.")
     if ("server" in entry) != (SERVER in uses):
@@ -673,6 +674,9 @@ def read_package(entry, data, platform):
     files = {info.filename: info for info in archive.infolist()}
     if len(files) != len(archive.infolist()):
         raise Refused(f"package.{platform} repeats a filename")
+    places = [inside(name) for name in files if not name.endswith("/")]
+    if len(set(places)) != len(places):
+        raise Refused(f"package.{platform} names one file twice")
     if sum(info.file_size for info in files.values()) > MAX_UNPACKED:
         raise Refused(f"package.{platform} exceeds the unpacked size limit")
     if len(files) > MAX_FILES:
@@ -681,6 +685,14 @@ def read_package(entry, data, platform):
         # the file type is in the high bits of a Unix entry's attributes
         if (info.external_attr >> 16) & 0o170000 == 0o120000:
             raise Refused(f"package.{platform} holds a link: {info.filename}")
+
+    # each is as long as it says, and whole
+    try:
+        broken = archive.testzip()
+    except (zipfile.BadZipFile, EOFError, zlib.error) as error:
+        raise Refused(f"package.{platform} is no .vsix: {error}") from error
+    if broken:
+        raise Refused(f"package.{platform}: {broken} is not what the package says of it")
 
     def read(name, most):
         info = files.get(f"extension/{name}")
@@ -815,6 +827,8 @@ def read_package(entry, data, platform):
         "licence": licence.strip(),
         "repository": repository if isinstance(repository, str) else None,
         "uses": listed_uses(entry["uses"]),
+        **({"needs": entry["needs"]} if entry.get("needs") else {}),
+        **({"revision": entry["revision"]} if entry.get("revision") else {}),
         "brings": brings,
         "leftOut": left_out,
         **({"server": server} if server is not None else {}),

@@ -121,6 +121,11 @@ without it.
 `tools/registry.py` refuses one that is not as it must be. It and PiGit read the same examples,
 [`contracts/v1/adapters.json`](../contracts/v1/adapters.json).
 
+## What PiGit has without an extension
+
+A release of PiGit brings these by itself, from `adapters/v1/bundle.json`, which is built from the
+files here: PiGit edits none of them ([catchers.md](catchers.md#what-pigit-has-without-an-extension)).
+
 ## What a review looks for
 
 - **It was tried with the real thing.** An engine's places are from what its program printed of a

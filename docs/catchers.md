@@ -89,6 +89,13 @@ the change by it and never goes back to an earlier one. `tools/published.py` ref
 `tools/registry.py` refuses one that is not as it must be. It and PiGit read the same examples,
 [`contracts/v1/catchers.json`](../contracts/v1/catchers.json).
 
+## What PiGit has without an extension
+
+A release of PiGit brings these by itself. The files here are the only ones that are edited:
+`tools/registry.py build` writes them with those of the entries named in `bundled` of
+`extension.toml` to `catchers/v1/bundle.json`, and PiGit takes that file whole with its
+`tools/registry-bundle.py --refresh`. Of its own and the installed ones the newer count.
+
 ## When a program changes
 
 Once a week `tools/catcher_watch.py` runs the newest version of each program in a container. It

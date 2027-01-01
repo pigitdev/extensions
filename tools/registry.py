@@ -896,6 +896,7 @@ def build(out):
 def build_data(kind, found, listed=None, out=None):
     """Adds the extension that holds the `kind`, catchers or adapters, of what has none of its own, and
     holds those of the entries against each other: one thing is told of once."""
+    import data_package
     module = importlib.import_module(kind)
     try:
         row = module.build(read_package, {e["id"] for e in found}, out)
@@ -904,6 +905,12 @@ def build_data(kind, found, listed=None, out=None):
         return True
     if listed is not None:
         listed.append(row)
+    if out is not None:
+        try:
+            data_package.bundle(module.OWNER, module.ROOT, listed, out)
+        except ValueError as why:
+            print(f"{kind}: {why}", file=sys.stderr)
+            return True
     # an extension of the thing's own takes the place of the one here, so both may tell of it;
     # two extensions may not
     seen, failed = {}, False

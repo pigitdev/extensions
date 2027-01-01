@@ -5,7 +5,8 @@
 
 Each crate in the program has its licence files in `<folder>/<name>-<version>/`. One
 that has none is given the text of the licence it names, where `notices/` beside the
-manifest has it as `<name>`; without that nothing is packed.
+manifest has it as `<name>`; without that nothing is packed. What else `notices/` has is of
+something in the program that is no crate, and is taken as it is.
 """
 
 import json
@@ -44,7 +45,8 @@ def host():
 
 def take(manifest, out):
     own, without = pathlib.Path(manifest).resolve().parent, []
-    for crate in built(manifest):
+    crates = built(manifest)
+    for crate in crates:
         folder = pathlib.Path(crate["manifest_path"]).parent
         texts = [path for path in sorted(folder.iterdir())
                  if path.is_file() and path.name.lower().startswith(NAMES)]
@@ -58,6 +60,12 @@ def take(manifest, out):
         place.mkdir(parents=True, exist_ok=True)
         for text in texts:
             shutil.copyfile(text, place / text.name)
+    names = {crate["name"] for crate in crates}
+    notices = own / "notices"
+    for notice in sorted(notices.iterdir()) if notices.is_dir() else []:
+        if notice.name not in names:
+            (out / notice.name).mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(notice, out / notice.name / "LICENSE")
     if without:
         raise SystemExit("no licence is known of: " + ", ".join(without))
 

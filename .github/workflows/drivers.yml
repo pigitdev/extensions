@@ -7,16 +7,36 @@ on:
   push:
     tags: ["driver-pigit.*-*"]
   pull_request:
-    paths: ["drivers/**", ".github/workflows/drivers.yml", "tools/crate_licences.py"]
+    paths: ["drivers/**", ".github/workflows/drivers.yml", "tools/crate_licences.py", "tools/drivers.py", "tools/pack_server.py"]
 
 permissions:
   contents: read
 
 jobs:
+  # A tag is of one driver, and a pull request of those it changes.
+  which:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.read.outputs.names }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: read
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -eu
+          names=$(python3 tools/drivers.py "$GITHUB_REF" $BASE)
+          echo "names=$names" | tee -a "$GITHUB_OUTPUT"
+
   build:
+    needs: which
+    if: needs.which.outputs.names != '[]'
     strategy:
       matrix:
-        name: [pigit.postgres-driver, pigit.mysql-driver, pigit.duckdb-driver, pigit.mssql-driver]
+        name: ${{ fromJSON(needs.which.outputs.names) }}
         of:
           - { platform: linux-x64, runner: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
           - { platform: linux-arm64, runner: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
@@ -41,9 +61,7 @@ jobs:
           import json, os, pathlib
           name = os.environ["NAME"]
           made = json.loads((pathlib.Path("drivers") / name / "package.json").read_text())
-          version, ref = made["version"], os.environ["GITHUB_REF"]
-          if ref.startswith("refs/tags/") and ref != f"refs/tags/driver-{name}-{version}":
-              raise SystemExit(f"{ref} names no version of {name}")
+          version = made["version"]
           print(f"VERSION={version}\nPROGRAM={made['name']}")
           READ
           rustup target add "$TARGET"

@@ -19,6 +19,7 @@ jobs:
           python-version: "3.12"
       - run: python3 -m pip install jsonschema==4.26.0 ast-grep-cli==0.51.4
       - run: python3 tools/test_registry.py
+      - run: python3 tools/test_published.py
       - run: python3 tools/test_run_providers.py
       - run: python3 tools/test_catchers.py
       - run: python3 tools/test_catcher_watch.py
@@ -27,6 +28,13 @@ jobs:
       - run: python3 tools/test_servers.py
       - run: python3 tools/test_codex_commands.py
       - run: python3 tools/registry.py build dist
+      # what is installed reads the next index as the later one, so nothing in it goes back
+      - name: Hold it against what is published
+        run: |
+          set -eu
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/index/index.json" > published.json
+          python3 tools/published.py published.json dist/index.json
       - uses: actions/upload-artifact@v4
         with:
           name: index

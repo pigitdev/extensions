@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "grants": [
+    {
+      "declared": [
+        "contributes",
+        "themes"
+      ],
+      "from": "anyone",
+      "name": "colour-themes",
+      "version": 1
+    },
+    {
+      "declared": [
+        "contributes",
+        "iconThemes"
+      ],
+      "from": "anyone",
+      "name": "icon-themes",
+      "version": 1
+    },
+    {
+      "declared": [
+        "pigit",
+        "interfaceIcons"
+      ],
+      "from": "anyone",
+      "name": "interface-icons",
+      "version": 1
+    },
+    {
+      "declared": [
+        "pigit",
+        "toolIcons"
+      ],
+      "from": "chosen",
+      "name": "tool-icons",
+      "version": 1
+    },
+    {
+      "declared": [
+        "pigit",
+        "tools"
+      ],
+      "from": "chosen",
+      "name": "tools",
+      "version": 1
+    },
+    {
+      "declared": [
+        "pigit",
+        "forges"
+      ],
+      "from": "chosen",
+      "name": "forges",
+      "version": 1
+    },
+    {
+      "declared": [
+        "pigit",
+        "harnesses"
+      ],
+      "from": "chosen",
+      "name": "harnesses",
+      "version": 1
+    },
+    {
+      "declared": [
+        "contributes",
+        "languages"
+      ],
+      "from": "chosen",
+      "name": "languages",
+      "version": 1
+    },
+    {
+      "declared": [
+        "pigit",
+        "runDetectors"
+      ],
+      "from": "registry",
+      "name": "run-detectors",
+      "version": 1
+    },
+    {
+      "declared": null,
+      "from": "registry",
+      "name": "language-server",
+      "version": 1
+    },
+    {
+      "declared": null,
+      "from": "registry",
+      "name": "database-driver",
+      "version": 1
+    },
+    {
+      "declared": null,
+      "from": "registry",
+      "name": "catchers",
+      "version": 1
+    },
+    {
+      "declared": null,
+      "from": "registry",
+      "name": "shell-start",
+      "version": 1
+    },
+    {
+      "declared": null,
+      "from": "registry",
+      "name": "adapters",
+      "version": 1
+    }
+  ]
+}

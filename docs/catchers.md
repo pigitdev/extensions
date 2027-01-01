@@ -83,6 +83,9 @@ Take them from what the real program prints of one test that passes, one that fa
 skipped, and of a run where all pass. `zig build test` prints nothing then, `go test` names only its
 packages, and Bun says why before the test: none of that is in a manual.
 
+A change of a file counts up `revision` in `extension.toml`, or in the entry that holds it: PiGit takes
+the change by it and never goes back to an earlier one. `tools/published.py` refuses a change without it.
+
 `tools/registry.py` refuses one that is not as it must be. It and PiGit read the same examples,
 [`contracts/v1/catchers.json`](../contracts/v1/catchers.json).
 

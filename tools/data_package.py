@@ -26,8 +26,10 @@ def build(ident, folder, uses, rows, read_package, taken, out=None):
     """The row of the extension `ident`, with `rows` under the name of `folder`. What PiGit uses is in
     the reviewed row, as a server's and a driver's are."""
     entry = tomllib.loads((folder / "extension.toml").read_text(encoding="utf-8"))
-    if set(entry) != {"version", "displayName", "summary"}:
-        raise ValueError("extension.toml has version, displayName and summary")
+    if set(entry) != {"version", "revision", "displayName", "summary"}:
+        raise ValueError("extension.toml has version, revision, displayName and summary")
+    if type(entry["revision"]) is not int or entry["revision"] < 1:
+        raise ValueError("revision counts the changes of the files beside it, from 1")
     if ident in taken:
         raise ValueError(f"{ident} is built from {folder.name}/")
     publisher, name = ident.split(".")
@@ -39,6 +41,7 @@ def build(ident, folder, uses, rows, read_package, taken, out=None):
     digest = hashlib.sha256(archive).hexdigest()
     package = {"url": f"{BASE}/{folder.name}/v1/{digest}.vsix", "sha256": digest, "size": len(archive)}
     made = {"id": ident, "version": entry["version"], "summary": entry["summary"], "uses": uses,
+            "revision": entry["revision"],
             "package": {"any": package}, folder.name: rows}
     row, _ = read_package(made, archive, "any")
     if out:

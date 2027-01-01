@@ -1,6 +1,11 @@
 """The order of versions, and what may be published after what."""
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
+import catchers
+import data_package
 import published
 import registry
 import versions
@@ -21,6 +26,20 @@ class Published(unittest.TestCase):
                 self.assertEqual(versions.key(one) < versions.key(other), sign == "<")
                 self.assertEqual(versions.key(one) == versions.key(other), sign == "=")
                 self.assertFalse(versions.key(other) < versions.key(one))
+
+    def test_what_pigit_brings_by_itself_is_one_file_of_the_rows_that_are_listed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            shared = catchers.build(registry.read_package, set())
+            driver = {"id": "pigit.postgres-driver", "version": "0.1.0", "catchers": [{"id": "psql"}]}
+            data_package.bundle(catchers.OWNER, catchers.ROOT, [driver, shared], out)
+            read = json.loads((out / "catchers/v1/bundle.json").read_bytes())
+            self.assertEqual([one["id"] for one in read["sets"]], ["pigit.catchers", "pigit.postgres-driver"])
+            self.assertEqual(read["sets"][0]["catchers"], shared["catchers"])
+            self.assertEqual(read["sets"][0]["revision"], shared["revision"])
+            self.assertEqual(read["sets"][1], {**driver, "revision": 0})
+            with self.assertRaisesRegex(ValueError, "other entries"):
+                data_package.bundle(catchers.OWNER, catchers.ROOT, [shared], out)
 
     def test_nothing_published_goes_back_or_changes_unsaid(self):
         def after(**more):

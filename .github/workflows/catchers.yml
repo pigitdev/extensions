@@ -35,7 +35,7 @@ jobs:
           cat said.md
           # 3 says that a program could not be asked, which is seen as this job's failure
           test "$code" = 1 || exit "$code"
-          printf '\nTake each into its file, count up `revision` in `catchers/extension.toml` and copy the file to `crates/pigit-wrapper/src/built_in` of PiGit. `docs/catchers.md` says what a review looks for.\n' >> said.md
+          printf '\nTake each into its file, count up `revision` in `catchers/extension.toml` and refresh PiGit with its `tools/registry-bundle.py --refresh` once it is published. `docs/catchers.md` says what a review looks for.\n' >> said.md
           title="A program that agents run changed"
           open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
           if [ -n "$open" ]; then gh issue edit "$open" --body-file said.md

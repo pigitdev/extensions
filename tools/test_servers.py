@@ -41,10 +41,14 @@ class Servers(unittest.TestCase):
             made = tomllib.loads((folder / "Cargo.toml").read_text())
             self.assertEqual(made["package"]["version"], manifest["version"])
             self.assertEqual(made["bin"][0]["name"], manifest["name"])
+            # what PiGit is told of the database, as it is released or as it will be
             path = registry.ENTRIES / f"{folder.name}.toml"
-            if path.exists():
-                driver = registry.read_entry(path)["driver"]
-                self.assertEqual(driver["program"], f"driver/{manifest['name']}")
+            said = tomllib.loads((path if path.exists() else folder / "entry.toml").read_text())
+            self.assertEqual(said["id"], folder.name)
+            driver = registry.read_driver(said["driver"])
+            self.assertEqual(driver["program"], f"driver/{manifest['name']}")
+            self.assertEqual((folder / "icon.svg").is_file(), driver.get("icon") == "driver/icon.svg")
+            self.assertFalse(path.exists() and (folder / "entry.toml").exists(), "it is said once")
 
     def test_the_same_files_give_the_same_package(self):
         with tempfile.TemporaryDirectory() as folder:

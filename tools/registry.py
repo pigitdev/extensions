@@ -57,11 +57,21 @@ MAX_WORDS = 32
 # place, over its standard streams, in the format of docs/database-drivers.md.
 DRIVER = "database-driver"
 DRIVER_KEYS = {"id", "name", "program", "format"}
-# What it may say besides of the kind of database it is for.
-DRIVER_SAYS = {"port", "schemes", "dialect", "opens"}
-# The ways of writing SQL that PiGit reads, by name. Most databases have the one that is said
-# by leaving it out.
-DIALECTS = {"mysql"}
+# What it may say besides of the kind of database it is for: PiGit has no other word of it.
+DRIVER_SAYS = {"port", "schemes", "tls", "dialect", "opens", "file-type", "icon"}
+TLS = {"off", "encrypt", "verify"}
+# How a database writes SQL, a trait at a time, each with what it may be. What is left out is
+# as SQLite and PostgreSQL have it.
+DIALECT = {
+    "comments": lambda says: isinstance(says, list) and 0 < len(says) <= 8
+    and all(isinstance(one, str) and 0 < len(one) <= 4 and not any(c.isalnum() or c.isspace() for c in one) for one in says),
+    "backslashes": lambda says: isinstance(says, bool),
+    "names": lambda says: isinstance(says, str) and len(says) == 2 and not any(c.isalnum() or c.isspace() for c in says),
+    "first-rows": lambda says: isinstance(says, str) and len(says) <= 200 and "\n" not in says
+    and says.count("{table}") == 1 and says.count("{rows}") == 1,
+    "delimiter": lambda says: isinstance(says, str) and says.isascii() and says.isalpha(),
+    "batch": lambda says: isinstance(says, str) and says.isascii() and says.isalpha(),
+}
 # How PiGit reads what an agent runs of a program, as the entry's own `[[catchers]]` say it
 # (docs/catchers.md), and the leave for one of a shell to bring its start files.
 CATCHERS = "catchers"
@@ -291,10 +301,25 @@ def read_driver(driver):
         plain(scheme) and scheme == scheme.lower() for scheme in schemes
     ):
         raise Refused("driver.schemes is how an address of it begins, without `://`")
-    if says.get("dialect", "mysql") not in DIALECTS:
-        raise Refused(f"driver.dialect is one of {sorted(DIALECTS)}, or is left out")
+    tls = says.get("tls", {})
+    if not isinstance(tls, dict) or len(tls) > 32 or not all(
+        option == option.lower() and option.count("=") == 1 and said in TLS for option, said in tls.items()
+    ):
+        raise Refused(f"driver.tls says what `option=value` of an address means: one of {sorted(TLS)}")
+    dialect = says.get("dialect", {})
+    if not isinstance(dialect, dict) or not set(dialect) <= set(DIALECT):
+        raise Refused(f"driver.dialect may hold {sorted(DIALECT)}")
+    for trait, said in dialect.items():
+        if not DIALECT[trait](said):
+            raise Refused(f"driver.dialect.{trait} is not as docs/database-drivers.md has it")
     if says.get("opens", "file") != "file":
         raise Refused("driver.opens is `file`, or is left out for a server")
+    if not plain(says.get("file-type", "a")):
+        raise Refused("driver.file-type is what its files end in, without the dot")
+    if "icon" in says:
+        says["icon"] = inside(says["icon"]) if isinstance(says["icon"], str) else None
+        if says["icon"] is None or not says["icon"].endswith(".svg"):
+            raise Refused("driver.icon is an SVG inside the package")
     return {"id": driver["id"], "name": name.strip(), "program": program, "format": driver["format"], **says}
 
 
@@ -758,6 +783,8 @@ def read_package(entry, data, platform):
         info = files.get(f"extension/{named['program']}")
         if info is None or info.is_dir() or info.file_size == 0:
             raise Refused(f"package.{platform} does not hold the {what} at {named['program']}")
+    if driver is not None and "icon" in driver:
+        read(driver["icon"], MAX_ICON)
     contributes = manifest.get("contributes") or {}
     left_out = {
         "script": "main" in manifest or "browser" in manifest,

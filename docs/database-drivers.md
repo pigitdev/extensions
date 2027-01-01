@@ -33,12 +33,32 @@ format = 1
 | `format` | The version of the format it speaks. |
 | `port` | Where its servers answer, which the form has until a person says another. |
 | `schemes` | How a whole address of one begins: `["mysql", "mariadb"]` for `mysql://` and `mariadb://`. |
-| `dialect` | How its SQL is written, where that is not as SQLite and PostgreSQL have it: `mysql`. |
+| `tls` | What an option of such an address says of the line: `"ssl-mode=required" = "encrypt"`, in small letters, one of `off`, `encrypt` and `verify`. |
+| `dialect` | How its SQL is written, below. |
 | `opens` | `file` for a database that is a file and no server. Its connection has no address and nobody signs in: `database` is the path, from the folder the driver is started in, or is empty. |
+| `icon` | Its picture, an SVG inside the package. A theme of file icons that names its files has the first word. |
+| `file-type` | What its files end in to such a theme, where that is not the `id`. |
 
-The last four are optional. `dialect` is how PiGit takes a text apart before a driver sees it
-and how it writes the question for a table's first rows: `mysql` has comments after `#`, a quote
-after `\`, names between backticks and the `DELIMITER` of other programs.
+Those from `port` on are optional. **They are all that PiGit knows of the database.** It has no
+list of databases and no name of one in its code, so another is added here alone: the kind is in
+the form, its addresses are read, and its SQL is taken apart and written as the entry says.
+
+### Its SQL
+
+`[driver.dialect]` says what is another way than SQLite and PostgreSQL have it, a trait at a
+time. PiGit takes a text apart by it, into statements and blanks, and writes the question for a
+table's first rows.
+
+| Key | What it is |
+|---|---|
+| `comments` | What begins a comment to the end of its line besides `--`: `["#"]`. |
+| `backslashes` | `true` where a quote after `\` is a letter of the string and does not end it. |
+| `names` | What a name stands between that has to be in quotes, the first and the last: two backticks, or `[]`. |
+| `first-rows` | The question for a table's first rows: `SELECT TOP {rows} * FROM {table};`. |
+| `delimiter` | The word of a line that says what ends a statement from there on, as `DELIMITER //` does. The line is never sent. |
+| `batch` | The word that ends a batch on a line of its own, as `GO` does. It is never sent, and a batch that declares a variable, holds a block or makes a procedure is run whole. |
+
+A trait that PiGit does not know is passed over.
 
 An entry pins one package per platform, as one of a language server does.
 
@@ -130,7 +150,8 @@ driver is that library's `Database` for one kind of server.
 which speaks to the built driver as PiGit does, against a server it can write in.
 `servers.toml` lists the versions of the server that is done with, and
 `drivers/shared/servers.py drivers/<id> <program>` does it with Docker. A driver without a
-server, as DuckDB's is, has no such list. A tag
+server, as DuckDB's is, has no such list. `entry.toml` is the entry without its packages, until
+there is a release to pin. A tag
 `driver-<id>-<version>` starts `.github/workflows/drivers.yml`: it builds the driver on
 each platform, tries it, packs it with the licences of all that is in it, and makes a
 release. The entry pins those packages by their hashes.

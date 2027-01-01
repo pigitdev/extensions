@@ -19,7 +19,7 @@ TIME = (1980, 1, 1, 0, 0, 0)
 
 
 def pack(source, program, notices, out):
-    """Writes the package at `out`: the manifest, the program and the notices. The
+    """Writes the package at `out`: the manifest, the program, its picture and the notices. The
     program is in `server/` or `driver/`, as its source is in one of the two."""
     place = source.parent.name.removesuffix("s")
     manifest = (source / "package.json").read_bytes()
@@ -32,12 +32,16 @@ def pack(source, program, notices, out):
     if not licences:
         raise SystemExit(f"{notices} holds no licence")
     files = {"package.json": manifest, f"{place}/{name}": program.read_bytes(), **licences}
+    # a driver's own picture, which its entry names
+    icon = source / "icon.svg"
+    if icon.is_file():
+        files[f"{place}/icon.svg"] = icon.read_bytes()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path, data in sorted(files.items()):
             info = zipfile.ZipInfo(f"extension/{path}", TIME)
             info.create_system = 3
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = (0o100755 if path.startswith(f"{place}/") else 0o100644) << 16
+            info.external_attr = (0o100755 if path == f"{place}/{name}" else 0o100644) << 16
             archive.writestr(info, data)
 
 

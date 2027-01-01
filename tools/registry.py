@@ -850,13 +850,16 @@ def read_package(entry, data, platform):
     }, icon
 
 
-def listed_uses(uses):
-    """The uses a row of the first index says. A PiGit passes over an entry with one it does not know, and one from before
-    there were catchers or adapters is to keep the driver: the row's own keys say those two where there
-    is another use."""
-    others = set(uses) - {CATCHERS, SHELLS, ADAPTERS}
-    return [use for use in uses
-            if not (use == CATCHERS and others) and not (use == ADAPTERS and (others or CATCHERS in uses))]
+# What the first index lists: the grants of PiGit 0.3.0-eap.7, the last release that reads it. It passes
+# over a whole row with a use it does not know and tells the person how many it could not read, so a row
+# of anything later is in the second index alone.
+FIRST = {"colour-themes", "icon-themes", "interface-icons", SERVER}
+LATER = {"needs", "revision", "driver", CATCHERS, ADAPTERS}
+
+
+def first(rows):
+    """The rows of the first index. Nothing is ever added to it but versions of what it can list."""
+    return [{key: value for key, value in row.items() if key not in LATER} for row in rows if set(row["uses"]) <= FIRST]
 
 
 def entries():
@@ -909,7 +912,7 @@ def build(out):
         print(f"v2: {why}", file=sys.stderr)
         failed = True
     # the first form, for each PiGit from before the second
-    index = {"format": 1, "extensions": [{**row, "uses": listed_uses(row["uses"])} for row in listed]}
+    index = {"format": 1, "extensions": first(listed)}
     (out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return failed
 

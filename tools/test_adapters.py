@@ -52,15 +52,6 @@ class Adapters(unittest.TestCase):
                 with self.subTest(wrong), self.assertRaises(registry.Refused):
                     entry(folder, **wrong)
 
-    def test_an_entry_of_more_is_still_listed_for_a_pigit_that_knows_none(self):
-        for uses, listed in [
-            (["adapters"], ["adapters"]),
-            (["database-driver", "adapters", "catchers"], ["database-driver"]),
-            (["catchers", "adapters"], ["catchers"]),
-            (["catchers", "shell-start"], ["catchers", "shell-start"]),
-        ]:
-            self.assertEqual(registry.listed_uses(uses), listed)
-
     def test_those_pigit_has_are_one_extension_and_build_the_same(self):
         with tempfile.TemporaryDirectory() as folder:
             row = adapters.build(registry.read_package, set(), Path(folder))

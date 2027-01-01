@@ -58,7 +58,7 @@ MAX_WORDS = 32
 DRIVER = "database-driver"
 DRIVER_KEYS = {"id", "name", "program", "format"}
 # What it may say besides of the kind of database it is for: PiGit has no other word of it.
-DRIVER_SAYS = {"port", "schemes", "tls", "dialect", "opens", "file-type", "icon"}
+DRIVER_SAYS = {"port", "schemes", "tls", "dialect", "opens", "without-file", "file-type", "icon"}
 TLS = {"off", "encrypt", "verify"}
 # How a database writes SQL, a trait at a time, each with what it may be. What is left out is
 # as SQLite and PostgreSQL have it.
@@ -314,6 +314,11 @@ def read_driver(driver):
             raise Refused(f"driver.dialect.{trait} is not as docs/database-drivers.md has it")
     if says.get("opens", "file") != "file":
         raise Refused("driver.opens is `file`, or is left out for a server")
+    without = says.get("without-file", "a")
+    if not isinstance(without, str) or not 0 < len(without.strip()) <= 60 or "\n" in without or (
+        "without-file" in says and "opens" not in says
+    ):
+        raise Refused("driver.without-file is a few words for the form of a file: what is asked without one")
     if not plain(says.get("file-type", "a")):
         raise Refused("driver.file-type is what its files end in, without the dot")
     if "icon" in says:

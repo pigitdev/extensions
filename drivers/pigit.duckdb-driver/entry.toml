@@ -11,4 +11,5 @@ name = "DuckDB"
 program = "driver/duckdb-driver"
 format = 1
 opens = "file"
+without-file = "the project's CSV and Parquet files"
 icon = "driver/icon.svg"

@@ -35,7 +35,8 @@ format = 1
 | `schemes` | How a whole address of one begins: `["mysql", "mariadb"]` for `mysql://` and `mariadb://`. |
 | `tls` | What an option of such an address says of the line: `"ssl-mode=required" = "encrypt"`, in small letters, one of `off`, `encrypt` and `verify`. |
 | `dialect` | How its SQL is written, below. |
-| `opens` | `file` for a database that is a file and no server. Its connection has no address and nobody signs in: `database` is the path, from the folder the driver is started in, or is empty. |
+| `opens` | `file` for a database that is a file and no server. Its connection has no address and nobody signs in: `database` is the path, from the folder the driver is started in. |
+| `without-file` | What is asked where no file is said, in the words of the form: `the project's CSV and Parquet files`. `database` is empty then. Without this key there has to be a file. |
 | `icon` | Its picture, an SVG inside the package. A theme of file icons that names its files has the first word. |
 | `file-type` | What its files end in to such a theme, where that is not the `id`. |
 

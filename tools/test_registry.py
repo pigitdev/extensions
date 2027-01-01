@@ -241,6 +241,7 @@ class Entries(unittest.TestCase):
             (self.DRIVING + '[driver.tls]\n"SSL" = "off"\n', "driver.tls"),
             (self.DRIVING + 'icon = "../icon.svg"\n', "driver.icon"),
             (self.DRIVING + 'opens = "door"\n', "driver.opens"),
+            (self.DRIVING + 'without-file = "its folder"\n', "driver.without-file"),
             (self.DRIVING.replace("database-driver", "language-server"), "go together"),
         ]:
             with self.assertRaisesRegex(registry.Refused, why):

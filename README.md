@@ -290,7 +290,7 @@ against its entry and writes:
 - `icons/<id>.png`: the extension's own picture.
 
 - `v2/index.json`: the same rows with all of their `uses`, what is withdrawn, where the copy of a
-  package is, the SHA-256 of the language packs' list, and `serial`, which counts up with each index
+  package is, the SHA-256 of the language packs' list, which is in `v2/files`, and `serial`, which counts up with each index
   that differs. Its text and the signatures of that text are in one file.
 
 `index.json` is for a PiGit from before the second form, and keeps to what those read.

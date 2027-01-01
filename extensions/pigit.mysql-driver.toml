@@ -1,0 +1,51 @@
+id = "pigit.mysql-driver"
+version = "0.1.0"
+summary = "MySQL and MariaDB databases: run SQL and look through databases and tables."
+uses = ["database-driver"]
+
+[driver]
+id = "mysql"
+name = "MySQL"
+program = "driver/mysql-driver"
+format = 1
+port = 3306
+schemes = ["mysql", "mariadb"]
+icon = "driver/icon.svg"
+
+[driver.tls]
+"ssl-mode=disabled" = "off"
+"ssl-mode=preferred" = "encrypt"
+"ssl-mode=required" = "encrypt"
+"ssl-mode=verify_ca" = "verify"
+"ssl-mode=verify_identity" = "verify"
+"sslmode=disable" = "off"
+"sslmode=require" = "encrypt"
+"tls=false" = "off"
+"tls=skip-verify" = "encrypt"
+"tls=true" = "verify"
+
+[driver.dialect]
+comments = ["#"]
+backslashes = true
+names = "``"
+delimiter = "DELIMITER"
+
+[package.linux-x64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.mysql-driver-0.1.0/pigit.mysql-driver-0.1.0@linux-x64.vsix"
+sha256 = "900e3219dad3ab70f45d75fc6d1d36887795cff0e6478f8f3258dcb401a2258c"
+size = 2749959
+
+[package.linux-arm64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.mysql-driver-0.1.0/pigit.mysql-driver-0.1.0@linux-arm64.vsix"
+sha256 = "312aa97c82d1d0aa04375eaa2ef0b0bb746497e146d65681b6cba21ca98036db"
+size = 2535981
+
+[package.darwin-arm64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.mysql-driver-0.1.0/pigit.mysql-driver-0.1.0@darwin-arm64.vsix"
+sha256 = "b893b8b3004943dcbe5d6f92f63b42d0dff41e956145ce2a8bde8579e157da1d"
+size = 2532913
+
+[package.darwin-x64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.mysql-driver-0.1.0/pigit.mysql-driver-0.1.0@darwin-x64.vsix"
+sha256 = "93769403f552e6c3ed8a4cd840be952cfb1917d09c95bec025fbabdaa4553151"
+size = 2733572

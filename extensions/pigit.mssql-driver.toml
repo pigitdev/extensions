@@ -1,0 +1,44 @@
+id = "pigit.mssql-driver"
+version = "0.1.0"
+summary = "SQL Server databases: run SQL and look through schemas and tables."
+uses = ["database-driver"]
+
+[driver]
+id = "mssql"
+name = "SQL Server"
+program = "driver/mssql-driver"
+format = 1
+port = 1433
+schemes = ["sqlserver", "mssql"]
+icon = "driver/icon.svg"
+
+[driver.tls]
+"encrypt=false" = "off"
+"encrypt=true" = "verify"
+"encrypt=strict" = "verify"
+"trustservercertificate=true" = "encrypt"
+
+[driver.dialect]
+names = "[]"
+first-rows = "SELECT TOP {rows} * FROM {table};"
+batch = "GO"
+
+[package.linux-x64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.mssql-driver-0.1.0/pigit.mssql-driver-0.1.0@linux-x64.vsix"
+sha256 = "54f6205367c0452429e2858b07a8cce871ca38b1b1509a61b0504cb556de7fbf"
+size = 5345185
+
+[package.linux-arm64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.mssql-driver-0.1.0/pigit.mssql-driver-0.1.0@linux-arm64.vsix"
+sha256 = "15266fc2ff74c621221ec8e9eb3bf64f89387401b20df09c6042b6157e1f0727"
+size = 5577318
+
+[package.darwin-arm64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.mssql-driver-0.1.0/pigit.mssql-driver-0.1.0@darwin-arm64.vsix"
+sha256 = "9ebbd21ea94db9162ec93235d30e9d6deee253f49355f8770d48e94a3e139630"
+size = 3034928
+
+[package.darwin-x64]
+url = "https://github.com/pigitdev/extensions/releases/download/driver-pigit.mssql-driver-0.1.0/pigit.mssql-driver-0.1.0@darwin-x64.vsix"
+sha256 = "16ef809b3c375c89442cb8118870a08f46c93182d68a96f8b319e5588dd08000"
+size = 3245968
